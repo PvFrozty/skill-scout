@@ -18,6 +18,7 @@ Writes, all inside PATH (<dir> is .claude or .agents):
   <dir>/skills/<name>/             copied skill folders (+ .scout-source with repo@commit)
   .mcp.json                        MCP server entries (claude only)
   <dir>/scout-stack.json           lockfile: slots filled and single skills, with scores and reasons
+After every install or removal it runs check.py and prints whether the lockfile matches the folders.
 Libraries and plugins: the command is printed and recorded, not run.
 
 One repo per job is enforced:
@@ -356,6 +357,8 @@ def main():
     if not a.dry_run:
         save_lock(a.project, lock)
         print(f"  lockfile: {lock_path(a.project)}")
+        import check  # the post-install check: does the lockfile match what's on disk?
+        print("  " + check.summary(check.run(a.project)))
 
 
 if __name__ == "__main__":

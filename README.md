@@ -67,18 +67,40 @@ To call it by name:
 | OpenAI Codex | type `$skill-scout`, or pick it from `/skills` |
 | Google Antigravity | type `/skill-scout` in the message box, or mention "skill-scout" |
 
-The agent reads the project, works out which slots it needs, searches the database, and proposes a
-short list: the toolchain slots as a table plus at most three craft skills. **Nothing is installed
-until you say yes to each item.** Before installing, it reads the skill and flags anything that
-sends data out, installs packages, needs keys or touches files outside the project.
+### What happens
+
+1. **It reads your project first.** The agent runs `scripts/context.py` once. It looks at
+   `package.json`, engine files (Godot, Unity, Unreal), 3D, video and art files, the skills already
+   installed and the lockfile, then sorts every slot into *likely*, *maybe*, *filled*, *covered* or
+   *not needed*, with the evidence. Picks are based on that, so a Godot game isn't offered a web
+   animation kit and Jolt physics isn't offered to a project that already uses it.
+2. **It loads only the playbook it needs.** `SKILL.md` is a short command table; each command's
+   steps live in its own file under `reference/` (see [How it's built](#how-its-built)).
+3. **It proposes once:** the slots the project needs as a table, plus at most three craft skills.
+   **Nothing is installed until you say yes to each item.** Before installing, it reads the skill
+   and flags anything that sends data out, installs packages, needs keys or touches files outside
+   the project.
+4. **It checks its own work.** After every install or removal, `install.py` runs `check.py` and
+   says whether the lockfile matches the skill folders. A hook can run the same check
+   automatically in Claude Code and Codex ([below](#the-drift-check-and-its-hook)).
 
 ## Run the scripts yourself
 
-All scripts live in `scripts/`. Run them with `python3`:
+All scripts live in `scripts/`. Run them with `python3`, pointing `S` at wherever you installed it:
 
 ```bash
-S=~/.claude/skills/skill-scout/scripts
+S=~/.claude/skills/skill-scout/scripts     # Codex: ~/.agents/skills/... · Antigravity: ~/.gemini/config/skills/...
 ```
+
+**Read a project** (no network, changes nothing)
+
+```bash
+python3 $S/context.py --project /path/to/project          # a short report
+python3 $S/context.py --project /path/to/project --json   # machine-readable
+```
+
+It prints the `--agent` to use, the stack it found, what's installed, every slot as likely / maybe /
+filled / covered / not needed with the reason, and search keywords.
 
 **Search the database**
 
@@ -150,6 +172,40 @@ python3 $S/build_index.py --add OWNER/REPO --area "what it covers"   # add a new
 
 Each source is read with a shallow, temporary clone that is deleted afterwards.
 
+### The drift check and its hook
+
+`check.py` compares a project's lockfile with the skill folders actually there. It changes nothing.
+
+```bash
+python3 $S/check.py --project /path/to/project             # exit 0 in step, 1 drift
+python3 $S/check.py --project /path/to/project --updates   # also: skills with a newer version in the database
+python3 $S/check.py --project /path/to/project --json
+```
+
+It reports skills in the lockfile whose folder is gone, folders copied by the scout that the lockfile
+doesn't list, folders from a different commit than recorded, folders without a `SKILL.md`, slots
+naming a skill that isn't there, and MCP servers missing from `.mcp.json`. The playbook
+`reference/check.md` gives the fix for each.
+
+**Optional hook.** To have the check run by itself after the agent runs a scout install command:
+
+```bash
+python3 $S/hooks.py status --project /path/to/project
+python3 $S/hooks.py on  --project /path/to/project --agent claude   # or codex
+python3 $S/hooks.py off --project /path/to/project --agent claude   # or codex
+```
+
+| Agent | Where the hook goes | Notes |
+|---|---|---|
+| Claude Code | `.claude/settings.local.json` in the project | per person, not committed; loads in the next session |
+| OpenAI Codex | `.codex/hooks.json` in the project | Codex runs project hooks only in a trusted project, after you trust the hook (`/hooks`) |
+| Google Antigravity | none | Antigravity has no hooks; the installer's own check covers installs |
+
+The hook is a `PostToolUse` entry on shell commands. It stays quiet for every other command, and for
+scout installs it adds one line for the agent: a confirmation, or the drift. Other settings and hooks
+in those files are kept, and `off` removes only the scout's entry. The entry names this machine's
+path to `check.py`, so run `hooks.py on` again on another computer.
+
 ### Notes for Codex and Antigravity
 
 - The scripts reach GitHub through `gh` and `git`. If your agent runs commands in a sandbox
@@ -159,6 +215,31 @@ Each source is read with a shallow, temporary clone that is deleted afterwards.
   accepted, run `sudo xcodebuild -license` once.
 - Some slots are Claude Code plugins or name always-on Claude skills (`impeccable`, `hyperframes`).
   In other agents the scout skips those and checks the skills your agent already has.
+
+## How it's built
+
+Borrowed from the structure of the [impeccable](https://impeccable.style) skill:
+
+- **A short `SKILL.md` with a command table.** The agent reads the rules and the table every time;
+  the detailed steps for each command load only when that command runs. That keeps the agent's
+  context small and each playbook focused.
+- **A context script that runs first.** `context.py` reads the project once per session, so every
+  later step works from the same facts.
+- **A check after the work.** `check.py` confirms the result, run by the installer every time and
+  by an optional hook.
+
+| Command | Playbook | Script |
+|---|---|---|
+| (setup) | `SKILL.md` | `context.py` |
+| search | `reference/search.md` | `search.py` |
+| toolchain | `reference/toolchain.md` | (uses `context.py` and `slots.json`) |
+| evaluate | `reference/evaluate.md` | `evaluate.py` |
+| install | `reference/install.md` | `install.py` |
+| discover | `reference/discover.md` | `discover.py` |
+| refresh | `reference/refresh.md` | `build_index.py`, `discover.py --refresh` |
+| list / remove | `reference/manage.md` | `install.py --list`, `--remove` |
+| check | `reference/check.md` | `check.py` |
+| hooks | `reference/hooks.md` | `hooks.py` |
 
 ## The rules it follows
 
@@ -229,11 +310,12 @@ the specific cases where an alternate is the right choice.
 
 | File | What it is |
 |---|---|
-| `SKILL.md` | The instructions the agent follows |
+| `SKILL.md` | The setup, the rules and the command table the agent reads every time |
+| `reference/` | One playbook per command, loaded only when that command runs |
 | `index.json` | The skill database. Search it with `search.py`; it's too big to read whole |
 | `sources.json` | The GitHub repos the database is built from |
 | `slots.json` | The toolchain: one pick per job, its alternates and overrides |
-| `scripts/` | `search`, `evaluate`, `discover`, `build_index`, `install` |
+| `scripts/` | `context`, `search`, `evaluate`, `install`, `check`, `hooks`, `discover`, `build_index` |
 
 ## Contributing
 
