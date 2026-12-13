@@ -1,6 +1,6 @@
 ---
 name: skill-scout
-description: Finds and installs the right skills, MCP servers and libraries for a design or motion project, from an online database of 1,261 GitHub skills (Emil Kowalski motion, Jakub Krehel polish, MengTo web/3D/illustration, Owl-Listener UX, ConardLi, Elaya, GSAP, Remotion, Blender, Chrome DevTools, Lottie, anidoodle, papercraft, hallmark, unslop, taste-skill, OpenScreen, sprite-stacking) plus 29 scored motion-toolchain slots (video-as-code, web motion, screen-recorded demos, 3D, Lottie, compositing/VFX, local AI generation, captions, page capture...). Enforces one repo per job, picks the top-scoring repo when two compete, and installs into the current project only. Use at the start of any website, UI, landing page, animation, motion graphics, video, explainer, 3D/WebGL/Blender, design-system or UX task; when asked what skills or repos a project needs, "is X better than Y", to find new skills on GitHub; or to enable, disable, list or update scout skills.
+description: Finds and installs the right skills, MCP servers and libraries for a design or motion project, from an online database of 1,261 GitHub skills (Emil Kowalski motion, Jakub Krehel polish, MengTo web/3D/illustration, Owl-Listener UX, ConardLi, Elaya, GSAP, Remotion, Blender, Chrome DevTools, Lottie, anidoodle, papercraft, hallmark, unslop, taste-skill, OpenScreen, sprite-stacking) plus 29 scored motion-toolchain slots (video-as-code, web motion, screen-recorded demos, 3D, Lottie, compositing/VFX, local AI generation, captions, page capture...). Enforces one repo per job, picks the top-scoring repo when two compete, and installs into the current project only. Use at the start of any website, UI, landing page, animation, motion graphics, video, explainer, 3D/WebGL/Blender, design-system or UX task; when asked what skills or repos a project needs, "is X better than Y", to find new skills on GitHub; to enable, disable, list or update scout skills; or to update skill-scout itself.
 ---
 # Skill Scout
 
@@ -29,10 +29,12 @@ One scout for design, motion, 3D and games. Skills are read **online from GitHub
 | `list` / `remove` | what's installed in a project; take a slot or skill out | [reference/manage.md](reference/manage.md) |
 | `check` | does the lockfile match the installed skills? | [reference/check.md](reference/check.md) |
 | `hooks` | run the check automatically (Claude Code, Codex) | [reference/hooks.md](reference/hooks.md) |
+| `update` | get the latest skill-scout from GitHub (`/skill-scout update`) | [reference/update.md](reference/update.md) |
 
 Routing:
 - **No command, a project task** ("what skills does this project need?"): Setup, then `toolchain` and `search`, then propose once.
-- **A named or clearly implied command:** load its playbook. Ask once if two fit.
+- **A named or clearly implied command:** load its playbook. Ask once if two fit. `update` is the scout itself; `refresh` is its database.
+- **`update` needs no project:** skip the context script for it.
 - **Not a design, motion, 3D or game task:** stop silently.
 
 ## Rules
@@ -48,5 +50,5 @@ Routing:
 ## Files
 - `index.json`: the skill database (every SKILL.md in the source repos with name, description, path, extras, repo score and job tag). **Search it with `search.py`, never read it whole.**
 - `sources.json`: the GitHub repos the database is built from. `slots.json`: one evaluated pick per job, its alternates and `overrides`.
-- `scripts/`: `context`, `search`, `evaluate`, `install`, `check`, `hooks`, `discover`, `build_index`.
+- `scripts/`: `context`, `search`, `evaluate`, `install`, `check`, `hooks`, `update`, `discover`, `build_index`.
 - `reference/`: one playbook per command.

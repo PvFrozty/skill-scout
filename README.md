@@ -46,7 +46,38 @@ doesn't show up there, clone a separate copy into `~/.gemini/config/skills/skill
 **Just for one project?** Put it in the project instead: `.claude/skills/skill-scout` for Claude
 Code, or `.agents/skills/skill-scout` for Codex and Antigravity (both read that folder).
 
-To update later: `git -C <the folder you cloned into> pull`.
+## Update
+
+Ask your agent, and it checks GitHub, shows what's new, and updates:
+
+| Agent | Say |
+|---|---|
+| Claude Code | `/skill-scout update` |
+| OpenAI Codex | `$skill-scout update` |
+| Google Antigravity | `/skill-scout update` |
+
+Or run it yourself:
+
+```bash
+python3 ~/.claude/skills/skill-scout/scripts/update.py --check   # is there a newer version? changes nothing
+python3 ~/.claude/skills/skill-scout/scripts/update.py           # update to the latest
+python3 ~/.claude/skills/skill-scout/scripts/update.py --stash   # put local edits aside first, then update
+```
+
+(Use the folder you installed into: `~/.agents/skills/...` for Codex, `~/.gemini/config/skills/...`
+for Antigravity. With linked folders, one update reaches every agent.)
+
+It only ever moves forward to GitHub's latest and never deletes your work:
+
+- **Local edits**, such as a database you rebuilt yourself: it stops and lists them. Commit them, or
+  use `--stash`, which keeps them recoverable with `git stash pop`.
+- **Local commits that aren't on GitHub:** it stops; push them or rebase first.
+- **A copy that wasn't installed with `git clone`:** it can't update itself, and prints the command
+  to reinstall with git.
+
+Start a new session afterwards (Codex picks up changes by itself; in the Antigravity CLI run
+`/skills reload`). `update` gets the scout's own latest version; `refresh` is different: it
+rebuilds the skill database from its source repos on your machine.
 
 ## Use it
 
@@ -240,6 +271,7 @@ Borrowed from the structure of the [impeccable](https://impeccable.style) skill:
 | list / remove | `reference/manage.md` | `install.py --list`, `--remove` |
 | check | `reference/check.md` | `check.py` |
 | hooks | `reference/hooks.md` | `hooks.py` |
+| update | `reference/update.md` | `update.py` |
 
 ## The rules it follows
 
@@ -315,7 +347,7 @@ the specific cases where an alternate is the right choice.
 | `index.json` | The skill database. Search it with `search.py`; it's too big to read whole |
 | `sources.json` | The GitHub repos the database is built from |
 | `slots.json` | The toolchain: one pick per job, its alternates and overrides |
-| `scripts/` | `context`, `search`, `evaluate`, `install`, `check`, `hooks`, `discover`, `build_index` |
+| `scripts/` | `context`, `search`, `evaluate`, `install`, `check`, `hooks`, `update`, `discover`, `build_index` |
 
 ## Contributing
 
