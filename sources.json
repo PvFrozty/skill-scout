@@ -1,0 +1,144 @@
+{
+ "about": "GitHub repos whose skills go into index.json. Nothing is cloned to keep: build_index.py reads each repo online into a temp folder and throws it away. Add a repo with: build_index.py --add OWNER/REPO",
+ "repos": [
+  {
+   "repo": "emilkowalski/skills",
+   "area": "motion craft, easing, interface animation"
+  },
+  {
+   "repo": "jakubkrehel/skills",
+   "area": "interface polish"
+  },
+  {
+   "repo": "MengTo/Skills",
+   "area": "web design styles, 3D materials, illustration, game dev, reels"
+  },
+  {
+   "repo": "Owl-Listener/designer-skills",
+   "area": "UX research, design systems"
+  },
+  {
+   "repo": "ConardLi/garden-skills",
+   "area": "web design, motion showreels (descriptions in Chinese)"
+  },
+  {
+   "repo": "elayadesign/ai-design-skills",
+   "area": "landing pages"
+  },
+  {
+   "repo": "greensock/gsap-skills",
+   "area": "GSAP web motion"
+  },
+  {
+   "repo": "remotion-dev/skills",
+   "area": "Remotion video (alternate to HyperFrames)"
+  },
+  {
+   "repo": "EL4CTEO/blender-skills",
+   "area": "Blender 5.3"
+  },
+  {
+   "repo": "ChromeDevTools/chrome-devtools-mcp",
+   "area": "browser capture and profiling"
+  },
+  {
+   "repo": "bradautomates/claude-video",
+   "area": "watch videos"
+  },
+  {
+   "repo": "lovisdotio/motion2code",
+   "area": "rebuild reference motion as SVG + GSAP"
+  },
+  {
+   "repo": "LottieFiles/dotlottie-web",
+   "area": "Lottie playback"
+  },
+  {
+   "repo": "alexgreensh/anidoodle",
+   "area": "code-drawn illustration and animation in 32 styles (stills, loops, films)"
+  },
+  {
+   "repo": "xikhar/papercraft",
+   "area": "pop-up papercraft style for scenes, pages, games and video"
+  },
+  {
+   "repo": "Nutlope/hallmark",
+   "area": "anti-AI-look design for NEW pages; overlaps always-on impeccable"
+  },
+  {
+   "repo": "heydamir/unslop",
+   "area": "de-slop an EXISTING AI-looking UI; overlaps always-on impeccable"
+  },
+  {
+   "repo": "Leonxlnx/taste-skill",
+   "area": "art direction / anti-generic-AI design; overlaps impeccable, hallmark"
+  },
+  {
+   "repo": "danielwh2/sprite-stacking",
+   "area": "pixel-art sprite stacking (fake 3D spin)"
+  },
+  {
+   "repo": "Vincentwei1021/anything2explainer",
+   "area": "topic-to-explainer video template on Remotion (Chinese docs); counts as video-composition"
+  },
+  {
+   "repo": "getopenscreen/openscreen",
+   "area": "screen-recording demo skills (screen-demo slot)"
+  },
+  {
+   "repo": "openai/skills",
+   "area": "Codex skills: $imagegen (frames, textures, sprites), $hatch-pet (art to 8x9 spritesheet), $speech (voiceover), transcribe, Figma, Playwright, screenshot"
+  },
+  {
+   "repo": "openai/plugins",
+   "area": "Codex plugin marketplace (65 plugins): Remotion for Codex (12 video skills), HyperFrames (HTML to video), Game Studio (Three.js/R3F/Rapier), Figma motion (animation to code); most other plugins are not design or motion"
+  },
+  {
+   "repo": "LottieFiles/motion-design-skill",
+   "area": "motion design principles: timing, easing, choreography"
+  },
+  {
+   "repo": "majidmanzarpour/threejs-game-skills",
+   "area": "three.js browser games: game director, gameplay systems, AAA graphics and VFX, game UI, audio and image generation, profiling, QA and release"
+  },
+  {
+   "repo": "achimala/dream-loop",
+   "area": "visual polish loop for 3D scenes: Blender renders reviewed and improved with image generation"
+  },
+  {
+   "repo": "htdt/godogen",
+   "area": "Godot game generation: asset-gen (sprites, rigged models, SFX, voice) and engine guide with headless capture"
+  },
+  {
+   "repo": "0x0funky/agent-sprite-forge",
+   "area": "2D game art: sprite sheets, animation frames, 2D maps, video to sprite, code art"
+  },
+  {
+   "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+   "area": "79-skill gamedev pack with router: Godot, Unity, Unreal, Roblox, Phaser, PixiJS, three.js, Bevy, genres, game feel, procedural generation, publishing"
+  },
+  {
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "area": "game studio template: 75 production skills (GDDs, art bible, sprints, playtests, QA, release, patch notes) for Claude Code agent teams"
+  },
+  {
+   "repo": "dgreenheck/webgpu-claude-skill",
+   "area": "three.js WebGPU renderer and TSL shaders"
+  }
+ ],
+ "jobs": {
+  "about": "Manual job tags that beat the keyword rules. Key: OWNER/REPO:path. Value: a slot id from slots.json, or null for 'no slot'.",
+  "map": {
+   "Vincentwei1021/anything2explainer:.": "video-composition"
+  }
+ },
+ "exclude": {
+  "about": "Skills that are for a repo's own maintainers, not users. Never indexed.",
+  "ids": [
+   "getopenscreen/openscreen:design",
+   "openai/plugins:.agents/skills/plugin-creator",
+   "Donchitos/Claude-Code-Game-Studios:.claude/skills/skill-improve",
+   "Donchitos/Claude-Code-Game-Studios:.claude/skills/skill-test"
+  ]
+ }
+}

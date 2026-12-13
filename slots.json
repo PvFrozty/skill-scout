@@ -1,0 +1,792 @@
+{
+ "version": 1,
+ "evaluated_on": "2026-12-07",
+ "rule": "One repo per slot. Two repos that do the same job are never both installed unless an override's condition holds, and that reason is written into the project's .claude/motion-stack.json. When a slot has two candidates, the higher scripts/evaluate.py score wins; a close call (gap < 5) is settled on project fit, with the reason recorded.",
+ "source": "Seeded from the Fable 5.2 Motion Playbook thread (x.com/flxrnc/status/2120207374250049675), then every pair scored with scripts/evaluate.py.",
+ "slots": [
+  {
+   "id": "video-composition",
+   "job": "Author a video as code (HTML/React) and render it to MP4/WebM/MOV.",
+   "when": "Any project whose output is a video, explainer, launch film, social clip or title sequence.",
+   "pick": {
+    "repo": "heygen-com/hyperframes",
+    "score": 99.9,
+    "kind": "plugin",
+    "install": {
+     "type": "plugin",
+     "commands": [
+      "claude plugin marketplace add heygen-com/hyperframes",
+      "claude plugin install hyperframes@hyperframes --scope project"
+     ]
+    },
+    "why": "Apache-2.0, agent-native, 97k stars, released today. Beat remotion-dev/skills by 23 points."
+   },
+   "alternates": [
+    {
+     "repo": "remotion-dev/skills",
+     "score": 76.7,
+     "lost_because": "No licence file on the skills repo; Remotion itself needs a paid company licence for teams over 3 people.",
+     "install": {
+      "type": "skills",
+      "skills": [
+       "skills/remotion-best-practices",
+       "skills/remotion-create",
+       "skills/remotion-render"
+      ],
+      "optional": [
+       "skills/remotion-interactivity",
+       "skills/remotion-saas",
+       "skills/remotion-captions",
+       "skills/remotion-license"
+      ]
+     }
+    },
+    {
+     "repo": "motion-canvas/motion-canvas",
+     "score": 60.9,
+     "lost_because": "Library only, no agent skills, last push July 2026."
+    },
+    {
+     "repo": "midrender/revideo",
+     "score": 51.8,
+     "lost_because": "Lower on every measure than motion-canvas, which itself lost."
+    },
+    {
+     "repo": "remotion-dev/remotion",
+     "score": 82.4,
+     "lost_because": "The Remotion framework itself (no OSI licence: paid company licence for teams over 3). remotion-dev/skills is how an agent drives it; HyperFrames still wins on licence and agent-fit. Scored 2026-12-13."
+    }
+   ],
+   "overrides": [
+    {
+     "use": "remotion-dev/skills",
+     "if": "The project already renders with Remotion (remotion in package.json).",
+     "reason": "Rewriting a working Remotion codebase costs more than the licence."
+    },
+    {
+     "use": "remotion-dev/skills",
+     "alongside": "heygen-com/hyperframes",
+     "if": "The video must play live inside a React app (Remotion <Player> with props the user can change).",
+     "reason": "HyperFrames renders files; it has no embeddable React player. HyperFrames still authors the standalone films."
+    },
+    {
+     "use": "remotion-dev/skills",
+     "alongside": "heygen-com/hyperframes",
+     "if": "The project renders many data-driven variants of one template (personalised videos, batch renders via Remotion Lambda).",
+     "reason": "Remotion's inputProps + Lambda pipeline is built for batch rendering at scale. HyperFrames stays the tool for hand-directed pieces."
+    }
+   ],
+   "note": "If HyperFrames is already installed for the user (check ~/.claude/skills/hyperframes), do not install it again in the project: record it as 'provided-by-user-scope'. Using both: only under an 'alongside' override, each owning a different output (HyperFrames = authored films, Remotion = in-app player or batch variants), never both on the same video. Remotion needs a paid company licence for for-profit teams over 3 people: check before installing it."
+  },
+  {
+   "id": "web-motion",
+   "job": "UI motion, kinetic type and timelines in HTML/JS.",
+   "when": "Motion inside a web page or inside HTML video frames.",
+   "pick": {
+    "repo": "greensock/gsap-skills",
+    "score": 75.8,
+    "kind": "skills",
+    "install": {
+     "type": "skills",
+     "skills": [
+      "skills/gsap-core",
+      "skills/gsap-timeline",
+      "skills/gsap-plugins",
+      "skills/gsap-utils",
+      "skills/gsap-performance"
+     ],
+     "optional": [
+      "skills/gsap-scrolltrigger",
+      "skills/gsap-react",
+      "skills/gsap-frameworks"
+     ]
+    },
+    "library": "npm i gsap",
+    "why": "CLOSE CALL against motiondivision/motion (72.3). GSAP wins on fit: HyperFrames compositions animate with GSAP, so one engine covers web and video; it ships real agent skills; it is 100% free including the former Club plugins."
+   },
+   "alternates": [
+    {
+     "repo": "motiondivision/motion",
+     "score": 72.3,
+     "lost_because": "Library only (its SKILL.md files are contributor tools), React-first."
+    },
+    {
+     "repo": "juliangarnier/anime",
+     "score": null,
+     "lost_because": "Same job as GSAP with no agent skills."
+    },
+    {
+     "repo": "greensock/GSAP",
+     "score": 53.0,
+     "lost_because": "Runtime, not a rival: the pick's library line (npm i gsap) installs it, and gsap-skills adds the agent skills. Scored 2026-12-13."
+    }
+   ],
+   "overrides": [
+    {
+     "use": "motiondivision/motion",
+     "if": "React app UI that already uses motion/framer-motion and makes no video.",
+     "reason": "Keep one animation runtime in the bundle."
+    }
+   ]
+  },
+  {
+   "id": "reference-rebuild",
+   "job": "Rebuild a reference motion clip as code and check it frame by frame.",
+   "when": "The brief includes 'make it move like this' with a reference video.",
+   "pick": {
+    "repo": "lovisdotio/motion2code",
+    "score": 73.5,
+    "kind": "skills",
+    "install": {
+     "type": "skills",
+     "skills": [
+      "skills/motion2code"
+     ]
+    },
+    "why": "Only maintained skill that outputs SVG + GSAP; MIT."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Overlaps the user-scope skill 'reverse-any-video' (HyperFrames), which outputs a HyperFrames project instead. If the target is a HyperFrames video and reverse-any-video is available, skip motion2code. Install motion2code only when the target is a web page (SVG + GSAP)."
+  },
+  {
+   "id": "video-review",
+   "job": "Let the agent watch a video: pull frames and audio for review.",
+   "when": "Always useful for checking motion rather than stills.",
+   "pick": {
+    "repo": "bradautomates/claude-video",
+    "score": 89.2,
+    "kind": "skills",
+    "install": {
+     "type": "skills",
+     "skills": [
+      "skills/watch"
+     ]
+    },
+    "why": "23k stars, MIT, single focused /watch skill. No maintained rival."
+   },
+   "alternates": [],
+   "overrides": []
+  },
+  {
+   "id": "page-capture",
+   "job": "Drive a browser so the agent can record, screenshot and profile its own page.",
+   "when": "Web motion that must be checked in a real browser, or a render script that captures a page.",
+   "pick": {
+    "repo": "ChromeDevTools/chrome-devtools-mcp",
+    "score": 98.7,
+    "kind": "mcp",
+    "install": {
+     "type": "mcp",
+     "name": "chrome-devtools",
+     "server": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "chrome-devtools-mcp@latest",
+       "--no-usage-statistics"
+      ]
+     },
+     "skills": [
+      "skills/chrome-devtools"
+     ]
+    },
+    "why": "Beat microsoft/playwright-mcp by 6 points; adds performance traces, which matter for jank."
+   },
+   "alternates": [
+    {
+     "repo": "microsoft/playwright-mcp",
+     "score": 92.7,
+     "lost_because": "Chrome-only projects gain nothing from it and lose DevTools traces."
+    }
+   ],
+   "overrides": [
+    {
+     "use": "microsoft/playwright-mcp",
+     "if": "Motion must be verified in Firefox or WebKit/Safari.",
+     "reason": "Cross-browser checks."
+    }
+   ]
+  },
+  {
+   "id": "screen-demo",
+   "job": "Record the screen and edit it into a polished product demo (zoom, cursor, captions) with the agent.",
+   "when": "Product demos, PR videos, launch clips built from a real app on screen. Not for code-authored animation (video-composition) or the agent's own browser screenshots (page-capture).",
+   "pick": {
+    "repo": "getopenscreen/openscreen",
+    "score": 88.7,
+    "kind": "plugin",
+    "install": {
+     "type": "plugin",
+     "commands": [
+      "claude plugin marketplace add getopenscreen/openscreen",
+      "claude plugin install openscreen@openscreen --scope project"
+     ]
+    },
+    "why": "MIT, free, no watermark, active this week; plugin ships capture/edit/deliver skills and its own MCP server. No rival with an agent skill scored close."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Needs the OpenScreen desktop app installed (getopenscreen.com); macOS asks for Screen Recording permission, which the user grants themselves. It can draft an X post: publishing needs the user's yes."
+  },
+  {
+   "id": "blender-knowledge",
+   "job": "Teach the agent Blender modelling, rigging, lighting, rendering via bpy scripts.",
+   "when": "3D characters, mascots, product shots or scenes rendered in Blender.",
+   "pick": {
+    "repo": "EL4CTEO/blender-skills",
+    "score": 92.2,
+    "kind": "skills",
+    "install": {
+     "type": "skills",
+     "skills": [
+      "skills/blender-core",
+      "skills/blender-scene-setup",
+      "skills/blender-animation",
+      "skills/blender-lighting-lookdev",
+      "skills/blender-rendering",
+      "skills/blender-pbr-materials"
+     ],
+     "optional": [
+      "skills/blender-character-rigging",
+      "skills/blender-stylized-npr",
+      "skills/blender-geometry-nodes",
+      "skills/blender-simulation",
+      "skills/blender-video-editing"
+     ]
+    },
+    "why": "CLOSE CALL against arjun988/blender-skills (87.7). EL4CTEO wins on fit: targets Blender 5.3, tagged releases, pushed this week, headless bpy workflow that needs no live MCP."
+   },
+   "alternates": [
+    {
+     "repo": "arjun988/blender-skills",
+     "score": 87.7,
+     "lost_because": "94 mostly style-preset skills, no releases, last push a month ago, built around an MCP bridge."
+    }
+   ],
+   "overrides": [],
+   "note": "Install a subset, not all 28 skills: every installed skill costs context."
+  },
+  {
+   "id": "blender-live",
+   "job": "Control a live, open Blender scene from the agent.",
+   "when": "Only when someone works in the Blender UI alongside the agent. Headless bpy scripts (blender-knowledge) need no bridge.",
+   "pick": {
+    "repo": "ahujasid/mcp-for-blender",
+    "score": 75.5,
+    "kind": "mcp",
+    "install": {
+     "type": "mcp",
+     "name": "blender",
+     "server": {
+      "command": "uvx",
+      "args": [
+       "mcp-for-blender"
+      ],
+      "env": {
+       "DISABLE_TELEMETRY": "true"
+      }
+     },
+     "post": "uvx mcp-for-blender install-addon"
+    },
+    "why": "Only serious option (37.6k stars). GPL-3.0: fine as a tool, do not copy its code into shipped products."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Different job from blender-knowledge (live control vs knowledge), so both may be installed. Telemetry is on by default: keep DISABLE_TELEMETRY=true."
+  },
+  {
+   "id": "web-3d",
+   "job": "3D in the browser.",
+   "when": "WebGL hero scenes, 3D product spins inside a page or HTML video frame.",
+   "pick": {
+    "repo": "mrdoob/three.js",
+    "score": 85.0,
+    "kind": "library",
+    "library": "npm i three",
+    "why": "CLOSE CALL against pmndrs/react-three-fiber (82.2). three.js wins: R3F is a React wrapper over three.js, so three.js is needed either way."
+   },
+   "alternates": [
+    {
+     "repo": "pmndrs/react-three-fiber",
+     "score": 82.2,
+     "lost_because": "Wrapper, not a rival: only adds value in React."
+    }
+   ],
+   "overrides": [
+    {
+     "use": "pmndrs/react-three-fiber",
+     "if": "The project is a React app.",
+     "reason": "Layer on top of three.js, not a duplicate of it."
+    }
+   ]
+  },
+  {
+   "id": "vector-animation",
+   "job": "Play Lottie / dotLottie animations (After Effects exports).",
+   "when": "A designer hands over Lottie JSON or .lottie files.",
+   "pick": {
+    "repo": "LottieFiles/dotlottie-web",
+    "score": 87.9,
+    "kind": "skills",
+    "install": {
+     "type": "skills",
+     "skills": [
+      "."
+     ],
+     "as": "dotlottie-web"
+    },
+    "library": "npm i @lottiefiles/dotlottie-web",
+    "why": "Beat airbnb/lottie-web by 41 points: lottie-web has not been pushed since Sept 2025."
+   },
+   "alternates": [
+    {
+     "repo": "airbnb/lottie-web",
+     "score": 47.1,
+     "lost_because": "Effectively unmaintained."
+    }
+   ],
+   "overrides": []
+  },
+  {
+   "id": "compositing",
+   "job": "Layer-based compositing and VFX (keyframes, masks, effects, expressions) driven by the agent.",
+   "when": "Compositing, VFX passes or After-Effects-style edits that are easier on a timeline than in code. Code-first projects skip this slot.",
+   "pick": {
+    "repo": "storytold/effectcraft",
+    "score": 78.9,
+    "kind": "mcp",
+    "install": {
+     "type": "mcp",
+     "name": "effectcraft",
+     "server": {
+      "command": "/Applications/EffectCraft.app/Contents/MacOS/effectcraft-cli",
+      "args": [
+       "mcp",
+       "--automation-read-root",
+       "{project}",
+       "--automation-write-root",
+       "{project}"
+      ]
+     },
+     "post": "Install EffectCraft from github.com/storytold/effectcraft/releases (universal macOS app) and drag it to /Applications. To let it drive the open window, turn on ArtCraft Launcher > Settings > AI agents."
+    },
+    "why": "Close call with JUNKDOGE-JOE/after-effects-mcp (77.3), decided on fit: free and open source (MIT/Apache-2.0), no Adobe subscription, renders headless, released 29 Nov. File access is confined to the project folder."
+   },
+   "alternates": [
+    {
+     "repo": "JUNKDOGE-JOE/after-effects-mcp",
+     "score": 77.3,
+     "lost_because": "Close call. Needs a paid After Effects licence and a CEP panel; EffectCraft does the job free.",
+     "install": {
+      "type": "mcp",
+      "name": "after-effects",
+      "server": {
+       "command": "npx",
+       "args": [
+        "-y",
+        "ae-mcp-jkdg@0.11.0"
+       ]
+      }
+     }
+    },
+    {
+     "repo": "Dakkshin/after-effects-mcp",
+     "score": 52.0,
+     "lost_because": "More stars but stale for 8 months."
+    }
+   ],
+   "overrides": [
+    {
+     "use": "JUNKDOGE-JOE/after-effects-mcp",
+     "if": "The team or client delivers .aep After Effects projects, or the work needs third-party AE plugins.",
+     "reason": "The deliverable has to be After Effects itself. Needs its CEP panel installed in After Effects; read its README first."
+    }
+   ]
+  },
+  {
+   "id": "browser-media-io",
+   "job": "Read, write and convert video/audio in the browser without ffmpeg.",
+   "when": "In-browser export or a web app that encodes video.",
+   "pick": {
+    "repo": "Vanilagy/mediabunny",
+    "score": 78.3,
+    "kind": "library",
+    "library": "npm i mediabunny",
+    "why": "MPL-2.0, active, no rival in pure TypeScript."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Server-side renders use ffmpeg instead; that is not a duplicate."
+  },
+  {
+   "id": "beat-sync",
+   "job": "Detect beats and onsets to cut motion to music.",
+   "when": "Music-driven edits.",
+   "pick": {
+    "repo": "librosa/librosa",
+    "score": 78.9,
+    "kind": "library",
+    "library": "pip install librosa",
+    "why": "ISC, standard tool, active."
+   },
+   "alternates": [],
+   "overrides": []
+  },
+  {
+   "id": "captions",
+   "job": "Transcribe voiceover into timed captions.",
+   "when": "Videos with speech.",
+   "pick": {
+    "repo": "SYSTRAN/faster-whisper",
+    "score": 76.6,
+    "kind": "library",
+    "library": "pip install faster-whisper",
+    "why": "Beat openai/whisper by 11.6 points: same models, about 4x faster, more recently maintained."
+   },
+   "alternates": [
+    {
+     "repo": "openai/whisper",
+     "score": 65.0,
+     "lost_because": "Slower runtime of the same models."
+    }
+   ],
+   "overrides": [],
+   "note": "If HyperFrames' media-use skill is available it already transcribes; skip this slot then."
+  },
+  {
+   "id": "local-ai-generation",
+   "job": "Generate AI images, video and audio on this machine with ComfyUI (no credits).",
+   "when": "Optional. Many AI shots, styles or LoRAs where per-credit cloud generation is too costly, or work that must stay local. Needs a capable GPU / Apple Silicon and ComfyUI installed.",
+   "pick": {
+    "repo": "artokun/comfyui-mcp",
+    "score": 83.0,
+    "kind": "mcp",
+    "install": {
+     "type": "mcp",
+     "name": "comfyui",
+     "server": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "comfyui-mcp@0.52.206"
+      ]
+     },
+     "post": "Install ComfyUI Desktop (comfy.org/download) first; the server auto-detects it. Models are large downloads: confirm each one with the user."
+    },
+    "why": "The agent bridge to ComfyUI (Comfy-Org/ComfyUI, 150k stars, GPL-3.0, used as a separate app so the GPL does not reach the project). Beat joenorton/comfyui-mcp-server by 23 points: pushed today vs February."
+   },
+   "alternates": [
+    {
+     "repo": "joenorton/comfyui-mcp-server",
+     "score": 59.7,
+     "lost_because": "Stale since February 2026."
+    },
+    {
+     "repo": "ATH-MaaS/Pixelle-MCP",
+     "score": 52.3,
+     "lost_because": "Stale for a year."
+    }
+   ],
+   "overrides": [],
+   "note": "Overlaps the connected cloud generators (HeyGen via media-use, Higgsfield, ElevenLabs). Use this slot only for the local/no-credit reason above, not as a second generator for the same shots. The repo's 42-skill plugin (/plugin install comfy) is not installed by default: offer it only if the user works in ComfyUI a lot."
+  },
+  {
+   "id": "media-transcode",
+   "job": "Convert, trim, concatenate, mux and re-encode video/audio on the command line (proxies, social formats, audio extraction).",
+   "when": "Any video pipeline that needs encoding outside the renderer: format conversion, loudness, stitching renders, frame or audio extraction.",
+   "pick": {
+    "repo": "FFmpeg/FFmpeg",
+    "score": 62.0,
+    "kind": "library",
+    "library": "brew install ffmpeg",
+    "why": "Only candidate; the standard media engine (69k stars, pushed daily; GitHub mirror, LGPL/GPL). Scored 2026-12-13."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Check `ffmpeg -version` first: HyperFrames and claude-video already need it on PATH, so it is often installed. In-browser encoding is browser-media-io (mediabunny); that is not a duplicate."
+  },
+  {
+   "id": "ai-3d-generation",
+   "job": "Generate a 3D object (mesh) from a text prompt or an image.",
+   "when": "Optional. Quick placeholder or concept 3D assets for web-3d or Blender scenes when no model exists.",
+   "pick": {
+    "repo": "openai/shap-e",
+    "score": 44.5,
+    "kind": "library",
+    "library": "git clone https://github.com/openai/shap-e && pip install -e shap-e   (PyTorch; run in its own venv, not the project)",
+    "why": "Only candidate; MIT, from OpenAI. Last push June 2024, so research code: expect setup work. Scored 2026-12-13."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Low fidelity next to current cloud 3D generators (Higgsfield generate_3d is connected): prefer those unless the work must stay local or free. Output usually needs cleanup in Blender (blender-knowledge)."
+  },
+  {
+   "id": "game-physics",
+   "job": "Rigid-body physics for a game (collisions, ragdolls, vehicles, character controllers).",
+   "when": "A 3D game needs real physics: Godot 4.4+, a custom C++ engine, or a browser game.",
+   "pick": {
+    "repo": "jrouwe/JoltPhysics",
+    "score": 79.7,
+    "kind": "library",
+    "library": "Godot 4.4+: built in, set Project Settings > Physics > 3D > Physics Engine to Jolt. C++: add as a CMake subproject.",
+    "why": "Highest score (13k stars, pushed daily, MIT). Used by Horizon Forbidden West and built into Godot 4.4+. Scored 2026-12-13."
+   },
+   "alternates": [
+    {
+     "repo": "jrouwe/JoltPhysics.js",
+     "score": 71.7,
+     "lost_because": "Same engine compiled to WebAssembly, not a rival: only for browser games."
+    }
+   ],
+   "overrides": [
+    {
+     "use": "jrouwe/JoltPhysics.js",
+     "if": "The game runs in the browser (three.js, Babylon, PlayCanvas).",
+     "reason": "Jolt for JavaScript: npm i jolt-physics."
+    }
+   ],
+   "note": "In Godot 4.4+ there is nothing to install. The three.js Game Studio skills in openai/plugins use Rapier instead; Rapier is not scored here."
+  },
+  {
+   "id": "game-terrain",
+   "job": "Large editable heightmap terrain with sculpting, texture painting and LOD.",
+   "when": "Open-world or outdoor Godot 4 games bigger than a hand-built mesh.",
+   "pick": {
+    "repo": "TokisanGames/Terrain3D",
+    "score": 77.3,
+    "kind": "library",
+    "library": "Godot 4: install Terrain3D from the Asset Library, or unzip a GitHub release into addons/.",
+    "why": "Only candidate; the standard Godot 4 terrain (5.3k stars, pushed daily, MIT, GDExtension). Scored 2026-12-13."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Godot 4 only. For voxel or cave terrain that can be dug into, use game-voxel instead."
+  },
+  {
+   "id": "game-voxel",
+   "job": "Streaming, destructible voxel worlds (blocky or smooth), including caves and digging.",
+   "when": "Minecraft-like or smooth destructible terrain in Godot 4.",
+   "pick": {
+    "repo": "Zylann/godot_voxel",
+    "score": 76.8,
+    "kind": "library",
+    "library": "Godot 4: download the GDExtension build (or the prebuilt editor with the module) from GitHub Releases.",
+    "why": "Only candidate; the standard Godot voxel engine (4.3k stars, pushed daily, MIT). Scored 2026-12-13."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Heavy: a C++ module, so check the release matches the project's Godot version. For plain heightmap terrain, game-terrain is lighter."
+  },
+  {
+   "id": "game-noise",
+   "job": "Procedural noise (Perlin, simplex, cellular, fractal) for terrain, textures and level generation.",
+   "when": "Any procedural generation: heightmaps, biomes, clouds, dungeon layouts.",
+   "pick": {
+    "repo": "Auburn/FastNoiseLite",
+    "score": 64.3,
+    "kind": "library",
+    "library": "JavaScript: npm i fastnoise-lite. Godot: built in as the FastNoiseLite class. C/C++, C#, Rust and others: one file from the repo.",
+    "why": "CLOSE CALL against Auburn/FastNoise2 (67.4). FastNoiseLite wins on fit: built into Godot, single file, ports for JavaScript and many languages; FastNoise2 is C++ only. Scored 2026-12-13."
+   },
+   "alternates": [
+    {
+     "repo": "Auburn/FastNoise2",
+     "score": 67.4,
+     "lost_because": "C++ only, with SIMD speed and a node graph editor. Same author; the speed matters only for huge volumes."
+    }
+   ],
+   "overrides": [
+    {
+     "use": "Auburn/FastNoise2",
+     "if": "A native C++ engine generates very large volumes (voxel worlds) where noise speed is the bottleneck.",
+     "reason": "SIMD noise is several times faster."
+    }
+   ],
+   "note": "In Godot there is nothing to install."
+  },
+  {
+   "id": "game-procedural-textures",
+   "job": "Author procedural, tileable PBR materials and textures with a node graph.",
+   "when": "A game needs custom materials (stone, wood, metal, stylised surfaces) without hand-painting.",
+   "pick": {
+    "repo": "RodZill4/material-maker",
+    "score": 77.9,
+    "kind": "library",
+    "library": "Desktop app: download from GitHub Releases or itch.io (Windows, macOS, Linux).",
+    "why": "Only candidate; free Substance Designer-style tool built on Godot (6.5k stars, MIT). Scored 2026-12-13."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "It is an app the user runs, not a library: export PNG maps or Godot materials from it. The agent cannot drive it directly."
+  },
+  {
+   "id": "game-particles",
+   "job": "Real-time particle effects (fire, magic, explosions, hits) authored in an editor and played in the game.",
+   "when": "VFX that are too complex for the engine's built-in particles, or one effect library shared across engines.",
+   "pick": {
+    "repo": "effekseer/Effekseer",
+    "score": 68.5,
+    "kind": "library",
+    "library": "Editor from effekseer.github.io. Runtime plugins for Godot, Unity, Unreal and WebGL from GitHub Releases.",
+    "why": "Only candidate (2.6k stars, MIT); cross-engine particle editor and runtime. Scored 2026-12-13."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Godot GPUParticles, Unity VFX Graph and Unreal Niagara often cover simple effects with nothing to install. For video VFX, see the compositing slot."
+  },
+  {
+   "id": "game-pathfinding",
+   "job": "Navigation meshes, pathfinding and crowd steering for game characters.",
+   "when": "NPCs or units must find paths around a level: browser games, or custom C++ engines.",
+   "pick": {
+    "repo": "isaac-mason/recast-navigation-js",
+    "score": 63.9,
+    "kind": "library",
+    "library": "npm i recast-navigation (three.js helpers: @recast-navigation/three).",
+    "why": "Top score against recastnavigation/recastnavigation (52.6): the same Recast and Detour engine, compiled for JavaScript and released often. Scored 2026-12-13."
+   },
+   "alternates": [
+    {
+     "repo": "recastnavigation/recastnavigation",
+     "score": 52.6,
+     "lost_because": "The C++ engine itself, not a rival: fewer releases and slower activity, and only needed in native engines."
+    }
+   ],
+   "overrides": [
+    {
+     "use": "recastnavigation/recastnavigation",
+     "if": "The game is a native C++ engine.",
+     "reason": "The original C++ library (Zlib) that the JS build wraps."
+    }
+   ],
+   "note": "Godot NavigationServer, Unity NavMesh and Unreal already use Recast inside: install nothing there."
+  },
+  {
+   "id": "game-skeletal-animation",
+   "job": "Skeletal animation runtime: sampling, blending, IK and compression for a custom engine.",
+   "when": "Only a custom C++ engine without its own animation system.",
+   "pick": {
+    "repo": "guillaumeblanc/ozz-animation",
+    "score": 49.1,
+    "kind": "library",
+    "library": "C++: add as a CMake subproject; convert glTF or FBX with its offline tools.",
+    "why": "Only candidate; long-standing runtime (3.3k stars, MIT in LICENSE.md, which GitHub does not detect, so the licence points are lost). Scored 2026-12-13."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Godot, Unity, Unreal and three.js already have animation systems: do not install this for them."
+  },
+  {
+   "id": "mesh-optimization",
+   "job": "Optimise and compress meshes and glTF files (vertex cache, LOD simplification, meshopt compression).",
+   "when": "3D assets are too heavy for the web or mobile, or a build needs LODs.",
+   "pick": {
+    "repo": "zeux/meshoptimizer",
+    "score": 78.9,
+    "kind": "library",
+    "library": "npm i -g gltfpack (CLI: gltfpack -i in.glb -o out.glb -cc). Library: npm i meshoptimizer.",
+    "why": "Only candidate; industry standard (9.5k stars, pushed daily, MIT). three.js loads its compression natively. Scored 2026-12-13."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Serves web-3d and game slots alike. Run gltfpack on generated 3D (ai-3d-generation) before shipping."
+  },
+  {
+   "id": "game-multiplayer",
+   "job": "Authoritative multiplayer game server with rooms, state sync and matchmaking.",
+   "when": "Real-time online multiplayer for web or JavaScript and TypeScript games.",
+   "pick": {
+    "repo": "colyseus/colyseus",
+    "score": 78.3,
+    "kind": "library",
+    "library": "npm create colyseus-app@latest (server); npm i colyseus.js (client).",
+    "why": "Only candidate (7.6k stars, pushed daily, MIT); Node and TypeScript, with client SDKs for JS, Unity, Defold, Godot (community) and Haxe. Scored 2026-12-13."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Godot's built-in high-level multiplayer often suffices for small peer-hosted games."
+  },
+  {
+   "id": "pixel-art",
+   "job": "Draw and animate pixel art and sprites in Aseprite from the agent.",
+   "when": "2D pixel-art games where the art should live in editable .aseprite files.",
+   "pick": {
+    "repo": "diivi/aseprite-mcp",
+    "score": 73.4,
+    "kind": "mcp",
+    "install": {
+     "type": "mcp",
+     "name": "aseprite",
+     "server": {
+      "command": "uv",
+      "args": [
+       "--directory",
+       "{project}/.tools/aseprite-mcp",
+       "run",
+       "-m",
+       "aseprite_mcp"
+      ]
+     },
+     "post": "In the project: git clone https://github.com/diivi/aseprite-mcp .tools/aseprite-mcp. Needs Python 3.13+, uv and Aseprite (paid); set ASEPRITE_PATH in .tools/aseprite-mcp/.env if Aseprite is not on PATH."
+    },
+    "why": "Only candidate (1.2k stars, pushed daily, MIT). Scored 2026-12-13."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Needs a licensed Aseprite. For sprite sheets from image generation without Aseprite, the indexed skills cover it (0x0funky/agent-sprite-forge, openai/skills hatch-pet, htdt/godogen asset-gen)."
+  },
+  {
+   "id": "native-render-framework",
+   "job": "Cross-platform low-level rendering framework for a custom C++ engine (Vulkan, Metal, DirectX 12, consoles).",
+   "when": "Only when building an engine from scratch for PC, mobile and console. Never for web or for Godot, Unity or Unreal projects.",
+   "pick": {
+    "repo": "ConfettiFX/The-Forge",
+    "score": 57.6,
+    "kind": "library",
+    "library": "C++: clone the repo and build with its per-platform project files.",
+    "why": "Only candidate (5.9k stars, Apache-2.0). Very heavy: a full framework, not a drop-in library. Scored 2026-12-13."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Large download and build. Almost every project should use an existing engine instead."
+  }
+ ],
+ "references": {
+  "about": "Known repos that are neither a slot pick nor a source of indexed skills: agents, demo and sample apps. Listed so the scout recognises them and can point to them; install.py never installs them.",
+  "repos": [
+   {
+    "repo": "openai/codex",
+    "score": 85.0,
+    "kind": "agent",
+    "what": "Codex CLI: OpenAI's terminal coding agent. Runs the skills in openai/skills and the plugins in openai/plugins.",
+    "when": "The user works in Codex rather than Claude Code, or wants a skill or plugin in Codex format.",
+    "note": "Its bundled sample skills (codex-rs/skills/src/assets/samples) are copies of openai/skills, so the repo is not indexed separately."
+   },
+   {
+    "repo": "openai/openai-sora-sample-app",
+    "score": 35.7,
+    "kind": "sample-app",
+    "what": "Sample app for OpenAI's Video API (Sora): text or image to short video clips.",
+    "when": "Generating AI video shots through the Sora API from code. Needs an OpenAI API key; paid per clip.",
+    "note": "Sample code (87 stars). For generated shots the connected cloud generators are usually quicker; local-ai-generation covers the no-credit case."
+   },
+   {
+    "repo": "openai/openai-fm",
+    "score": 44.8,
+    "kind": "demo",
+    "what": "Code for openai.fm, a demo of the OpenAI Speech API (voices plus style instructions).",
+    "when": "Auditioning voices and delivery styles for a voiceover before scripting it.",
+    "note": "The agent-facing route is the $speech skill (openai/skills:skills/.curated/speech). ElevenLabs is also connected."
+   },
+   {
+    "repo": "openai/openai-apps-sdk-examples",
+    "score": 44.3,
+    "kind": "examples",
+    "what": "Example ChatGPT apps built with the Apps SDK (MCP server plus UI widgets).",
+    "when": "Building an app or interactive widget that runs inside ChatGPT.",
+    "note": "See also the chatgpt-apps skill in openai/skills."
+   }
+  ]
+ }
+}
