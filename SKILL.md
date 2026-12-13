@@ -29,7 +29,7 @@ One scout for design, motion, 3D and games. Skills are read **online from GitHub
 | `list` / `remove` | what's installed in a project; take a slot or skill out | [reference/manage.md](reference/manage.md) |
 | `check` | does the lockfile match the installed skills? | [reference/check.md](reference/check.md) |
 | `hooks` | run the check automatically (Claude Code, Codex) | [reference/hooks.md](reference/hooks.md) |
-| `update` | get the latest skill-scout from GitHub (`/skill-scout update`) | [reference/update.md](reference/update.md) |
+| `update` | get the latest skill-scout from GitHub (`/skill-scout update`, `$skill-scout update` in Codex, `@skill-scout update` in the Antigravity IDE) | [reference/update.md](reference/update.md) |
 
 Routing:
 - **No command, a project task** ("what skills does this project need?"): Setup, then `toolchain` and `search`, then propose once.

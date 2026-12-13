@@ -1,6 +1,6 @@
 # update: get the latest skill-scout
 
-Load when the user asks to update or upgrade skill-scout itself ("/skill-scout update", "update the scout", "is there a newer skill-scout?").
+Load when the user asks to update or upgrade skill-scout itself ("/skill-scout update", "$skill-scout update", "@skill-scout update", "update the scout", "is there a newer skill-scout?").
 
 This updates the scout's own code, playbooks and published database from GitHub. It is not `refresh` ([refresh.md](refresh.md)), which rebuilds the database locally from its source repos, and it doesn't touch skills installed in projects (for those, `check.py --updates`).
 

@@ -54,7 +54,10 @@ Ask your agent, and it checks GitHub, shows what's new, and updates:
 |---|---|
 | Claude Code | `/skill-scout update` |
 | OpenAI Codex | `$skill-scout update` |
-| Google Antigravity | `/skill-scout update` |
+| Antigravity app or CLI | `/skill-scout update` |
+| Antigravity IDE (the editor) | type `@`, pick **skill-scout**, then `update` |
+
+Or just say "update skill-scout" in plain words: every agent picks the skill from its description.
 
 Or run it yourself:
 
@@ -96,7 +99,14 @@ To call it by name:
 |---|---|
 | Claude Code | `/skill-scout`, or "use skill-scout" |
 | OpenAI Codex | type `$skill-scout`, or pick it from `/skills` |
-| Google Antigravity | type `/skill-scout` in the message box, or mention "skill-scout" |
+| Antigravity app | type `/skill-scout` in the message box |
+| Antigravity CLI | type `/skill-scout`, or run `/skills` to see every skill |
+| Antigravity IDE (the editor) | type `@` in the agent panel and pick **skill-scout**; it shows as `@skill-scout` |
+
+Antigravity calls skills differently in its three products. Its docs give `/` for the app and the
+CLI, where `@` only adds files, folders, rules and past conversations. The docs don't say how the
+IDE does it; the IDE itself shows a chosen skill as `@skill-scout`. If your version doesn't list it
+under `@`, try `/`, or ask in plain words.
 
 ### What happens
 
