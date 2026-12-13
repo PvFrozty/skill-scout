@@ -1,6 +1,6 @@
 # Skill Scout
 
-A [Claude Code](https://claude.com/claude-code) skill that finds the right skills, MCP servers and
+An agent skill for [Claude Code](https://claude.com/claude-code), [OpenAI Codex](https://developers.openai.com/codex) and [Google Antigravity](https://antigravity.google) that finds the right skills, MCP servers and
 libraries on GitHub for a design, motion, 3D or game project, scores them, and installs the winners
 into **that project only**.
 
@@ -9,29 +9,49 @@ into **that project only**.
 - **One tool per job.** 29 "slots" (video composition, web motion, Blender, game physics, terrain,
   noise and so on) each have one evaluated pick, the alternatives that lost, and why.
 - **Scored head to head.** Two repos that do the same job are scored 0–100, and the higher one wins.
-- **Project-scoped installs.** Skills are copied into `<project>/.claude/skills/`, never into your
-  global `~/.claude`, and every install is recorded in a lockfile with its commit and the reason.
+- **Project-scoped installs.** Skills are copied into the project (`.claude/skills/` for Claude Code,
+  `.agents/skills/` for Codex and Antigravity), never into a global folder, and every install is
+  recorded in a lockfile with its commit and the reason.
 
 ## Requirements
 
-- Claude Code
+- Claude Code, OpenAI Codex or Google Antigravity
 - Python 3.9+ (the scripts use only the standard library)
 - [GitHub CLI](https://cli.github.com/) (`gh`), signed in with `gh auth login`
 - `git`
 
 ## Install
 
-Clone it into your personal skills folder so it is available in every project:
+Clone it into your agent's personal skills folder so it is available in every project:
+
+| Agent | Command | Then |
+|---|---|---|
+| **Claude Code** | `git clone https://github.com/PvFrozty/skill-scout ~/.claude/skills/skill-scout` | Start a new session |
+| **OpenAI Codex** (CLI, IDE extension, app) | `git clone https://github.com/PvFrozty/skill-scout ~/.agents/skills/skill-scout` | Codex picks it up by itself; restart Codex if it doesn't appear |
+| **Google Antigravity** (app, IDE, CLI) | `git clone https://github.com/PvFrozty/skill-scout ~/.gemini/config/skills/skill-scout` | In the CLI run `/skills reload`; otherwise start a new conversation |
+
+**Using more than one agent?** Clone it once and link the other folders to it, so one `git pull`
+updates them all:
 
 ```bash
-git clone https://github.com/PvFrozty/skill-scout ~/.claude/skills/skill-scout
+git clone https://github.com/PvFrozty/skill-scout ~/.agents/skills/skill-scout
+mkdir -p ~/.claude/skills ~/.gemini/config/skills
+ln -s ~/.agents/skills/skill-scout ~/.claude/skills/skill-scout
+ln -s ~/.agents/skills/skill-scout ~/.gemini/config/skills/skill-scout
 ```
 
-Start a new Claude Code session and the skill is picked up automatically.
+Codex documents that it follows linked skill folders. Antigravity's docs don't say, so if the skill
+doesn't show up there, clone a separate copy into `~/.gemini/config/skills/skill-scout` instead.
+
+**Just for one project?** Put it in the project instead: `.claude/skills/skill-scout` for Claude
+Code, or `.agents/skills/skill-scout` for Codex and Antigravity (both read that folder).
+
+To update later: `git -C <the folder you cloned into> pull`.
 
 ## Use it
 
-Just ask Claude, in a project folder:
+Open a project and ask your agent in plain words. It reads the skill's description and uses it
+when the task fits:
 
 - "Use skill-scout to find skills for this project"
 - "Which skills would help this Godot game?"
@@ -39,7 +59,15 @@ Just ask Claude, in a project folder:
 - "Find new Lottie skills on GitHub"
 - "List the skills installed in this project" / "Remove the web-motion skills"
 
-Claude reads the project, works out which slots it needs, searches the database, and proposes a
+To call it by name:
+
+| Agent | How |
+|---|---|
+| Claude Code | `/skill-scout`, or "use skill-scout" |
+| OpenAI Codex | type `$skill-scout`, or pick it from `/skills` |
+| Google Antigravity | type `/skill-scout` in the message box, or mention "skill-scout" |
+
+The agent reads the project, works out which slots it needs, searches the database, and proposes a
 short list: the toolchain slots as a table plus at most three craft skills. **Nothing is installed
 until you say yes to each item.** Before installing, it reads the skill and flags anything that
 sends data out, installs packages, needs keys or touches files outside the project.
@@ -83,13 +111,23 @@ $I --skill "EL4CTEO/blender-skills:skills/blender-core"      # one skill, id fro
 $I --remove web-motion                                       # remove a slot or a skill
 ```
 
+**Pick your agent with `--agent`** (default `claude`), so skills land where that agent looks:
+
+```bash
+$I --agent codex --slot web-motion          # OpenAI Codex
+$I --agent antigravity --slot web-motion    # Google Antigravity
+```
+
 It writes only inside the project:
 
-| File | What it holds |
-|---|---|
-| `.claude/skills/<name>/` | the copied skill, with `.scout-source` noting `repo:path @ commit` |
-| `.mcp.json` | MCP server entries, for slots that are MCP servers |
-| `.claude/scout-stack.json` | the lockfile: slots filled, single skills, scores and reasons |
+| File | Claude Code | Codex / Antigravity |
+|---|---|---|
+| Copied skills (each with `.scout-source` noting `repo:path @ commit`) | `.claude/skills/<name>/` | `.agents/skills/<name>/` |
+| Lockfile: slots filled, single skills, scores and reasons | `.claude/scout-stack.json` | `.agents/scout-stack.json` |
+| MCP servers, for slots that are MCP servers | written to `.mcp.json` | printed for you to add: Codex in `~/.codex/config.toml`, Antigravity in its MCP settings |
+
+It refuses to write into your home folder or any global agent folder (`~/.claude`, `~/.agents`,
+`~/.codex`, `~/.gemini`).
 
 Libraries and plugins are printed and recorded, not run, so you choose when to install them.
 
@@ -112,6 +150,16 @@ python3 $S/build_index.py --add OWNER/REPO --area "what it covers"   # add a new
 
 Each source is read with a shallow, temporary clone that is deleted afterwards.
 
+### Notes for Codex and Antigravity
+
+- The scripts reach GitHub through `gh` and `git`. If your agent runs commands in a sandbox
+  without network access, approve network access when it asks, or the search for new repos,
+  scoring and installs will fail. (Searching the database with `search.py` works offline.)
+- `install.py` copies skills with `git`. On a Mac where `git` says the Xcode licence hasn't been
+  accepted, run `sudo xcodebuild -license` once.
+- Some slots are Claude Code plugins or name always-on Claude skills (`impeccable`, `hyperframes`).
+  In other agents the scout skips those and checks the skills your agent already has.
+
 ## The rules it follows
 
 1. **One repo per job.** A filled slot refuses a second repo.
@@ -120,7 +168,7 @@ Each source is read with a shallow, temporary clone that is deleted afterwards.
 3. **The loser needs a reason**: a slot override that applies to this project, or `--reason`.
 4. **Same tool isn't the same job.** A craft recipe that *uses* GSAP isn't a duplicate of the GSAP
    knowledge pack; a second general GSAP guide is.
-5. **Project only.** The installer refuses your home folder and anything inside `~/.claude`.
+5. **Project only.** The installer refuses your home folder and the global agent folders.
 6. **Prefer what's already on.** If a skill you already have covers a slot, nothing rival is added.
 7. **A yes per item.** Nothing is installed without your OK for that item.
 8. **Read before copying.** Skills are read and flagged before they're installed.
@@ -181,7 +229,7 @@ the specific cases where an alternate is the right choice.
 
 | File | What it is |
 |---|---|
-| `SKILL.md` | The instructions Claude follows |
+| `SKILL.md` | The instructions the agent follows |
 | `index.json` | The skill database. Search it with `search.py`; it's too big to read whole |
 | `sources.json` | The GitHub repos the database is built from |
 | `slots.json` | The toolchain: one pick per job, its alternates and overrides |

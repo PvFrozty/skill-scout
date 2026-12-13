@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install into ONE project folder. Never writes to ~/.claude.
+"""Install into ONE project folder. Never writes to ~/.claude, ~/.agents, ~/.codex or ~/.gemini.
 
 Usage:
   install.py --project PATH --list
@@ -8,11 +8,16 @@ Usage:
   install.py --project PATH --skill "emilkowalski/skills:skills/animate" [--as NAME] [--reason "..."]
   install.py --project PATH --remove web-motion        # a slot
   install.py --project PATH --remove animate           # a single skill
+  install.py --project PATH --agent codex ...          # for OpenAI Codex or Google Antigravity
 
-Writes, all inside PATH:
-  .claude/skills/<name>/           copied skill folders (+ .scout-source with repo@commit)
-  .mcp.json                        MCP server entries
-  .claude/scout-stack.json         lockfile: slots filled and single skills, with scores and reasons
+--agent picks the folder the project's agent reads (default: claude):
+  claude                  .claude/skills/   MCP servers written to .mcp.json
+  codex, antigravity      .agents/skills/   MCP servers printed for you to add (not written)
+
+Writes, all inside PATH (<dir> is .claude or .agents):
+  <dir>/skills/<name>/             copied skill folders (+ .scout-source with repo@commit)
+  .mcp.json                        MCP server entries (claude only)
+  <dir>/scout-stack.json           lockfile: slots filled and single skills, with scores and reasons
 Libraries and plugins: the command is printed and recorded, not run.
 
 One repo per job is enforced:
@@ -39,11 +44,18 @@ IDX = json.load(open(os.path.join(ROOT, "index.json")))
 BY_ID = {s["id"].lower(): s for s in IDX["skills"]}
 ALWAYS_ON = {"animate", "impeccable", "design-critique", "hyperframes", "media-use", "skill-scout"}
 SIMILAR = 0.16
+AGENTS = {"claude": ".claude", "codex": ".agents", "antigravity": ".agents"}
+AGENT = "claude"
+BASE = ".claude"  # set from --agent in main()
+
+
+def skills_root(project):
+    return os.path.join(project, BASE, "skills")
 
 
 # ---------- lockfile ----------
 def lock_path(p):
-    return os.path.join(p, ".claude", "scout-stack.json")
+    return os.path.join(p, BASE, "scout-stack.json")
 
 
 def load_lock(p):
@@ -58,7 +70,7 @@ def load_lock(p):
 
 
 def save_lock(p, lock):
-    os.makedirs(os.path.join(p, ".claude"), exist_ok=True)
+    os.makedirs(os.path.join(p, BASE), exist_ok=True)
     with open(lock_path(p), "w") as f:
         json.dump(lock, f, indent=2)
     old = os.path.join(p, ".claude", "motion-stack.json")
@@ -82,18 +94,18 @@ def fetch(repo, paths, dest):
 
 def target_name(project, repo, path, want):
     base = want or (repo.split("/")[1] if path == "." else os.path.basename(path.rstrip("/")))
-    root = os.path.join(project, ".claude", "skills")
+    root = skills_root(project)
     if not want and (base in ALWAYS_ON or os.path.exists(os.path.join(root, base))):
         base = f"{repo.split('/')[0].lower()}-{base}"
     if os.path.exists(os.path.join(root, base)):
-        sys.exit(f"refused: .claude/skills/{base} already exists. Remove it or pass --as NAME.")
+        sys.exit(f"refused: {BASE}/skills/{base} already exists. Remove it or pass --as NAME.")
     return base
 
 
 def copy_skills(project, repo, paths, names, dry):
     if dry:
         return None
-    root = os.path.join(project, ".claude", "skills")
+    root = skills_root(project)
     with tempfile.TemporaryDirectory() as tmp:
         src = os.path.join(tmp, "r")
         sha = fetch(repo, paths, src)
@@ -112,7 +124,22 @@ def copy_skills(project, repo, paths, names, dry):
     return sha
 
 
+def mcp_snippet(name, server):
+    """The entry to add by hand in Codex (config.toml) or Antigravity (mcp_config.json)."""
+    if AGENT == "codex":
+        lines = [f"[mcp_servers.{name}]", f"command = {json.dumps(server.get('command', ''))}",
+                 f"args = {json.dumps(server.get('args', []))}"]
+        if server.get("env"):
+            lines.append("env = { " + ", ".join(f"{k} = {json.dumps(v)}" for k, v in server["env"].items()) + " }")
+        return "add to ~/.codex/config.toml:\n    " + "\n    ".join(lines)
+    return ("add in Antigravity's MCP settings (mcp_config.json):\n    "
+            + json.dumps({"mcpServers": {name: server}}))
+
+
 def write_mcp(project, spec, dry):
+    if AGENT != "claude":
+        server = json.loads(json.dumps(spec["server"]).replace("{project}", os.path.abspath(project).replace("\\", "/")))
+        return mcp_snippet(spec["name"], server)
     p = os.path.join(project, ".mcp.json")
     cfg = json.load(open(p)) if os.path.exists(p) else {"mcpServers": {}}
     if spec["name"] in cfg.setdefault("mcpServers", {}):
@@ -122,6 +149,7 @@ def write_mcp(project, spec, dry):
     if not dry:
         with open(p, "w") as f:
             json.dump(cfg, f, indent=2)
+    return None
 
 
 # ---------- slot install ----------
@@ -162,11 +190,15 @@ def do_slot(a, lock):
         paths = list(inst["skills"]) + list(a.optional)
         names = [target_name(a.project, pick["repo"], p, inst.get("as") if p == "." else None) for p in paths]
         entry.update(commit=copy_skills(a.project, pick["repo"], paths, names, a.dry_run), skills=names)
-        say.append(f"skills -> .claude/skills/{{{', '.join(names)}}}")
+        say.append(f"skills -> {BASE}/skills/{{{', '.join(names)}}}")
     if kind == "mcp":
-        write_mcp(a.project, inst, a.dry_run)
+        manual = write_mcp(a.project, inst, a.dry_run)
         entry["mcp"] = inst["name"]
-        say.append(f"MCP server '{inst['name']}' -> .mcp.json")
+        if manual:
+            entry["mcp_manual"] = True
+            say.append(f"MCP server '{inst['name']}': RUN YOURSELF, {manual}")
+        else:
+            say.append(f"MCP server '{inst['name']}' -> .mcp.json")
         if inst.get("post"):
             say.append(f"RUN YOURSELF: {inst['post']}")
     if kind == "plugin":
@@ -214,7 +246,7 @@ def do_skill(a, lock):
     name = target_name(a.project, s["repo"], s["path"], a.as_name)
     sha = copy_skills(a.project, s["repo"], [s["path"]], [name], a.dry_run)
     reason = a.reason or "fits the task"
-    say = [f"skill -> .claude/skills/{name}"]
+    say = [f"skill -> {BASE}/skills/{name}"]
     if s["extras"]:
         say.append(f"has {', '.join(s['extras'])}: read them before use")
     report(a, f"skill {s['id']}", say, reason)
@@ -230,11 +262,13 @@ def do_skill(a, lock):
 
 # ---------- remove / list ----------
 def do_remove(a, lock):
-    root = os.path.join(a.project, ".claude", "skills")
+    root = skills_root(a.project)
     if a.remove in lock["slots"]:
         e = lock["slots"].pop(a.remove)
         names = e.get("skills", [])
-        if e.get("mcp"):
+        if e.get("mcp") and e.get("mcp_manual"):
+            print(f"note: remove MCP server {e['mcp']} from your agent's MCP settings yourself")
+        elif e.get("mcp"):
             p = os.path.join(a.project, ".mcp.json")
             cfg = json.load(open(p))
             cfg.get("mcpServers", {}).pop(e["mcp"], None)
@@ -256,7 +290,7 @@ def do_remove(a, lock):
         d = os.path.join(root, n)
         if os.path.isdir(d):
             shutil.rmtree(d)
-            print(f"removed .claude/skills/{n}")
+            print(f"removed {BASE}/skills/{n}")
         lock["skills"].pop(n, None)
 
 
@@ -268,7 +302,7 @@ def do_list(a, lock):
     print("SINGLE SKILLS")
     for n, e in lock["skills"].items():
         print(f"  {n:30} {e['id']}  ({e['reason']})")
-    root = os.path.join(a.project, ".claude", "skills")
+    root = skills_root(a.project)
     legacy = [n for n in (sorted(os.listdir(root)) if os.path.isdir(root) else [])
               if os.path.exists(os.path.join(root, n, ".scout-source")) and n not in lock["skills"]
               and not any(n in e.get("skills", []) for e in lock["slots"].values())]
@@ -295,11 +329,17 @@ def main():
     ap.add_argument("--remove")
     ap.add_argument("--list", "--plan", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--agent", choices=sorted(AGENTS), default="claude",
+                    help="which agent the project uses: claude (.claude/skills) or codex/antigravity (.agents/skills)")
     a = ap.parse_args()
+    global AGENT, BASE
+    AGENT, BASE = a.agent, AGENTS[a.agent]
     a.project = os.path.realpath(os.path.expanduser(a.project))
     home = os.path.realpath(os.path.expanduser("~"))
-    if a.project == home or a.project.startswith(os.path.join(home, ".claude")):
-        sys.exit("refused: give a project folder, not the home folder or anything inside ~/.claude")
+    globals_ = [os.path.join(home, d) for d in (".claude", ".agents", ".codex", ".gemini")]
+    if a.project == home or any(a.project == g or a.project.startswith(g + os.sep) for g in globals_):
+        sys.exit("refused: give a project folder, not the home folder or anything inside "
+                 "~/.claude, ~/.agents, ~/.codex or ~/.gemini")
     if not os.path.isdir(a.project):
         sys.exit(f"no such folder: {a.project}")
     lock = load_lock(a.project)
