@@ -1,10 +1,10 @@
 ---
 name: skill-scout
-description: Finds and installs the right skills, MCP servers and libraries for a design or motion project, from an online database of 1,532 GitHub skills (Emil Kowalski motion, Jakub Krehel polish, MengTo web/3D/illustration, Owl-Listener UX, ConardLi, Elaya, GSAP, Remotion, Blender, Chrome DevTools, Lottie, anidoodle, papercraft, hallmark, unslop, taste-skill, OpenScreen, sprite-stacking) plus 29 scored motion-toolchain slots (video-as-code, web motion, screen-recorded demos, 3D, Lottie, compositing/VFX, local AI generation, captions, page capture...). Enforces one repo per job, picks the top-scoring repo when two compete, and installs into the current project only. Use at the start of any website, UI, landing page, animation, motion graphics, video, explainer, 3D/WebGL/Blender, design-system or UX task; when asked what skills or repos a project needs, "is X better than Y", to find new skills on GitHub; to enable, disable, list or update scout skills; or to update skill-scout itself.
+description: Finds and installs the right skills, MCP servers and libraries for a project from an online database of 1,533 GitHub skills: web and UI design, motion, video, Blender and 3D, games (Godot, Three.js, Unity, Unreal), fiction writing and worldbuilding, de-AI-ing prose, deep research, and AI image and film direction, plus 29 scored toolchain slots (video-as-code, web motion, 3D, Lottie, compositing, captions, game physics, terrain...). Enforces one repo per job, picks the top-scoring repo when two compete, and installs into the current project only. Use at the start of any website, UI, animation, video, 3D/Blender, game, design-system, UX, fiction, worldbuilding, research or AI-art task; when asked what skills or repos a project needs, "is X better than Y", to find new skills on GitHub; to enable, disable, list or update scout skills; or to update skill-scout itself.
 ---
 # Skill Scout
 
-One scout for design, motion, 3D and games. Skills are read **online from GitHub** through a database, never kept as local clones, and installed **into the current project only**. Works in Claude Code, OpenAI Codex and Google Antigravity.
+One scout for design, motion, 3D, games, writing and research. Skills are read **online from GitHub** through a database, never kept as local clones, and installed **into the current project only**. Works in Claude Code, OpenAI Codex and Google Antigravity.
 
 ## Setup
 
@@ -35,7 +35,7 @@ Routing:
 - **No command, a project task** ("what skills does this project need?"): Setup, then `toolchain` and `search`, then propose once.
 - **A named or clearly implied command:** load its playbook. Ask once if two fit. `update` is the scout itself; `refresh` is its database.
 - **`update` needs no project:** skip the context script for it.
-- **Not a design, motion, 3D or game task:** stop silently.
+- **Not a design, motion, 3D, game, writing, research or AI-art task:** stop silently.
 
 ## Rules
 1. **One repo per job.** Never install two repos that do the same job. `install.py` refuses a filled slot, and asks for `--reason` when a skill may overlap an installed one.

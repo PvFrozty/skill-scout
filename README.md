@@ -1,10 +1,10 @@
 # Skill Scout
 
 An agent skill for [Claude Code](https://claude.com/claude-code), [OpenAI Codex](https://developers.openai.com/codex) and [Google Antigravity](https://antigravity.google) that finds the right skills, MCP servers and
-libraries on GitHub for a design, motion, 3D or game project, scores them, and installs the winners
+libraries on GitHub for a design, motion, 3D, game, writing or research project, scores them, and installs the winners
 into **that project only**.
 
-- **A searchable database.** `index.json` lists 1,532 skills from 44 GitHub repos: web design,
+- **A searchable database.** `index.json` lists 1,533 skills from 45 GitHub repos: web design,
   motion, video, Blender, 3D, UX, game development (Godot, Three.js, Unity, Unreal and more),
   fiction writing and worldbuilding, de-AI-ing prose, deep research, and AI image and film direction.
 - **One tool per job.** 29 "slots" (video composition, web motion, Blender, game physics, terrain,
@@ -92,6 +92,7 @@ when the task fits:
 - "Which skills would help this Godot game?"
 - "Is GSAP or Motion better for this landing page?"
 - "Find new Lottie skills on GitHub"
+- "Which skills would help me write and worldbuild a fantasy novel?"
 - "List the skills installed in this project" / "Remove the web-motion skills"
 
 To call it by name:

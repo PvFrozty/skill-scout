@@ -176,6 +176,10 @@
     {
       "repo": "weaiw/storybook-generator-skill",
       "area": "consistent AI picture-book workflow: character & style bible before image generation, page continuity QA"
+    },
+    {
+      "repo": "199-biotechnologies/claude-deep-research-skill",
+      "area": "8-phase deep research pipeline with source credibility scoring and automated citation validation (MIT stated in the README only; no LICENSE file)"
     }
   ],
   "jobs": {

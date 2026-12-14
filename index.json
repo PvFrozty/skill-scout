@@ -395,6 +395,15 @@
    "license": "MIT",
    "indexed": "2026-12-15",
    "count": 1
+  },
+  "199-biotechnologies/claude-deep-research-skill": {
+   "commit": "f2f2c0f",
+   "score": 50.6,
+   "stars": 1241,
+   "pushed": "2026-04-11",
+   "license": "none",
+   "indexed": "2026-12-15",
+   "count": 1
   }
  },
  "skills": [
@@ -463,6 +472,20 @@
    "extras": [
     "references",
     "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "199-biotechnologies/claude-deep-research-skill:.",
+   "repo": "199-biotechnologies/claude-deep-research-skill",
+   "path": ".",
+   "name": "deep-research",
+   "description": "Use when the user needs multi-source research with citation tracking, evidence persistence, and structured report generation. Triggers on \"deep research\", \"comprehensive analysis\", \"research report\", \"compare X vs Y\", \"analyze trends\", or \"state of the art\". Not for simple lookups, debugging, or...",
+   "extras": [
+    "scripts",
+    "templates"
    ],
    "bundle": false,
    "job": null,
