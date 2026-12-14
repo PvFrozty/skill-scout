@@ -5,10 +5,12 @@ Usage:
   build_index.py                 # rebuild every repo in sources.json
   build_index.py --add OWNER/REPO [--area "what it covers"]   # add a source and rebuild it
   build_index.py --only OWNER/REPO                            # rebuild one repo
+  build_index.py --no-scan ...                                # skip the safety scan (not recommended)
 
 For each source repo: shallow, blob-less clone into a temp folder, check out only SKILL.md files,
 read their frontmatter, list sibling scripts/assets/templates from the git tree, score the repo with
-evaluate.py, tag each skill with a job (slot) when it does a slot's job, then delete the temp folder.
+evaluate.py, tag each skill with a job (slot) when it does a slot's job, run the safety scan (scan.py) and
+record its findings on the repo, then delete the temp folder. A repo the scan flags RISK is shown loudly.
 """
 import argparse
 import datetime as dt
@@ -23,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from evaluate import score_repo  # noqa: E402
+import scan  # noqa: E402
 
 SOURCES = os.path.join(ROOT, "sources.json")
 INDEX = os.path.join(ROOT, "index.json")
@@ -63,6 +66,8 @@ SLOT_REPOS = {}
 for _s in SLOTS["slots"]:
     for _r in [_s["pick"]["repo"]] + [x["repo"] for x in _s.get("alternates", [])]:
         SLOT_REPOS[_r.lower()] = _s["id"]
+# Repos that are a slot's COMPANION: a different job in the same area, never a rival of the pick.
+COMPANION_REPOS = {c["repo"].lower(): _s["id"] for _s in SLOTS["slots"] for c in _s.get("companions", [])}
 
 
 def job_for(repo, key, name, desc, manual):
@@ -109,8 +114,11 @@ def index_repo(repo, manual):
             nested = any(o != path and o.startswith(prefix) for o in dirs) if path != "." else len(dirs) > 1
             key = f"{repo}:{path}"
             job, maybe = job_for(repo, key, name, desc, manual)
-            out.append({"id": key, "repo": repo, "path": path, "name": name, "description": desc,
-                        "extras": extras, "bundle": nested, "job": job, "maybe_job": maybe})
+            row = {"id": key, "repo": repo, "path": path, "name": name, "description": desc,
+                   "extras": extras, "bundle": nested, "job": job, "maybe_job": maybe}
+            if repo.lower() in COMPANION_REPOS and key not in manual:
+                row.update(job=None, maybe_job=None, companion_of=COMPANION_REPOS[repo.lower()])
+            out.append(row)
         # a repo that ships the same skill twice (skills/x and plugins/p/skills/x) keeps the shortest path
         seen, deduped = {}, []
         for s in sorted(out, key=lambda s: (s["path"].count("/"), s["path"])):
@@ -126,6 +134,7 @@ def main():
     ap.add_argument("--add")
     ap.add_argument("--area", default="")
     ap.add_argument("--only")
+    ap.add_argument("--no-scan", action="store_true")
     a = ap.parse_args()
 
     src = json.load(open(SOURCES))
@@ -146,9 +155,24 @@ def main():
             print(f"  {repo}: FAILED ({(e.stderr or '').strip()[:120]})")
             continue
         sc = score_repo(repo)
+        old = idx["repos"].get(repo) or {}
         idx["repos"][repo] = {"commit": sha, "score": sc.get("score"), "stars": sc.get("stars"),
                               "pushed": sc.get("pushed"), "license": sc.get("license"),
                               "indexed": dt.date.today().isoformat(), "count": len(skills)}
+        if a.no_scan:
+            if old.get("safety"):
+                idx["repos"][repo]["safety"] = old["safety"]
+        else:
+            try:
+                idx["repos"][repo]["safety"] = safety = scan.scan_repo(repo)
+                counts = ", ".join(f"{k} {v}" for k, v in sorted(safety["counts"].items())) or "nothing found"
+                print(f"  {repo}: safety {safety['level'].upper()} ({counts})")
+                if safety["level"] == "risk":
+                    print("  !! RISK: read these before anyone installs from this repo:")
+                    for line in scan.describe(scan.applies(safety, ["."]), repo)[1:]:
+                        print("  " + line)
+            except subprocess.CalledProcessError as e:
+                print(f"  {repo}: safety scan FAILED ({(e.stderr or '').strip()[:120]})")
         idx["skills"] = [s for s in idx["skills"] if s["repo"] != repo] + skills
         hard = sum(1 for s in skills if s["job"])
         soft = sum(1 for s in skills if s["maybe_job"])

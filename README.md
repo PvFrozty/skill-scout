@@ -173,8 +173,14 @@ $I --slot web-motion --dry-run                               # preview first
 $I --slot web-motion --optional skills/gsap-react            # fill a slot with its pick
 $I --slot web-motion --use motiondivision/motion --reason "..."   # use an alternate, with a reason
 $I --skill "EL4CTEO/blender-skills:skills/blender-core"      # one skill, id from search.py
+$I --slot pixel-art --companion xikhar/pixelcore             # a slot's companion (a different job)
+$I --skill "OWNER/REPO:path" --accept-risk                   # only after reading the RISK lines
 $I --remove web-motion                                       # remove a slot or a skill
 ```
+
+Before anything is copied, the installer **scans exactly the files it fetched** and prints what it
+found (see [Safety scan](#safety-scan)). A RISK finding stops the install with nothing copied;
+`--accept-risk` goes ahead once you've read the lines. The level is written into the lockfile.
 
 **Pick your agent with `--agent`** (default `claude`), so skills land where that agent looks:
 
@@ -218,7 +224,29 @@ python3 $S/build_index.py --only gamedev-skills/awesome-gamedev-agent-skills
 python3 $S/build_index.py --add OWNER/REPO --area "what it covers"   # add a new source
 ```
 
-Each source is read with a shallow, temporary clone that is deleted afterwards.
+Each source is read with a shallow, temporary clone that is deleted afterwards. Adding or
+rebuilding a source also runs the safety scan and stores the findings in `index.json`.
+
+### Safety scan
+
+`scan.py` reads a repo's files (it never runs them) and looks for what they could do on your machine:
+
+| Level | What it means |
+|---|---|
+| **RISK** (stops an install) | npm install hooks, a download piped into a shell (`curl ... \| bash`), executables (`.exe`, `.so`, `.dylib`, `.node`...), code that runs decoded strings, changes to shell profiles, cron, launch agents or `/etc`, `rm -rf` of home or root |
+| **CAUTION** (shown) | network calls, package installs, `sudo`, home-folder paths, credential files and API-key variables, shipped agent hooks or MCP servers, minified code, large encoded data, compiled or data files |
+| **CLEAN** | none of these |
+
+Tests, examples, demos and docs, and Markdown other than `SKILL.md`, are capped at CAUTION, because
+the agent doesn't run them. A finding is a pattern, not a verdict: each comes with its file and line.
+
+```bash
+python3 $S/scan.py OWNER/REPO                   # scan one repo now
+python3 $S/scan.py --all --write                # re-scan the whole catalogue (a few minutes)
+python3 $S/scan.py --skill "OWNER/REPO:path"    # the findings for one skill's folder
+```
+
+Search results carry a `[safety ...]` tag when a skill's own folder has findings.
 
 ### The drift check and its hook
 
@@ -285,6 +313,7 @@ Borrowed from the structure of the [impeccable](https://impeccable.style) skill:
 | install | `reference/install.md` | `install.py` |
 | discover | `reference/discover.md` | `discover.py` |
 | refresh | `reference/refresh.md` | `build_index.py`, `discover.py --refresh` |
+| scan | `reference/scan.md` | `scan.py` |
 | list / remove | `reference/manage.md` | `install.py --list`, `--remove` |
 | check | `reference/check.md` | `check.py` |
 | hooks | `reference/hooks.md` | `hooks.py` |
@@ -296,12 +325,14 @@ Borrowed from the structure of the [impeccable](https://impeccable.style) skill:
 2. **Two candidates, keep the top.** The higher score wins. If the gap is under 5 points, it's
    decided on project fit (stack already in use, licence, output) and the reason is written down.
 3. **The loser needs a reason**: a slot override that applies to this project, or `--reason`.
+   A slot's **companions** aren't losers: they do a different job in the same area and need no reason.
 4. **Same tool isn't the same job.** A craft recipe that *uses* GSAP isn't a duplicate of the GSAP
    knowledge pack; a second general GSAP guide is.
 5. **Project only.** The installer refuses your home folder and the global agent folders.
 6. **Prefer what's already on.** If a skill you already have covers a slot, nothing rival is added.
 7. **A yes per item.** Nothing is installed without your OK for that item.
-8. **Read before copying.** Skills are read and flagged before they're installed.
+8. **Read before copying.** Every repo is safety-scanned when it's added and again before install;
+   a RISK finding needs your yes.
 
 ## How repos are scored
 
@@ -355,6 +386,12 @@ is better, so close calls are read side by side.
 Each slot in `slots.json` also lists its losing alternates with `lost_because`, and `overrides`:
 the specific cases where an alternate is the right choice.
 
+A slot can also list **companions**: repos that do a different job in the same area, so they are not
+rivals of the pick and install with or without it. `pixel-art` has three: `xikhar/pixelcore` (pixel art
+drawn in code), `cayden970207/nb3-pixel-character-craft` (character sprite sheets from an image
+model, early) and `0x0funky/agent-sprite-forge` (sprites, maps and media from an image model).
+`search.py --slot pixel-art` lists them, and `install.py --list` shows them under their slot.
+
 ## Files
 
 | File | What it is |
@@ -363,8 +400,8 @@ the specific cases where an alternate is the right choice.
 | `reference/` | One playbook per command, loaded only when that command runs |
 | `index.json` | The skill database. Search it with `search.py`; it's too big to read whole |
 | `sources.json` | The GitHub repos the database is built from |
-| `slots.json` | The toolchain: one pick per job, its alternates and overrides |
-| `scripts/` | `context`, `search`, `evaluate`, `install`, `check`, `hooks`, `update`, `discover`, `build_index` |
+| `slots.json` | The toolchain: one pick per job, its alternates, overrides and companions |
+| `scripts/` | `context`, `search`, `evaluate`, `install`, `scan`, `check`, `hooks`, `update`, `discover`, `build_index` |
 
 ## Contributing
 

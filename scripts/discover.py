@@ -24,6 +24,7 @@ from evaluate import CLOSE_CALL, days_since, score_repo, verdict  # noqa: E402
 CATALOG = json.load(open(os.path.join(HERE, "..", "slots.json")))
 KNOWN = {s["pick"]["repo"].lower() for s in CATALOG["slots"]} | {
     a["repo"].lower() for s in CATALOG["slots"] for a in s.get("alternates", [])} | {
+    c["repo"].lower() for s in CATALOG["slots"] for c in s.get("companions", [])} | {
     r["repo"].lower() for r in json.load(open(os.path.join(HERE, "..", "sources.json")))["repos"]}
 
 

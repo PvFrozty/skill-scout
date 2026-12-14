@@ -6,6 +6,7 @@ Usage:
   install.py --project PATH --slot web-motion [--optional skills/gsap-react ...] [--dry-run]
   install.py --project PATH --slot web-motion --use motiondivision/motion [--reason "..."]
   install.py --project PATH --skill "emilkowalski/skills:skills/animate" [--as NAME] [--reason "..."]
+  install.py --project PATH --slot pixel-art --companion xikhar/pixelcore   # a slot's companion (a different job)
   install.py --project PATH --remove web-motion        # a slot
   install.py --project PATH --remove animate           # a single skill
   install.py --project PATH --agent codex ...          # for OpenAI Codex or Google Antigravity
@@ -19,6 +20,10 @@ Writes, all inside PATH (<dir> is .claude or .agents):
   .mcp.json                        MCP server entries (claude only)
   <dir>/scout-stack.json           lockfile: slots filled and single skills, with scores and reasons
 After every install or removal it runs check.py and prints whether the lockfile matches the folders.
+
+Safety: before anything is copied, the exact files fetched are scanned (scan.py) and the findings
+printed. A RISK finding (install hooks, piping a download into a shell, binaries, obfuscated code,
+system changes) stops the install unless --accept-risk is given after a person has read the lines.
 Libraries and plugins: the command is printed and recorded, not run.
 
 One repo per job is enforced:
@@ -48,6 +53,10 @@ SIMILAR = 0.16
 AGENTS = {"claude": ".claude", "codex": ".agents", "antigravity": ".agents"}
 AGENT = "claude"
 BASE = ".claude"  # set from --agent in main()
+ACCEPT_RISK = False  # set from --accept-risk in main()
+LAST_SAFETY = {}  # the live scan of the last copy: level and counts, written into the lockfile
+sys.path.insert(0, HERE)
+import scan  # noqa: E402
 
 
 def skills_root(project):
@@ -131,11 +140,13 @@ def target_name(project, repo, path, want):
 
 def copy_skills(project, repo, paths, names, dry):
     if dry:
+        show_recorded_safety(repo, paths)
         return None
     root = skills_root(project)
     with tempfile.TemporaryDirectory() as tmp:
         src = os.path.join(tmp, "r")
         sha = fetch(repo, paths, src)
+        check_safety(repo, src, paths, sha)
         os.makedirs(root, exist_ok=True)
         for p, name in zip(paths, names):
             s = os.path.join(src, p)
@@ -149,6 +160,31 @@ def copy_skills(project, repo, paths, names, dry):
             open(md, "w", encoding="utf-8").write(text)
             open(os.path.join(d, ".scout-source"), "w").write(f"{repo}:{p} @ {sha}\n")
     return sha
+
+
+def check_safety(repo, src, paths, sha):
+    """Scan exactly what was fetched, print it, and stop on RISK unless --accept-risk."""
+    rels = []
+    for p in paths:
+        base = src if p == "." else os.path.join(src, p)
+        for dirpath, dirs, files in os.walk(base):
+            dirs[:] = [d for d in dirs if d != ".git"]
+            rels += [os.path.relpath(os.path.join(dirpath, f), src) for f in files]
+    s = scan.summarize(scan.scan_files(src, sorted(set(rels))), sha)
+    LAST_SAFETY.clear()
+    LAST_SAFETY.update(level=s["level"], counts=s["counts"], scanned=s["scanned"])
+    for line in scan.describe(scan.applies(s, ["."]), repo):
+        print("  " + line)
+    if s["level"] == "risk" and not ACCEPT_RISK:
+        sys.exit(f"refused: the scan found RISK in {repo} (lines above). Nothing was copied. Read those lines; "
+                 f"install only if they are fine for this project, with --accept-risk.")
+
+
+def show_recorded_safety(repo, paths):
+    """For --dry-run: the findings recorded in the catalogue when the repo was added."""
+    rec = (IDX["repos"].get(repo) or {}).get("safety")
+    for line in scan.describe(scan.applies(rec, paths), repo):
+        print("  " + line + ("  (recorded in the catalogue; a real install scans again)" if line.startswith("safety:") else ""))
 
 
 def mcp_snippet(name, server):
@@ -180,8 +216,38 @@ def write_mcp(project, spec, dry):
 
 
 # ---------- slot install ----------
+def do_companion(a, lock, slot):
+    comp = next((c for c in slot.get("companions", []) if c["repo"].lower() == a.companion.lower()), None)
+    if not comp:
+        names = ", ".join(c["repo"] for c in slot.get("companions", [])) or "none"
+        sys.exit(f"refused: {a.companion} is not a companion of slot {a.slot} (companions: {names}).")
+    key = f"{a.slot}~{comp['repo']}"
+    if key in lock["slots"]:
+        sys.exit(f"refused: {comp['repo']} is already installed as a companion of {a.slot}.")
+    inst = comp.get("install") or {}
+    entry = {"repo": comp["repo"], "companion_of": a.slot, "reason": a.reason or comp["job"],
+             "installed": dt.date.today().isoformat()}
+    say = []
+    if inst.get("skills"):
+        paths = list(inst["skills"]) + list(a.optional)
+        names = [target_name(a.project, comp["repo"], p, inst.get("as") if p == "." else None) for p in paths]
+        entry.update(commit=copy_skills(a.project, comp["repo"], paths, names, a.dry_run), skills=names)
+        if LAST_SAFETY and not a.dry_run:
+            entry["safety"] = LAST_SAFETY.get("level")
+        say.append(f"skills -> {BASE}/skills/{{{', '.join(names)}}}")
+    if comp.get("needs"):
+        say.append(f"needs: {comp['needs']}")
+    if comp.get("maturity"):
+        say.append(f"maturity: {comp['maturity'].upper()}{': ' + comp['note'] if comp.get('note') else ''}")
+    report(a, f"slot {a.slot} companion: {comp['repo']}", say, entry["reason"])
+    if not a.dry_run:
+        lock["slots"][key] = entry
+
+
 def do_slot(a, lock):
     slot = SLOTS.get(a.slot) or sys.exit(f"unknown slot; slots: {', '.join(SLOTS)}")
+    if a.companion:
+        return do_companion(a, lock, slot)
     key = a.slot
     if a.slot in lock["slots"]:
         filled = lock["slots"][a.slot]["repo"]
@@ -217,6 +283,8 @@ def do_slot(a, lock):
         paths = list(inst["skills"]) + list(a.optional)
         names = [target_name(a.project, pick["repo"], p, inst.get("as") if p == "." else None) for p in paths]
         entry.update(commit=copy_skills(a.project, pick["repo"], paths, names, a.dry_run), skills=names)
+        if LAST_SAFETY and not a.dry_run:
+            entry["safety"] = LAST_SAFETY.get("level")
         say.append(f"skills -> {BASE}/skills/{{{', '.join(names)}}}")
     if kind == "mcp":
         manual = write_mcp(a.project, inst, a.dry_run)
@@ -274,6 +342,8 @@ def do_skill(a, lock):
     sha = copy_skills(a.project, s["repo"], [s["path"]], [name], a.dry_run)
     reason = a.reason or "fits the task"
     say = [f"skill -> {BASE}/skills/{name}"]
+    if s.get("companion_of"):
+        say.append(f"a companion in slot {s['companion_of']}: a different job from the pick, so no --reason needed")
     if s["extras"]:
         say.append(f"has {', '.join(s['extras'])}: read them before use")
     report(a, f"skill {s['id']}", say, reason)
@@ -282,6 +352,8 @@ def do_skill(a, lock):
         lock["skills"][name] = {"id": s["id"], "repo": s["repo"], "commit": sha, "job": s["job"] or s["maybe_job"],
                                 "repo_score": (IDX["repos"].get(s["repo"]) or {}).get("score"),
                                 "reason": reason, "installed": today}
+        if LAST_SAFETY:
+            lock["skills"][name]["safety"] = LAST_SAFETY.get("level")
         if s["job"] and s["job"] not in lock["slots"]:
             lock["slots"][s["job"]] = {"repo": s["repo"], "reason": f"via single skill {name}: {reason}",
                                        "skills": [name], "installed": today}
@@ -326,6 +398,14 @@ def do_list(a, lock):
     for sid, s in SLOTS.items():
         e = lock["slots"].get(sid)
         print(f"  {sid:22} " + (f"FILLED  {e['repo']}" if e else f"open    (pick: {s['pick']['repo']})"))
+        for k, x in lock["slots"].items():
+            if k.startswith(sid + "~"):
+                print(f"  {'':22} + companion {x['repo']}")
+            elif k.startswith(sid + "+"):
+                print(f"  {'':22} + alongside {x['repo']}")
+        comps = [c["repo"] for c in s.get("companions", []) if f"{sid}~{c['repo']}" not in lock["slots"]]
+        if comps:
+            print(f"  {'':22}   companions available: {', '.join(comps)}")
     print("SINGLE SKILLS")
     for n, e in lock["skills"].items():
         print(f"  {n:30} {e['id']}  ({e['reason']})")
@@ -349,6 +429,9 @@ def main():
     ap.add_argument("--project", required=True)
     ap.add_argument("--slot")
     ap.add_argument("--use")
+    ap.add_argument("--companion", help="with --slot: install one of the slot's companions (a different job)")
+    ap.add_argument("--accept-risk", action="store_true",
+                    help="install even though the safety scan found RISK (only after reading the lines)")
     ap.add_argument("--skill")
     ap.add_argument("--as", dest="as_name")
     ap.add_argument("--reason")
@@ -359,8 +442,8 @@ def main():
     ap.add_argument("--agent", choices=sorted(AGENTS), default="claude",
                     help="which agent the project uses: claude (.claude/skills) or codex/antigravity (.agents/skills)")
     a = ap.parse_args()
-    global AGENT, BASE
-    AGENT, BASE = a.agent, AGENTS[a.agent]
+    global AGENT, BASE, ACCEPT_RISK
+    AGENT, BASE, ACCEPT_RISK = a.agent, AGENTS[a.agent], a.accept_risk
     a.project = os.path.realpath(os.path.expanduser(a.project))
     home = os.path.realpath(os.path.expanduser("~"))
     globals_ = [os.path.join(home, d) for d in (".claude", ".agents", ".codex", ".gemini")]

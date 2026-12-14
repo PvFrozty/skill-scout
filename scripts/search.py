@@ -52,6 +52,20 @@ def rscore(repo):
     return (IDX["repos"].get(repo) or {}).get("score") or 0
 
 
+def safety_tag(s):
+    """Short note from the repo's recorded safety scan (scan.py), for the folders this skill copies."""
+    rec = (IDX["repos"].get(s["repo"]) or {}).get("safety")
+    if not rec:
+        return "safety: not scanned"
+    pre = "" if s["path"] == "." else s["path"].rstrip("/") + "/"
+    mine = [(f, lv) for f, lv in rec.get("by_file", []) if f.startswith(pre)]
+    if not mine:
+        return ""
+    level = "RISK" if any(lv == "risk" for _, lv in mine) else "caution"
+    kinds = sorted({f["kind"] for f in rec.get("findings", []) if f["file"].startswith(pre)})
+    return f"safety {level}" + (f": {', '.join(kinds)}" if kinds else "") + " (scan.py --skill ID)"
+
+
 def hits(s, terms, need_all):
     text = f"{s['name']} {s['path']} {s['description']}".lower()
     found = [t for t in terms if t in text]
@@ -96,7 +110,7 @@ def main():
     if a.repo:
         pool = [s for s in pool if s["repo"].lower() == a.repo.lower()]
     if a.slot:
-        pool = [s for s in pool if a.slot in (s["job"], s["maybe_job"])]
+        pool = [s for s in pool if a.slot in (s["job"], s["maybe_job"], s.get("companion_of"))]
         rows = sorted(pool, key=lambda s: -rscore(s["repo"]))
     else:
         terms = [t.lower() for t in a.terms]
@@ -117,7 +131,12 @@ def main():
             tag = f"  [slot {s['job']}: {'PICK' if s['repo'] == pick else 'lost to ' + pick}]"
         elif s["maybe_job"]:
             tag = f"  [may overlap slot {s['maybe_job']} (pick {SLOTS[s['maybe_job']]['pick']['repo']})]"
+        if s.get("companion_of"):
+            tag = f"  [companion in slot {s['companion_of']}: a different job, not a rival of the pick]"
         extra = f" [has {', '.join(s['extras'])}]" if s["extras"] else ""
+        safe = safety_tag(s)
+        if safe:
+            extra += f" [{safe}]"
         print(f"{n:>2}. {s['name']}  ({s['repo']}, repo {rscore(s['repo'])}){extra}{tag}")
         print(f"    id: {s['id']}")
         print(f"    {s['description'][:220]}")
