@@ -114,6 +114,14 @@
    "area": "2D game art: sprite sheets, animation frames, 2D maps, video to sprite, code art"
   },
   {
+   "repo": "xikhar/pixelcore",
+   "area": "pixel art drawn in code on a bundled WebGL2 lighting engine, no sprite sheets or image model: lit scenes, loops, posters, UI screens, animated characters, MP4/GIF; for web games and trailer art. Needs Node 22+ and Chrome"
+  },
+  {
+   "repo": "cayden970207/nb3-pixel-character-craft",
+   "area": "EARLY (created 2026-12-13, 6 commits): true-pixel 2D character sprite sheets with Nano Banana 3 (idle, walk, run; 4 or 8 directions; 32-128 px), CC0 mannequins, style starters, Python tools (uv, pillow, numpy), import guides for Godot, Unity, Phaser, RPG Maker. Code MIT, art CC0. Install with git clone, not install.py: its tools and mannequins sit outside references/scripts/assets"
+  },
+  {
    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
    "area": "79-skill gamedev pack with router: Godot, Unity, Unreal, Roblox, Phaser, PixiJS, three.js, Bevy, genres, game feel, procedural generation, publishing"
   },

@@ -278,6 +278,24 @@
    "license": "none",
    "indexed": "2026-12-13",
    "count": 1
+  },
+  "xikhar/pixelcore": {
+   "commit": "d6ed15e",
+   "score": 90.8,
+   "stars": 2931,
+   "pushed": "2026-12-05",
+   "license": "MIT",
+   "indexed": "2026-12-14",
+   "count": 1
+  },
+  "cayden970207/nb3-pixel-character-craft": {
+   "commit": "8cacaba",
+   "score": 69.6,
+   "stars": 574,
+   "pushed": "2026-12-13",
+   "license": "NOASSERTION",
+   "indexed": "2026-12-14",
+   "count": 1
   }
  },
  "skills": [
@@ -391,6 +409,19 @@
    ],
    "bundle": false,
    "job": "video-review",
+   "maybe_job": null
+  },
+  {
+   "id": "cayden970207/nb3-pixel-character-craft:.",
+   "repo": "cayden970207/nb3-pixel-character-craft",
+   "path": ".",
+   "name": "nb3-pixel-character-craft",
+   "description": "- Use this skill when creating, restyling, animating, or extracting true-pixel 2D game character sprite sheets (Isometric 8-direction or Top-Down 4-direction idle/walk/run cycles and universal everyday NPC actions) with Nano Banana 3 (NB3). Bundles 12 studio-grade Style Starter character templates...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
    "maybe_job": null
   },
   {
@@ -15594,7 +15625,22 @@
    "bundle": false,
    "job": null,
    "maybe_job": "video-composition"
+  },
+  {
+   "id": "xikhar/pixelcore:skills/pixelcore",
+   "repo": "xikhar/pixelcore",
+   "path": "skills/pixelcore",
+   "name": "pixelcore",
+   "description": "Builds pixel-art scenes, games, films and seamless loops, stills, posters, UI screens and animated characters that are lit, layered and alive, on a bundled zero-dependency WebGL2 engine. Works for any subject from whatever the user brings (words alone, a photo, a painting, pixel art, a sketch, a...",
+   "extras": [
+    "assets",
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
   }
  ],
- "built": "2026-12-13"
+ "built": "2026-12-14"
 }
