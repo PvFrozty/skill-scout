@@ -119,7 +119,7 @@
   },
   {
    "repo": "cayden970207/nb3-pixel-character-craft",
-   "area": "EARLY (created 2026-12-13, 6 commits): true-pixel 2D character sprite sheets with Nano Banana 3 (idle, walk, run; 4 or 8 directions; 32-128 px), CC0 mannequins, style starters, Python tools (uv, pillow, numpy), import guides for Godot, Unity, Phaser, RPG Maker. Code MIT, art CC0. Install with git clone, not install.py: its tools and mannequins sit outside references/scripts/assets"
+   "area": "EARLY (created 2026-12-13, 6 commits): true-pixel 2D character sprite sheets with Nano Banana 3 (idle, walk, run; 4 or 8 directions; 32-128 px), CC0 mannequins, style starters, Python tools (uv, pillow, numpy), import guides for Godot, Unity, Phaser, RPG Maker. Code MIT, art CC0"
   },
   {
    "repo": "gamedev-skills/awesome-gamedev-agent-skills",

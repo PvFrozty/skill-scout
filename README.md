@@ -189,6 +189,11 @@ It writes only inside the project:
 | Lockfile: slots filled, single skills, scores and reasons | `.claude/scout-stack.json` | `.agents/scout-stack.json` |
 | MCP servers, for slots that are MCP servers | written to `.mcp.json` | printed for you to add: Codex in `~/.codex/config.toml`, Antigravity in its MCP settings |
 
+A skill in its own folder is copied whole. A skill whose `SKILL.md` sits at the top of its repo brings
+`SKILL.md`, the licence, `references/`, `scripts/`, `assets/`, `templates/`, and every other top-level
+folder that its `SKILL.md` or `references/*.md` name as a path (`tools/`, `starters/`...). The rest of
+the repo stays out, so a library's own source and build files are never copied.
+
 It refuses to write into your home folder or any global agent folder (`~/.claude`, `~/.agents`,
 `~/.codex`, `~/.gemini`).
 

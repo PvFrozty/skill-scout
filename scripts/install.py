@@ -80,13 +80,39 @@ def save_lock(p, lock):
 
 
 # ---------- fetching ----------
+ROOT_STANDARD = ("references", "scripts", "assets", "templates")
+ROOT_SKIP = ("node_modules",)
+
+
+def root_skill_files(dest, run):
+    """What to check out for a skill whose SKILL.md is at the top of its repo.
+
+    Not the whole repo (it can be a library monorepo), but SKILL.md, licence files, the standard
+    folders, and every other top-level folder that SKILL.md or references/*.md names as a path
+    ("tools/x.py", "./starters/"): those are folders the skill's own instructions use."""
+    tops = run("git", "ls-tree", "--name-only", "HEAD").stdout.split("\n")
+    dirs = set(run("git", "ls-tree", "-d", "--name-only", "HEAD").stdout.split("\n")) - {""}
+    run("git", "sparse-checkout", "set", "--no-cone", "/SKILL.md", "/references/")
+    run("git", "checkout", "--quiet")
+    docs = ["SKILL.md"]
+    ref = os.path.join(dest, "references")
+    if os.path.isdir(ref):
+        docs += [os.path.join("references", n) for n in sorted(os.listdir(ref)) if n.endswith(".md")]
+    text = "\n".join(open(os.path.join(dest, f), encoding="utf-8", errors="replace").read() for f in docs)
+    named = {d for d in dirs if not d.startswith(".") and d not in ROOT_SKIP
+             and re.search(r"(?<![\w.-])(?:\./)?" + re.escape(d) + "/", text)}
+    licences = [t for t in tops if re.match(r"(LICEN[CS]E|COPYING|NOTICE)", t, re.I)]
+    keep = sorted(set(ROOT_STANDARD) | named)
+    return ["/SKILL.md"] + [f"/{t}" for t in licences] + [f"/{d}/" for d in keep]
+
+
 def fetch(repo, paths, dest):
     url = f"https://github.com/{repo}.git"
     run = lambda *c: subprocess.run(c, cwd=dest, check=True, capture_output=True, text=True)
     subprocess.run(["git", "clone", "--depth", "1", "--filter=blob:none", "--no-checkout", "--quiet", url, dest],
                    check=True, capture_output=True, text=True)
     if paths == ["."]:
-        run("git", "sparse-checkout", "set", "--no-cone", "/SKILL.md", "/references/", "/scripts/", "/assets/")
+        run("git", "sparse-checkout", "set", "--no-cone", *root_skill_files(dest, run))
     else:
         run("git", "sparse-checkout", "set", *paths)
     run("git", "checkout", "--quiet")
