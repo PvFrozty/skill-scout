@@ -44,7 +44,9 @@ def main():
 
     print(f"skill-scout at {SCOUT}")
     try:
-        if git("rev-parse", "--show-toplevel") != os.path.realpath(SCOUT):
+        # git prints C:/x/y on Windows while realpath gives C:\x\y: normalise both before comparing.
+        same = lambda p: os.path.normcase(os.path.realpath(p))
+        if same(git("rev-parse", "--show-toplevel")) != same(SCOUT):
             raise RuntimeError("inside another repository")
     except (RuntimeError, FileNotFoundError):
         print("NOT A GIT CHECKOUT: this copy can't update itself. Reinstall it with git so it can:\n"
