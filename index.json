@@ -296,6 +296,105 @@
    "license": "NOASSERTION",
    "indexed": "2026-12-14",
    "count": 1
+  },
+  "danjdewhurst/story-skills": {
+   "commit": "d2ce871",
+   "score": 86.3,
+   "stars": 529,
+   "pushed": "2026-12-13",
+   "license": "MIT",
+   "indexed": "2026-12-15",
+   "count": 25
+  },
+  "haowjy/creative-writing-skills": {
+   "commit": "16bd864",
+   "score": 86.9,
+   "stars": 654,
+   "pushed": "2026-12-09",
+   "license": "Apache-2.0",
+   "indexed": "2026-12-15",
+   "count": 24
+  },
+  "blader/humanizer": {
+   "commit": "a7d8ee0",
+   "score": 99.4,
+   "stars": 80698,
+   "pushed": "2026-12-13",
+   "license": "MIT",
+   "indexed": "2026-12-15",
+   "count": 1
+  },
+  "smixs/visual-skills": {
+   "commit": "df65a20",
+   "score": 60.8,
+   "stars": 917,
+   "pushed": "2026-12-14",
+   "license": "CC-BY-4.0",
+   "indexed": "2026-12-15",
+   "count": 2
+  },
+  "narrastory/story-architect-skill": {
+   "commit": "55ac32b",
+   "score": 56.0,
+   "stars": 9,
+   "pushed": "2026-07-31",
+   "license": "MIT",
+   "indexed": "2026-12-15",
+   "count": 1
+  },
+  "kshanxs/book-writer-skill": {
+   "commit": "e2080f8",
+   "score": 54.7,
+   "stars": 40,
+   "pushed": "2026-11-21",
+   "license": "MIT",
+   "indexed": "2026-12-15",
+   "count": 1
+  },
+  "Flaeren/fantasy-fiction-writer": {
+   "commit": "3854649",
+   "score": 58.0,
+   "stars": 0,
+   "pushed": "2026-10-31",
+   "license": "MIT",
+   "indexed": "2026-12-15",
+   "count": 1
+  },
+  "Aboudjem/humanizer-skill": {
+   "commit": "ae6ce56",
+   "score": 85.2,
+   "stars": 346,
+   "pushed": "2026-11-17",
+   "license": "MIT",
+   "indexed": "2026-12-15",
+   "count": 1
+  },
+  "Weizhena/Deep-Research-skills": {
+   "commit": "6ce38f6",
+   "score": 50.6,
+   "stars": 2712,
+   "pushed": "2026-08-23",
+   "license": "MIT",
+   "indexed": "2026-12-15",
+   "count": 5
+  },
+  "scenario-labs/skills": {
+   "commit": "ba5474f",
+   "score": 92.2,
+   "stars": 5084,
+   "pushed": "2026-12-14",
+   "license": "MIT",
+   "indexed": "2026-12-15",
+   "count": 207
+  },
+  "weaiw/storybook-generator-skill": {
+   "commit": "72d30ec",
+   "score": 60.6,
+   "stars": 58,
+   "pushed": "2026-07-06",
+   "license": "MIT",
+   "indexed": "2026-12-15",
+   "count": 1
   }
  },
  "skills": [
@@ -370,6 +469,19 @@
    "maybe_job": null
   },
   {
+   "id": "Aboudjem/humanizer-skill:skills/humanizer",
+   "repo": "Aboudjem/humanizer-skill",
+   "path": "skills/humanizer",
+   "name": "humanizer",
+   "description": "Detects 55 AI writing patterns and rewrites text in five voice profiles so it reads like a specific human wrote it, with an optional 0-100 AI-tell score. Use when text sounds AI-generated or like a chatbot, when preparing a blog post, README, or LinkedIn post for publication, when auditing prose...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
    "id": "achimala/dream-loop:.",
    "repo": "achimala/dream-loop",
    "path": ".",
@@ -397,6 +509,20 @@
    "bundle": false,
    "job": null,
    "maybe_job": "captions"
+  },
+  {
+   "id": "blader/humanizer:.",
+   "repo": "blader/humanizer",
+   "path": ".",
+   "name": "humanizer",
+   "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler.",
+   "extras": [
+    "assets",
+    "scripts"
+   ],
+   "bundle": true,
+   "job": null,
+   "maybe_job": null
   },
   {
    "id": "bradautomates/claude-video:skills/watch",
@@ -615,6 +741,330 @@
    "extras": [
     "references",
     "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/adaptation",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/adaptation",
+   "name": "adaptation",
+   "description": "Adapt stories for audio (ACX, pronunciation), \"Fountain\" screenplays, comics, picture book spreads, translation or \"turn the book into Ink or Twine\". NOT for new choose-your-own-adventure stories (interactive-fiction) or rhyming picture book text (verse-craft).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/chapter-writing",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/chapter-writing",
+   "name": "chapter-writing",
+   "description": "Outline or \"write a chapter\", draft scene prose, continue a story or write the payoff to a planted promise. NOT for scene design (scene-craft), unplanned drafts (discovery-drafting) or revision (revision-continuity).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/character-management",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/character-management",
+   "name": "character-management",
+   "description": "Create, name or update characters, relationships, family trees, timelines and \"character arc\" records. NOT for character voices (voice-style), distinct dialogue voices (line-editing) or thematic arcs (theme-craft).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/discovery-drafting",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/discovery-drafting",
+   "name": "discovery-drafting",
+   "description": "For \"pantsing\", drafts without outlines, kernels, sprints, dead ends or \"reconcile a chapter\". NOT for planned or clue-dependent drafts (chapter-writing), reverse outline, subplot cuts or revision (revision-continuity).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/editorial-review",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/editorial-review",
+   "name": "editorial-review",
+   "description": "Manage \"sensitivity reader\" briefs, real people, defamation, quotes, permissions, fair use, AI disclosure, similarity, \"editorial round\", \"send to my editor\", Word returns, collaboration and backups. NOT for rights deals (publishing) or reader review copy setup (feedback-triage).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/feedback-triage",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/feedback-triage",
+   "name": "feedback-triage",
+   "description": "Prepare a \"review copy\", collect beta notes via files or issues, map and synthesize reader or panel feedback. NOT for simulation (reader-panel), editor rounds (editorial-review) or submission and publishing readiness.",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/genre-craft",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/genre-craft",
+   "name": "genre-craft",
+   "description": "Apply \"genre conventions\" for mystery clues and fair play, romance, thrillers, horror, MG/YA, sci-fi, fantasy, historical accuracy, comedy and episodic serials. Use for \"ticking clock\", \"chosen one\", \"period voice\", \"anachronism\", \"farce\", \"satire\" and \"running gag\". NOT for revision clue checks...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/interactive-fiction",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/interactive-fiction",
+   "name": "interactive-fiction",
+   "description": "Plan, draft or revise \"interactive fiction\", \"choose your own adventure\", \"Ink\" or \"Twine\" stories, choices, endings, reachability and path continuity. NOT for adapting linear books to Ink or Twine (adaptation).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/line-editing",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/line-editing",
+   "name": "line-editing",
+   "description": "Line edit, copyedit, proofread or read aloud. Preserve voice, fix punctuation or \"make the voices distinct\". NOT for style sheets or checking character voices (voice-style).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/manuscript-bible",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/manuscript-bible",
+   "name": "manuscript-bible",
+   "description": "Use to \"build a bible from my draft\" or extract cast and continuity after import. NOT for conversion (story-maintenance), new books (story-init) or revision (revision-continuity).",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/plot-structure",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/plot-structure",
+   "name": "plot-structure",
+   "description": "Plan arcs, \"pacing\", acts, beats, timelines, foreshadowing and outlines including Snowflake. NOT for scene outcomes or hooks (scene-craft) or revision passes (revision-continuity).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/premise-workshop",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/premise-workshop",
+   "name": "premise-workshop",
+   "description": "Brainstorm story ideas, test a \"premise\", develop a logline, choose form or title before setup. NOT for existing themes (theme-craft).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/publishing",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/publishing",
+   "name": "publishing",
+   "description": "Use for \"self-publish\", \"publish my book\", \"KDP\", \"IngramSpark\", \"Draft2Digital\", \"Kindle Unlimited\" or \"print interior\". Handle ISBN, metadata, BISAC, copyright pages, print, EPUB, distribution, pricing, ads, launch, ARCs, newsletters, contracts and rights sales. NOT for permissions...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/reader-panel",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/reader-panel",
+   "name": "reader-panel",
+   "description": "Run a \"reader panel\" before human review for a \"simulated beta read\", \"persona read\", \"would a reader keep going\" or \"how would a genre reader react\". NOT for real feedback (feedback-triage), professional sensitivity reads (editorial-review) or edits (line-editing).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/research",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/research",
+   "name": "research",
+   "description": "Use to \"research\" or \"fact-check\" story details, track sources and chapter use, plan interviews, site visits and expert reviews for historical or technical accuracy.",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/revision-continuity",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/revision-continuity",
+   "name": "revision-continuity",
+   "description": "Revise drafts, check prose against canon, run developmental, continuity, pacing, clue or length passes, \"reverse outline\" or \"cut a subplot\". Use for \"what pass next\", \"cut to a word count\" or \"continuity check\". NOT for planning pacing or structure (plot-structure), scene craft (scene-craft),...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/scene-craft",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/scene-craft",
+   "name": "scene-craft",
+   "description": "Plan scenes, sequels, try/fail outcomes, cards, subtext, \"deep POV\", distance, exposition, flashbacks, time skips, introductions and hooks. NOT for book pacing (plot-structure) or prose drafts (chapter-writing).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/series-continuity",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/series-continuity",
+   "name": "series-continuity",
+   "description": "Plan sequels, prequels and spin-offs, link books, maintain a series bible or \"pitch my series\". NOT for single-book setup (story-init), continuity (revision-continuity) or pitch (submission).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/story-init",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/story-init",
+   "name": "story-init",
+   "description": "Use to \"start a new story\" or initialize a book project. NOT for sequels or prequels (series-continuity) or brainstorming (premise-workshop).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/story-maintenance",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/story-maintenance",
+   "name": "story-maintenance",
+   "description": "Use to \"run the story CLI\" for checks, registry repairs, counts, reports, diagrams, passes, imports, exports and builds. NOT for judging findings, continuity errors or revision (revision-continuity), pacing (plot-structure), voice analysis (voice-style), clue design (genre-craft) or reader review...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/submission",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/submission",
+   "name": "submission",
+   "description": "Prepare and track queries, \"pitch\", synopsis, comps, blurb, \"retailer description\", submission readiness, magazine markets, reprints, simultaneous submissions and collection order. NOT for pitching a series (series-continuity) or production and book rights (publishing).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/theme-craft",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/theme-craft",
+   "name": "theme-craft",
+   "description": "Plan or audit \"theme\", controlling idea, \"thematic arc\", \"flat arc\", \"negative arc\", lie, truth, antagonists and motifs. NOT for premises (premise-workshop) or profiles (character-management).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/verse-craft",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/verse-craft",
+   "name": "verse-craft",
+   "description": "Write, scan or revise poems, \"limerick\", \"sonnet\", \"haiku\", forms, meter, rhyme, songs, prophecies, picture book verse and \"poetry collection\" projects. NOT for prose rhymes (line-editing) or song lyrics permissions (editorial-review).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/voice-style",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/voice-style",
+   "name": "voice-style",
+   "description": "Create style sheets, record \"character voices\", check voice drift, dialect, filters, tags, repetition, prose and similar names. NOT for rewrites to make the voices distinct (line-editing) or profiles (character-management).",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "danjdewhurst/story-skills:skills/worldbuilding",
+   "repo": "danjdewhurst/story-skills",
+   "path": "skills/worldbuilding",
+   "name": "worldbuilding",
+   "description": "Create places, factions, magic, \"religion\", \"political system\" records, technology, cultures, history, economies, maps, routes, calendars, naming languages or \"add a glossary term\". NOT for a glossary for translators (adaptation).",
+   "extras": [
+    "references"
    ],
    "bundle": false,
    "job": null,
@@ -2137,6 +2587,19 @@
    "maybe_job": null
   },
   {
+   "id": "Flaeren/fantasy-fiction-writer:.",
+   "repo": "Flaeren/fantasy-fiction-writer",
+   "path": ".",
+   "name": "fantasy-fiction-writer",
+   "description": "A Claude Code skill for writing epic fantasy fiction in English or Italian. Modeled on Tolkien (The Lord of the Rings), Licia Troisi (Chronicles of the Emerged World), and George R.R. Martin (A Song of Ice and Fire). Includes an anti-AI audit layer adapted from the humanizer skill. Use whenever...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
    "id": "gamedev-skills/awesome-gamedev-agent-skills:router",
    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
    "path": "router",
@@ -3351,6 +3814,275 @@
    "maybe_job": null
   },
   {
+   "id": "haowjy/creative-writing-skills:plugin/claude/skills/atlas",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "plugin/claude/skills/atlas",
+   "name": "atlas",
+   "description": "Load when the human wants a browsable HTML page of anything (product flow, process, story, codebase): a walkthrough, explanation, relationship map, Markdown atlas, or catch-up page of what waits on them. Not for one static Mermaid block. `resources/diagrams.md` holds diagram craft for any page.",
+   "extras": [
+    "assets",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:plugin/claude/skills/explore-and-engage",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "plugin/claude/skills/explore-and-engage",
+   "name": "explore-and-engage",
+   "description": "Load when you investigate, plan, or recommend: account for the earlier work on the subject, and with a human waiting, share your read and ask the next question while the evidence comes in instead of going silent until it is complete.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:plugin/claude/skills/grill",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "plugin/claude/skills/grill",
+   "name": "grill",
+   "description": "Use to stress-test a plan or direction with the human: zoom out to what it is for, then walk down its decision tree, each question with a recommended answer.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:plugin/claude/skills/intent-modeling",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "plugin/claude/skills/intent-modeling",
+   "name": "intent-modeling",
+   "description": "Use before acting on human instructions: separate what they said from what they meant.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:plugin/claude/skills/knowledge-layers",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "plugin/claude/skills/knowledge-layers",
+   "name": "knowledge-layers",
+   "description": "Use when deciding where knowledge goes or reading/writing durable docs: AGENTS.md and .context/ beside what they describe, the KB, and work directories.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:plugin/claude/skills/llm-writing",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "plugin/claude/skills/llm-writing",
+   "name": "llm-writing",
+   "description": "Load before you write a report to the user, doc, prompt, README, KB page, AGENTS.md or .context/ page, changelog entry, issue, commit message or PR body: name the reader and what they know, write to them in plain words, and strip default LLM phrasing.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:plugin/claude/skills/md-validation",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "plugin/claude/skills/md-validation",
+   "name": "md-validation",
+   "description": "Load after writing, moving, or linking markdown pages or Mermaid diagrams, before committing them: validates links, the KB link graph, and diagram syntax.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:plugin/claude/skills/qi-layer",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "plugin/claude/skills/qi-layer",
+   "name": "qi-layer",
+   "description": "Use when writing or maintaining AGENTS.md or .context/CONTEXT.md: AGENTS.md loads automatically, so it keeps only what matters most.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:plugin/claude/skills/qi-maintenance",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "plugin/claude/skills/qi-maintenance",
+   "name": "qi-maintenance",
+   "description": "Load on agents that make durable changes to a project's files, so the colocated AGENTS.md and .context/ docs stay true for the next cold agent.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:plugin/claude/skills/shared-dao",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "plugin/claude/skills/shared-dao",
+   "name": "shared-dao",
+   "description": "Load when a concept has two names, a name has two meanings, or you are about to coin a term: resolve it early, one name per concept, in the project''s vocab files.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:plugin/claude/skills/shared-workspace",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "plugin/claude/skills/shared-workspace",
+   "name": "shared-workspace",
+   "description": "Use when a workspace has changes from other agents: safe orientation, preserving unfamiliar files.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:plugin/claude/skills/writing-sync",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "plugin/claude/skills/writing-sync",
+   "name": "writing-sync",
+   "description": "Load when syncing selected local files to a remote reading copy, or bringing remote edits back into those files. Google Drive/Docs only.",
+   "extras": [
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:skills/character-sim",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "skills/character-sim",
+   "name": "character-sim",
+   "description": "Load to speak as a specified character from what they know, how they talk, and what they feel now: in-character conversation, voice discovery, or a relationship pressure test. Pass the character, the story moment, and their style and character-state files.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:skills/creative-research",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "skills/creative-research",
+   "name": "creative-research",
+   "description": "Load when a story needs factual grounding the writer doesn't have: historical detail, cultural texture, domain accuracy, or how other authors handled similar material. Pass the question and story context; returns a sourced report the writer can draw from.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:skills/creative-writing-craft",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "skills/creative-writing-craft",
+   "name": "creative-writing-craft",
+   "description": "Load when putting fiction on the page or judging how it reads there: the production modes (fresh draft, revision, bridge, alternate take, line polish), prose technique, scene mechanics, style analysis, and genre craft.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:skills/creative-writing-muse",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "skills/creative-writing-muse",
+   "name": "creative-writing-muse",
+   "description": "Turn on to work with a creative partner who talks through your story, plans and drafts it in your voice, critiques and revises it, and keeps the project's memory, in one conversation.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:skills/project-setup",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "skills/project-setup",
+   "name": "project-setup",
+   "description": "One-time project setup for creative writing: interview the author about the project, writing samples, and voice, then create the AGENTS.md, kb/ layout, and style files every writing agent reads. User-invoked; run it once when starting a project.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:skills/reader-sim",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "skills/reader-sim",
+   "name": "reader-sim",
+   "description": "Load to read a draft as a specified first-time reader and report what reading it felt like, moment by moment, instead of a craft critique. Pass the persona, the draft, and what this reader already knows.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:skills/story-memory",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "skills/story-memory",
+   "name": "story-memory",
+   "description": "Fiction-specific rules for durable story memory: fact extraction, context scoping, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state (including as kb-lead).",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:skills/story-planning",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "skills/story-planning",
+   "name": "story-planning",
+   "description": "Planning work before prose: creative direction, brainstorming, outlining, and story architecture. Load when deciding what should happen or how a story should be structured.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:skills/story-review",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "skills/story-review",
+   "name": "story-review",
+   "description": "Review work after prose exists: editorial review, craft critique, continuity/voice review, copyediting, proofreading, and synthesis of reader-sim signal. Load when diagnosing a draft rather than rewriting it.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:skills/story-workflow",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "skills/story-workflow",
+   "name": "story-workflow",
+   "description": "Load to carry story work with an author from what they want to a page they accept: reading their intent, setting direction, producing and critiquing the prose, owning the verdict and the critique round limit, recording what settled, and presenting the result.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:skills/writing-principles",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "skills/writing-principles",
+   "name": "writing-principles",
+   "description": "What fiction readers want (reader reward channels) and the specific ways LLM training damages them. Load when drafting prose, critiquing, or diagnosing why a passage feels flat.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "haowjy/creative-writing-skills:skills/writing-staffing",
+   "repo": "haowjy/creative-writing-skills",
+   "path": "skills/writing-staffing",
+   "name": "writing-staffing",
+   "description": "Load before you hand story work to another agent: which agent takes which lane, which skills to tell it to load, which files to pass, how many lanes to run, and which model to run them on.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
    "id": "heydamir/unslop:skills/unslop",
    "repo": "heydamir/unslop",
    "path": "skills/unslop",
@@ -3560,6 +4292,20 @@
    "name": "variant",
    "description": "Builds multiple variants of a component you're working on and helps you iterate and pick one.",
    "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "kshanxs/book-writer-skill:book-writer",
+   "repo": "kshanxs/book-writer-skill",
+   "path": "book-writer",
+   "name": "book-writer",
+   "description": "Comprehensive book writing assistant and memory maintainer. Use when tasked with: - Writing books, novels, fiction, non-fiction, biography, memoir, popular science, or any long-form manuscript - Creating characters, outlining chapters, building worlds - Drafting, reviewing, or revising chapters -...",
+   "extras": [
+    "assets",
+    "references"
+   ],
    "bundle": false,
    "job": null,
    "maybe_job": null
@@ -7019,6 +7765,21 @@
    "name": "workflow-threads-manager",
    "description": "Oversee the other Claude threads (sessions) working on the same project. Check what each is doing, confirm finished work is merged to main, has its changelog entry with screenshots, and is live, archive threads that are truly done, and restart or flag threads that were cut off. Use when the user...",
    "extras": [
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "narrastory/story-architect-skill:.",
+   "repo": "narrastory/story-architect-skill",
+   "path": ".",
+   "name": "story-architect-skill",
+   "description": "Engineer fiction-writing projects for Claude Code from idea through final manuscript. Use when initializing or adopting a short story, novella, novel, or serial project; designing characters, worlds, plots, timelines, scenes, prose, or revisions; reviewing chapters; checking continuity, clues,...",
+   "extras": [
+    "assets",
+    "references",
     "scripts"
    ],
    "bundle": false,
@@ -15599,6 +16360,2732 @@
    "maybe_job": null
   },
   {
+   "id": "scenario-labs/skills:.agents/skills/pr-handle-comments",
+   "repo": "scenario-labs/skills",
+   "path": ".agents/skills/pr-handle-comments",
+   "name": "pr-handle-comments",
+   "description": "Handle review comments received on GitHub for the current branch's PR or a given PR number or URL, by triaging each unresolved thread, fixing what is warranted, pushing, and replying in each thread, when asked to address, fix or answer PR comments. Works in any Scenario repository.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:.agents/skills/pr-squash-message",
+   "repo": "scenario-labs/skills",
+   "path": ".agents/skills/pr-squash-message",
+   "name": "pr-squash-message",
+   "description": "Generate one short Conventional Commits squash message describing only the net diff between the PR's base and head, set its header as the PR title, validate it with the repository's commitlint and both copy its description to the clipboard and display it, when asked for a squash message. Works in...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:.agents/skills/pr-summary",
+   "repo": "scenario-labs/skills",
+   "path": ".agents/skills/pr-summary",
+   "name": "pr-summary",
+   "description": "Refresh the current pull request description from its net changes, following the repository's PR template, when asked to update or write the PR summary. Works in any Scenario repository, whatever its default branch.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:.agents/skills/skill-creator",
+   "repo": "scenario-labs/skills",
+   "path": ".agents/skills/skill-creator",
+   "name": "skill-creator",
+   "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better...",
+   "extras": [
+    "assets",
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:.agents/skills/skill-development",
+   "repo": "scenario-labs/skills",
+   "path": ".agents/skills/skill-development",
+   "name": "Skill Development",
+   "description": "This skill should be used when the user wants to \"create a skill\", \"add a skill to plugin\", \"write a new skill\", \"improve skill description\", \"organize skill content\", or needs guidance on skill structure, progressive disclosure, or skill development best practices for Claude Code plugins.",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:.agents/skills/skills-pr-handle",
+   "repo": "scenario-labs/skills",
+   "path": ".agents/skills/skills-pr-handle",
+   "name": "skills-pr-handle",
+   "description": "Use when explicitly asked to handle a pull request in the Scenario skills repository, including review comments, script tests and dependency pins, and skill validation.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:.agents/skills/skills-validate",
+   "repo": "scenario-labs/skills",
+   "path": ".agents/skills/skills-validate",
+   "name": "skills-validate",
+   "description": "Use when explicitly asked to run a live or plan-only application test for a published Scenario skill.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/3dsmax/scenario-3dsmax-animation-rigging",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/3dsmax/scenario-3dsmax-animation-rigging",
+   "name": "scenario-3dsmax-animation-rigging",
+   "description": "Use when animating or rigging in 3ds Max: keyframes by script, tangents, Curve Editor, camera walkthrough on a path, choppy or jerky camera, LookAt or Path constraint flips, part spins or flips when linked, Reset XForm before linking, bones and IK solvers, mechanical rig with pistons that come...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/3dsmax/scenario-3dsmax-archviz",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/3dsmax/scenario-3dsmax-archviz",
+   "name": "scenario-3dsmax-archviz",
+   "description": "Use when producing an architectural visualization in 3ds Max from an architect's model to delivered stills or animation: exterior or interior renders, a Revit, SketchUp or DWG model to turn into marketing images, camera angles and composition, two-point perspective, \\\"my render looks fake\\\" or...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/3dsmax/scenario-3dsmax-expert",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/3dsmax/scenario-3dsmax-expert",
+   "name": "scenario-3dsmax-expert",
+   "description": "Use when an agent must drive, inspect or change Autodesk 3ds Max (2027.3) through a script, the Autodesk 3ds Max MCP server, a community MCP bridge or 3dsmaxbatch, or when a 3ds Max request spans several domains and needs routing. Triggers: connect to 3ds Max, MCP server not working, Safe MAXScript...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/3dsmax/scenario-3dsmax-fx",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/3dsmax/scenario-3dsmax-fx",
+   "name": "scenario-3dsmax-fx",
+   "description": "Use when doing FX or simulation in 3ds Max: tyFlow destruction, breaking a wall, fracture by impact, Voronoi debris, PhysX rigid bodies and glue binds, cloth drape on a bed or chair, cloth reveal, tearing, particles on a surface, scatter by texture, digging dirt or pouring sand, fire and smoke with...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/3dsmax/scenario-3dsmax-game-assets",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/3dsmax/scenario-3dsmax-game-assets",
+   "name": "scenario-3dsmax-game-assets",
+   "description": "Use when a 3ds Max model must become a game or real-time engine asset: high to low or mid-poly hard-surface props, smoothing groups, hard edges, weighted normals, chamfer or Smart Bevel shading, LOD chains, UCX collision, sockets, pivots, scale and axis, modular kits on a grid, vertex color masks,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/3dsmax/scenario-3dsmax-generation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/3dsmax/scenario-3dsmax-generation",
+   "name": "scenario-3dsmax-generation",
+   "description": "Use when generated AI assets must land in a 3ds Max scene or a 3ds Max scene must feed a generator: import a GLB or FBX from Scenario, AI props or furniture at the wrong scale, a generated model with too many polygons or no UVs, AI PBR textures or seamless materials, an HDRI or skybox from a site...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/3dsmax/scenario-3dsmax-lighting-rendering",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/3dsmax/scenario-3dsmax-lighting-rendering",
+   "name": "scenario-3dsmax-lighting-rendering",
+   "description": "Use when lighting or rendering in 3ds Max with Arnold, V-Ray 7 or Corona: \\\"my render is noisy\\\", fireflies, blotches, flicker in an animation, a render that takes too long, washed-out, crushed or yellow renders, blown-out windows, ACES or OCIO looking wrong, double tone mapping, HDRI or sun and...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/3dsmax/scenario-3dsmax-materials",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/3dsmax/scenario-3dsmax-materials",
+   "name": "scenario-3dsmax-materials",
+   "description": "Use when creating, fixing or judging materials in 3ds Max: OpenPBR, Physical, glTF Material, VRayMtl or Corona Physical; building a material from a downloaded or generated PBR texture set; color space, OCIO, ACEScg, sRGB versus Raw maps; 'roughness looks wrong', 'material looks flat or CG', 'too...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/3dsmax/scenario-3dsmax-modeling",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/3dsmax/scenario-3dsmax-modeling",
+   "name": "scenario-3dsmax-modeling",
+   "description": "Use when modeling in 3ds Max: Editable Poly, the modifier stack, hard-surface cuts with the Boolean modifier, chamfer or Smart Bevel pinching after a boolean, OpenVDB merges, OpenSubdiv or TurboSmooth stretching, creases and crease sets, support loops, the Retopology modifier failing or giving...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/3dsmax/scenario-3dsmax-scene",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/3dsmax/scenario-3dsmax-scene",
+   "name": "scenario-3dsmax-scene",
+   "description": "Use when setting up, cleaning or organizing a 3ds Max scene: system units and scale, wrong scale after import or merge, Units Mismatch dialog, objects far from the origin, camera jitter or flipped normals, layers and naming, Box001 and Object237 names, nested groups, Scene Explorer, instance versus...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/3dsmax/scenario-3dsmax-scripting",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/3dsmax/scenario-3dsmax-scripting",
+   "name": "scenario-3dsmax-scripting",
+   "description": "Use when writing, fixing or shipping pymxs or MAXScript code for 3ds Max: a script fails with \\\"runtime object has no attribute\\\", an index is off by one, a name value or by-reference argument will not translate, a tool freezes 3ds Max or crashes from a thread, a PySide6 or qtmax dock panel,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/3dsmax/scenario-3dsmax-uv-baking",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/3dsmax/scenario-3dsmax-uv-baking",
+   "name": "scenario-3dsmax-uv-baking",
+   "description": "Use when UVs, mapping or baking in 3ds Max are the task or the problem: unwrap a model, Unwrap UVW seams, Peel, Quick Peel, Reset Peel, relax, stitch, pack UVs, texel density, padding, UV coverage, a lightmap UV channel, map channels, UVW Map and real-world map size, texture looks stretched or...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/after-effects/scenario-after-effects-3d",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/after-effects/scenario-after-effects-3d",
+   "name": "scenario-after-effects-3d",
+   "description": "Use when building 3D in After Effects: importing a GLB or FBX model, fitting it, product orbits, HDRI environment light, shadow catcher, floor and reflection, extruded text, camera rigs, depth of field, motion blur, choosing Classic or Advanced 3D, or 2.5D parallax from a still. Also when the model...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/after-effects/scenario-after-effects-animation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/after-effects/scenario-after-effects-animation",
+   "name": "scenario-after-effects-animation",
+   "description": "Use when keyframing in After Effects: slide-ins, pops, product and UI moves, overshoot, bounce, anticipation, overlap, stagger, parenting to nulls, motion blur, retiming, graph checks. Also for 'stiff', 'floaty', 'linear', 'everything moves at once', 'default ease', 'drift between keys', 'the...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/after-effects/scenario-after-effects-character-rigging",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/after-effects/scenario-after-effects-character-rigging",
+   "name": "scenario-after-effects-character-rigging",
+   "description": "Use when rigging or animating a 2D cut-out character in After Effects: layered art, anchor points, parenting, IK, controllers, walk cycles that loop or stop, foot roll, waves, overlap, a hanging prop, Puppet pins, lip sync from a voice file, blinks, on twos. Triggers: the elbow bends the wrong way,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/after-effects/scenario-after-effects-color-delivery",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/after-effects/scenario-after-effects-color-delivery",
+   "name": "scenario-after-effects-color-delivery",
+   "description": "Use when finishing or delivering from After Effects: color management, OCIO or ACES, log footage, LUTs, grade order, bit depth, banding, grain, safe zones, output modules, ProRes 4444 with alpha, PNG sequences, H.264 for YouTube, vertical and square versions, legal range, loudness, color tags,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/after-effects/scenario-after-effects-compositing",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/after-effects/scenario-after-effects-compositing",
+   "name": "scenario-after-effects-compositing",
+   "description": "Use when keying a green or blue screen, cleaning a matte, roto or Object Matte, a cutout with no screen, removing a logo, wire or object, a clean plate, track mattes, or matching a foreground to its background with light wrap, grain and levels. Also when the key has a green edge, hair disappears,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/after-effects/scenario-after-effects-expert",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/after-effects/scenario-after-effects-expert",
+   "name": "scenario-after-effects-expert",
+   "description": "Use when an agent must connect to, inspect, change or render from Adobe After Effects (27.0, 2026) by script, or route a request that spans crafts. Triggers: run a script in my open project, After Effects not responding to scripts, a dialog is blocking, undo what the agent did, swap placeholders,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/after-effects/scenario-after-effects-expressions",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/after-effects/scenario-after-effects-expressions",
+   "name": "scenario-after-effects-expressions",
+   "description": "Use when writing, fixing or speeding up After Effects expressions or rigs: a box that fits its text, delay from one controller, a loop that jumps, inertial bounce, counters, dropdown themes, toComp, text style or JSON-driven text, music-reactive graphics from Convert Audio to Keyframes, an...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/after-effects/scenario-after-effects-motion-production",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/after-effects/scenario-after-effects-motion-production",
+   "name": "scenario-after-effects-motion-production",
+   "description": "Use when an After Effects job is a commercial piece with a brief: a game UA ad, social cut, trailer, promo, store preview or end card. Triggers: variants for A/B tests, hooks and calls to action, cut to the beat, sound design, LUFS, safe zones for TikTok, Reels or Shorts, 9:16 to 1:1 and 16:9, a...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/after-effects/scenario-after-effects-project",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/after-effects/scenario-after-effects-project",
+   "name": "scenario-after-effects-project",
+   "description": "Use when an After Effects project must be set up, inherited, cleaned or handed over: comps named Comp 1, missing footage, fonts or effects, mixed frame rates, banding or wrong working space, slow previews, proxies, precompose versus collapse, Reduce Project, relink everything, Collect Files,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/after-effects/scenario-after-effects-scripting",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/after-effects/scenario-after-effects-scripting",
+   "name": "scenario-after-effects-scripting",
+   "description": "Use when an After Effects task needs a script or a pipeline: versions from a CSV, JSON or sheet, localized end cards in many ratios, a comp built from a data file, batch renders with named outputs, aerender or a render farm, a batch that crashed or filled the disk, MOGRT export by script, undo...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/after-effects/scenario-after-effects-shape-layers",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/after-effects/scenario-after-effects-shape-layers",
+   "name": "scenario-after-effects-shape-layers",
+   "description": "Use when building or fixing shape layers in After Effects: line icons, logo reveals from Illustrator or SVG, Trim Paths draw-ons, Repeater bursts, ripples and rings, Merge Paths, taper and wave, path morphs, Lottie exports. Also for 'stroke thickens when scaled', 'trim draws in the wrong order',...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "vector-animation"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/after-effects/scenario-after-effects-tracking",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/after-effects/scenario-after-effects-tracking",
+   "name": "scenario-after-effects-tracking",
+   "description": "Use when footage in After Effects must be tracked, stabilized or matchmoved: the track slips or drifts, the insert swims, replace a screen, corner pin a sign, stabilize handheld footage, Warp Stabilizer looks warped or crops too much, a 3D Camera Tracker solve, Mocha AE data, tracked text does not...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/after-effects/scenario-after-effects-typography",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/after-effects/scenario-after-effects-typography",
+   "name": "scenario-after-effects-typography",
+   "description": "Use when animating text in After Effects: kinetic type, captions or lyrics synced to a voiceover, text animators and range or expression selectors, per-letter overshoot, 3D flips, tracking-in, variable fonts, titles reflowed across 16:9, 9:16 and 1:1, localized versions. Also for 'text overflows',...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/after-effects/scenario-after-effects-vfx",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/after-effects/scenario-after-effects-vfx",
+   "name": "scenario-after-effects-vfx",
+   "description": "Use when building effects in After Effects with built-in tools: glow, sparks, bursts, embers, dust, smoke, flame, shockwave rings, light rays, lightning, heat haze, lens finish, or when a glow burns to white, rays gray the frame, particles look like sand, or the effect does not sit in the plate.",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/blender/scenario-blender-animation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/blender/scenario-blender-animation",
+   "name": "scenario-blender-animation",
+   "description": "Use when animating characters or objects in Blender through Python, a bouncing ball, walk or run cycle, jump, acting shot, lip sync, eye darts or facial animation, blocking in stepped keys, splining, polish, timing and spacing, arcs, overlap, squash and stretch, graph editor handles, slotted...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/blender/scenario-blender-blockout",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/blender/scenario-blender-blockout",
+   "name": "scenario-blender-blockout",
+   "description": "Use when a text brief or a reference image must become a Blender blockout whose playblast guides a render-to-real video pass (a video model that takes a reference clip, such as Seedance, or the Render Video lane of the Scenario Blender Plugin): graybox or previs built for a video model, color-coded...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/blender/scenario-blender-expert",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/blender/scenario-blender-expert",
+   "name": "scenario-blender-expert",
+   "description": "Use when doing any 3D work in Blender through Python or an MCP bridge, headless or in a live session: modeling, sculpting a character or head, retopology, UV unwrapping, baking, texturing, rigging, animating, previs, geometry nodes, lighting and rendering, grease pencil, or finishing an...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/blender/scenario-blender-export",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/blender/scenario-blender-export",
+   "name": "scenario-blender-export",
+   "description": "Use when exporting a model, character or animation from Blender to a game engine, the web or a 3D printer: FBX, glTF/GLB, USD/USDZ or STL for Unity, Unreal Engine, Godot, Roblox, three.js or Apple AR Quick Look. Also when an export arrives at the wrong scale (100x, 0.01), rotated 90 degrees, facing...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/blender/scenario-blender-geometry-nodes",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/blender/scenario-blender-geometry-nodes",
+   "name": "scenario-blender-geometry-nodes",
+   "description": "Use when building or debugging Geometry Nodes, headless or live: procedural modeling, scattering objects on a surface, arrays along a curve, repeat or for-each loops, simulation zones, 5.2 physics (cloth, colliders, forces, effectors), closures, bundles, matrices, node-group assets with gizmos....",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/blender/scenario-blender-grease-pencil",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/blender/scenario-blender-grease-pencil",
+   "name": "scenario-blender-grease-pencil",
+   "description": "Use when drawing or animating with Grease Pencil in Blender 5.x from Python: 2D or 2.5D illustration, frame-by-frame animation, a cutout or part-based 2D character, strokes with pressure, filled shapes with holes, in-betweens and interpolation, onion skin, Line Art outlines, strokes on 3D meshes,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/blender/scenario-blender-hair",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/blender/scenario-blender-hair",
+   "name": "scenario-blender-hair",
+   "description": "Use when grooming hair or fur in Blender with hair curves, such as a character hairstyle, animal fur, procedural fur in geometry nodes, or hair cards and mesh hair for games. Also covers the Essentials hair node assets (Interpolate, Clump, Curl, Frizz, Noise, Trim), density masks, bald spots,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/blender/scenario-blender-hard-surface",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/blender/scenario-blender-hard-surface",
+   "name": "scenario-blender-hard-surface",
+   "description": "Use when modeling hard-surface objects in Blender (sci-fi panels, props, weapons, vehicles, robots, machined or product parts) with booleans and cutters, bevel modifiers, weighted normals, or subdivision with support loops or creases. Also when shading is broken (smears on flat faces, stretching...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/blender/scenario-blender-lighting-rendering",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/blender/scenario-blender-lighting-rendering",
+   "name": "scenario-blender-lighting-rendering",
+   "description": "Use when lighting, rendering or compositing in Blender: light a character, product or hero shot, interior at dusk or night, three-point or motivated lighting, sun and sky, HDRI, EEVEE vs Cycles settings, light leaks or noise, flat or muddy renders, subject not standing out, AgX/ACES color...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/blender/scenario-blender-previs-storyboard",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/blender/scenario-blender-previs-storyboard",
+   "name": "scenario-blender-previs-storyboard",
+   "description": "Use when turning a script or story into previs, layout, storyboards or an animatic in Blender: beats to shot list, camera and lens per shot, staging, camera height, 180-degree rule, screen direction, shot sizes, when to cut, camera moves, timing stills in the Video Sequencer, markers bound to...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/blender/scenario-blender-retopology",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/blender/scenario-blender-retopology",
+   "name": "scenario-blender-retopology",
+   "description": "Use when turning a dense sculpt, scan or AI-generated mesh into clean topology in Blender, for animation, subdivision or a game low poly with a triangle budget. Also when choosing between QuadriFlow or voxel remesh and manual retopo, placing loops around eyes, mouth and joints, deciding pole...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/blender/scenario-blender-rigging",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/blender/scenario-blender-rigging",
+   "name": "scenario-blender-rigging",
+   "description": "Use when rigging a character, creature or prop in Blender through Python: \"rig this character\", Rigify metarig fitting or generation errors, automatic weights or \"Bone Heat Weighting failed\", weight painting fixes, clothes that do not follow, IK/FK switch, foot roll, twist bones, drivers and custom...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/blender/scenario-blender-sculpting",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/blender/scenario-blender-sculpting",
+   "name": "scenario-blender-sculpting",
+   "description": "Use when sculpting in Blender through Python: sculpt a head, face or bust, a stylized or cartoon character, a creature or a realistic portrait; block out from primitives; cut planes, a jaw or gonial angle, cheekbones; fix a jaw or face that looks like a ball or balloon; stylized hair clumps;...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/blender/scenario-blender-texturing-shading",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/blender/scenario-blender-texturing-shading",
+   "name": "scenario-blender-texturing-shading",
+   "description": "Use when texturing, shading or look-developing in Blender: building a PBR material from a texture set, displacement, procedural materials, edge wear, dirt, grime, color variation, decals, box or triplanar mapping on meshes without UVs, stylized character skin (subsurface, pores), eyes and cornea,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/blender/scenario-blender-uv-baking",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/blender/scenario-blender-uv-baking",
+   "name": "scenario-blender-uv-baking",
+   "description": "Use when UV unwrapping, placing seams, straightening or packing UVs, setting texel density, laying out UDIMs or mirrored UVs, or baking normal, AO, curvature, ID or displacement maps from a sculpt or high poly onto a low poly or retopo in Blender, including Multires bakes. Also when a bake has...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/maya/scenario-maya-animation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/maya/scenario-maya-animation",
+   "name": "scenario-maya-animation",
+   "description": "Use when animating a character or prop in Maya through Python: a walk or run cycle, a jump or landing, a heavy lift, throw or punch, an acting or dialogue shot, lip sync, eye darts and blinks, stepped blocking, splining, polish, Graph Editor tangents, animation layers, mocap cleanup or retargeting,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/maya/scenario-maya-deformation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/maya/scenario-maya-deformation",
+   "name": "scenario-maya-deformation",
+   "description": "Use when skinning a character in Maya (\"bind skin\", \"fix the weights\", weight painting, Skin Tools or ngSkinTools layers), when deformation looks wrong (pinching, candy-wrapper wrist, collapsing elbow or shoulder, volume loss, clothes poking through), when mirroring, copying or capping skin weights...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/maya/scenario-maya-expert",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/maya/scenario-maya-expert",
+   "name": "scenario-maya-expert",
+   "description": "Use when doing any Autodesk Maya task through Python or a bridge, headless or live: maya.cmds or OpenMaya 2.0 scripts, mayapy or maya.standalone batch jobs, a commandPort or MCP connection into a running Maya, \"Maya 2027\", validating or exporting scenes, or a maya.cmds script that fails after the...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/maya/scenario-maya-fx",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/maya/scenario-maya-fx",
+   "name": "scenario-maya-fx",
+   "description": "Use when a Maya task involves simulation or procedural effects: nCloth or Nucleus (a cape, skirt, flag or garment on an animated character, cloth through the body, jittery or stretchy cloth), nParticles, Bifrost graphs (Aero smoke, dust puff, mist, fire, liquids, MPM cloth, snow, sand, \"Bifrost...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/maya/scenario-maya-groom",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/maya/scenario-maya-groom",
+   "name": "scenario-maya-groom",
+   "description": "Use when grooming hair or fur in Maya with XGen (Interactive Groom splines or legacy descriptions): scalp hair, eyebrows, eyelashes, fur, guides, clumps, noise, parting, density maps, a fill layer, aiStandardHair shading, noisy or flickering hair renders, hair that must move (Linear Wire, nHair,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/maya/scenario-maya-lighting-rendering",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/maya/scenario-maya-lighting-rendering",
+   "name": "scenario-maya-lighting-rendering",
+   "description": "Use when lighting or rendering in Maya with Arnold: a product hero shot, a character close-up or a sequence (master and shot lighting), key, fill and rim placement, \"the Arnold render is noisy\" or fireflies, render settings and time budgets, AOVs, light groups and EXRs for Nuke, OIDN or noice...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/maya/scenario-maya-lookdev",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/maya/scenario-maya-lookdev",
+   "name": "scenario-maya-lookdev",
+   "description": "Use when shading an asset in Maya with Arnold: OpenPBR or aiStandardSurface materials, hooking up Substance Painter or UDIM texture sets, color spaces (sRGB, Raw, ACEScg), a normal map that looks wrong, displacement with black holes or faceting, skin SSS, chrome and metals, glass or crystal, car...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/maya/scenario-maya-modeling",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/maya/scenario-maya-modeling",
+   "name": "scenario-maya-modeling",
+   "description": "Use when modeling in Autodesk Maya, such as hard-surface props, weapons, vehicles, a sci-fi crate, a game-ready or SubD film model, or a character or creature base mesh, or when asked to \"clean up this model\" or a scene before rigging or UVs. Also for support loops vs bevels vs creases, Smart...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/maya/scenario-maya-pipeline-scripting",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/maya/scenario-maya-pipeline-scripting",
+   "name": "scenario-maya-pipeline-scripting",
+   "description": "Use when writing or fixing Maya pipeline code in Python: mayapy batch jobs over many scenes, validating and auto-fixing scenes, FBX export for Unreal or Unity (static, skeletal, animation clips, Game Exporter), Alembic or GPU caches, USD export, stages and layers, references and namespaces, PySide6...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/maya/scenario-maya-retopology-uv",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/maya/scenario-maya-retopology-uv",
+   "name": "scenario-maya-retopology-uv",
+   "description": "Use when turning a dense sculpt, scan, ZBrush export or AI-generated mesh into animation-ready or game-ready topology in Maya without a mouse (\"clean up this AI mesh\", \"retopo this character\", Quad Draw, Retopologize), testing it deforms before rigging (bad elbow or wrist bend, lids popping through...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/maya/scenario-maya-rigging",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/maya/scenario-maya-rigging",
+   "name": "scenario-maya-rigging",
+   "description": "Use when rigging a character, creature or prop in Maya: \"rig this character\", placing or orienting joints, Orient Joint doing nothing, IK/FK switch and matching, pole vector flips or elbow drift, space switching, foot roll, spline IK spine, offsetParentMatrix, blendMatrix or matrix rigging,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/zbrush/scenario-zbrush-automation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/zbrush/scenario-zbrush-automation",
+   "name": "scenario-zbrush-automation",
+   "description": "Use when automating ZBrush 2026: batch processing a folder of OBJ or ZTL files, a ZBrush Python script or ZScript, recording a macro to learn a palette path, the ZBrush -script command line, scripting UV Master, Decimation Master or Multi Map Exporter, exporting every SubTool, GoZ or GoB round...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/zbrush/scenario-zbrush-character-creature",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/zbrush/scenario-zbrush-character-creature",
+   "name": "scenario-zbrush-character-creature",
+   "description": "Use when sculpting a realistic head, face, portrait, body or creature in ZBrush (anatomy, landmarks, proportions, \"the face looks off\", eyes, lips, jaw), adding skin, pores, wrinkles or reptile and dragon scales with alphas, Surface Noise, layers or morph targets, planning subdivision or HD...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/zbrush/scenario-zbrush-expert",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/zbrush/scenario-zbrush-expert",
+   "name": "scenario-zbrush-expert",
+   "description": "Use when an agent drives Maxon ZBrush 2026 for any task (sculpt in ZBrush, DynaMesh, ZRemesher, UVs, export, polypaint, posing, 3D print, clean up an AI mesh in ZBrush), when writing ZBrush Python (zbrush.commands) or ZScript, when the ZBrush bridge is not answering, a palette path or set() does...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/zbrush/scenario-zbrush-hard-surface",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/zbrush/scenario-zbrush-hard-surface",
+   "name": "scenario-zbrush-hard-surface",
+   "description": "Use when modeling hard surface in ZBrush 2026 (sci-fi helmet, weapon, prop, armor plates, mechanical parts, kitbash, vents, panel lines, bolts, concept to game asset), when using ZModeler, Dynamic Subdivision and creasing, Live Boolean, Knife, Clip, Slice or Trim curves, IMM, ArrayMesh, NanoMesh or...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/zbrush/scenario-zbrush-paint-render",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/zbrush/scenario-zbrush-paint-render",
+   "name": "scenario-zbrush-paint-render",
+   "description": "Use when polypainting in ZBrush (skin color zones, fills, cavity or AO passes, Spotlight), baking polypaint to a texture or vertex color, rendering a ZBrush model with BPR or Redshift, making render passes, a turntable or portfolio shots, or when paint looks like uniform beige or clown makeup, is...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/zbrush/scenario-zbrush-pose-print",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/zbrush/scenario-zbrush-pose-print",
+   "name": "scenario-zbrush-pose-print",
+   "description": "Use when posing a sculpt or preparing it for 3D printing in ZBrush: \"pose this character\", Transpose Master, TPoseMesh, Gizmo posing with masks, ZSphere rig, Proxy Pose, weapon in the hand, stretching after posing, \"3D print this\", 1/6 scale statue, miniature, resin or FDM, hollowing, wall...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/zbrush/scenario-zbrush-retopology-export",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/zbrush/scenario-zbrush-retopology-export",
+   "name": "scenario-zbrush-retopology-export",
+   "description": "Use when a ZBrush sculpt, scan or AI-generated mesh must become production topology and files (ZRemesher and guides, the 2026 Retopo brush, reprojecting detail with Project All, rebuilding subdivision levels, UV Master or native unwrap, normal and displacement maps with Multi Map Exporter, GoZ, OBJ...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/zbrush/scenario-zbrush-sculpting",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/zbrush/scenario-zbrush-sculpting",
+   "name": "scenario-zbrush-sculpting",
+   "description": "Use when an agent sculpts organic forms in ZBrush 2026 (sculpt a head, bust or creature in ZBrush from a sphere, ZSpheres or primitives); when blocking primary and secondary forms, choosing DynaMesh, Sculptris Pro or subdivision levels, or setting ClayBuildup, Dam_Standard, Move or TrimDynamic;...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/dcc/zbrush/scenario-zbrush-stylized",
+   "repo": "scenario-labs/skills",
+   "path": "skills/dcc/zbrush/scenario-zbrush-stylized",
+   "name": "scenario-zbrush-stylized",
+   "description": "Use when sculpting a stylized or cartoon character, bust, collectible or toy in ZBrush (Overwatch, Fortnite, Disney look), judging shape language (S and C curves, parallel lines, 70/30, silhouette read at a distance), exaggerating proportions on purpose, keeping stylized planes crisp through...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/godot/scenario-godot-2d",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/godot/scenario-godot-2d",
+   "name": "scenario-godot-2d",
+   "description": "Use when building a 2D game in Godot 4.7: make a platformer or top-down controller that feels right (coyote time, jump buffer, jump height), TileMapLayer and TileSet in code, terrains and autotiles that pick wrong tiles, a dual grid, a camera that jitters or stutters, pixel art that looks blurry or...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/godot/scenario-godot-3d-world",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/godot/scenario-godot-3d-world",
+   "name": "scenario-godot-3d-world",
+   "description": "Use when building 3D levels and worlds in Godot 4.7: third-person or FPS controller, player stuck on stairs, spring arm camera clipping, blockout with CSG, GridMap and MeshLibrary, terrain (heightmap, HeightMapShape3D, Terrain3D regions, textures, painting), scattering trees with MultiMesh,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/godot/scenario-godot-animation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/godot/scenario-godot-animation",
+   "name": "scenario-godot-animation",
+   "description": "Use when animating characters or scenes in Godot 4.7: AnimationPlayer clips and RESET, AnimationTree state machines and blend spaces built in code, Mixamo or glTF import, loop settings, BoneMap retargeting and shared animation libraries, root motion, foot sliding, foot IK with TwoBoneIK3D or custom...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/godot/scenario-godot-architecture",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/godot/scenario-godot-architecture",
+   "name": "scenario-godot-architecture",
+   "description": "Use when structuring Godot 4.7 game code: folders, scenes and nodes, signals or an event bus autoload, custom Resources for item data, components (health, hitbox, hurtbox), an inventory, save and load, InputMap and key rebinding for keyboard, mouse and gamepad, GDScript static typing and style, or...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/godot/scenario-godot-audio",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/godot/scenario-godot-audio",
+   "name": "scenario-godot-audio",
+   "description": "Use when adding or fixing sound in Godot 4.7: audio buses and effects, volume sliders, 'too many sounds', combat audio with hundreds of enemies, sounds clipping or distorting, 3D sound too quiet or not panning, reverb zones not working, occlusion, adaptive or interactive music...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/godot/scenario-godot-expert",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/godot/scenario-godot-expert",
+   "name": "scenario-godot-expert",
+   "description": "Use when an agent drives Godot 4.7 on macOS or Windows for any task: headless --script jobs, --import, --check-only, command-line exports, GUT tests, windowed screenshots, the headless editor (-e) or an MCP server into a running editor; when a run hangs or fails silently, a capture is black, Godot...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/godot/scenario-godot-gameplay",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/godot/scenario-godot-gameplay",
+   "name": "scenario-godot-gameplay",
+   "description": "Use when building gameplay systems in Godot 4.7: enemy AI that patrols, chases and attacks, state machines, behavior trees (LimboAI), NavigationAgent3D pathfinding and avoidance for 100 to 1000 enemies, 'agents stack up' or 'path is empty', hitbox and hurtbox combat, fast bullets going through...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/godot/scenario-godot-multiplayer",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/godot/scenario-godot-multiplayer",
+   "name": "scenario-godot-multiplayer",
+   "description": "Use when a Godot 4 game goes online or co-op: host and join with ENet, WebSocket for a web build, RPCs (@rpc, rpc_id, any_peer), MultiplayerSpawner and MultiplayerSynchronizer, player authority, lobbies and login, a dedicated or headless server export, lag, rubber-banding, prediction or netfox,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/godot/scenario-godot-performance-export",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/godot/scenario-godot-performance-export",
+   "name": "scenario-godot-performance-export",
+   "description": "Use when a Godot game stutters, drops frames, hitches when entering new areas, overheats a phone, or must ship: profiling and Performance monitors, CPU or GPU bound, draw calls, MultiMesh, occlusion culling, LOD, shader compilation hitches, export to macOS, Windows, Linux, Steam, Android (APK, AAB,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/godot/scenario-godot-pipeline-automation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/godot/scenario-godot-pipeline-automation",
+   "name": "scenario-godot-pipeline-automation",
+   "description": "Use when Godot 4.7 work must run without a mouse or at scale: batch import of hundreds of GLB props or an AI image-to-3D art drop, naming rules, import presets and post-import scripts, editor plugins, EditorScript and @tool, EditorImportPlugin, GUT or gdUnit4 tests in CI, a GitHub Actions export...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/godot/scenario-godot-rendering-lighting",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/godot/scenario-godot-rendering-lighting",
+   "name": "scenario-godot-rendering-lighting",
+   "description": "Use when lighting or rendering a Godot 4.7 3D scene: pick a renderer (Forward+, Mobile, Compatibility), choose GI (SDFGI, VoxelGI, LightmapGI, reflection probes), bake lightmaps without a mouse, tune WorldEnvironment, tonemapper (AgX, ACES, Filmic), glow, fog, volumetric fog and god rays, shadows...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/godot/scenario-godot-shaders",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/godot/scenario-godot-shaders",
+   "name": "scenario-godot-shaders",
+   "description": "Use when writing or fixing Godot 4.7 shaders: .gdshader code (spatial, canvas_item, particles, sky, fog), VisualShader graphs built in code, stylized or toon water, dissolve or burn effects, hit flash, outlines, X-ray or portals with the stencil buffer, depth or screen-texture post-processing,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/godot/scenario-godot-ui",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/godot/scenario-godot-ui",
+   "name": "scenario-godot-ui",
+   "description": "Use when building or fixing game UI in Godot 4.7: main menu, settings screen, HUD (health bar, ammo, minimap frame), Control layout, containers, anchors, themes in code, 'UI scales wrong on phones', 'text too small on 4K', notch or safe area, stretch mode and aspect, gamepad or keyboard menu...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/godot/scenario-godot-vfx",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/godot/scenario-godot-vfx",
+   "name": "scenario-godot-vfx",
+   "description": "Use when making or fixing particle effects and game feel in Godot 4.7: GPUParticles3D or GPUParticles2D explosion, fireball projectile with trail, impact, sparks, smoke, shockwave, ribbon trails, sub-emitters, particle collision, color curve does nothing, particles pop out or vanish, effect too...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-animation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/roblox/scenario-roblox-animation",
+   "name": "scenario-roblox-animation",
+   "description": "Use when animating Roblox characters, NPCs or creatures: animation not playing, wrong animation wins, animation priority or weight, blending, animation events and markers, hit timing, import from Blender or FBX, custom rig or creature rig, Motor6D or AnimationConstraint joints, procedural...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-architecture",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/roblox/scenario-roblox-architecture",
+   "name": "scenario-roblox-architecture",
+   "description": "Use when structuring Roblox game code: where scripts go (ServerScriptService, ReplicatedStorage, StarterPlayerScripts), Script vs LocalScript and RunContext, a module loader or framework (Knit or none), services and controllers, how systems talk (signals, BindableEvents, attributes),...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-assets",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/roblox/scenario-roblox-assets",
+   "name": "scenario-roblox-assets",
+   "description": "Use when bringing 3D assets into Roblox Studio or preparing avatar items: import from Blender, GLB, FBX or OBJ files, AI-generated or image-to-3D meshes (Scenario or other tools), wrong scale or size in studs, mesh faces the wrong way, too many triangles, mesh fails validation, holes or...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-data",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/roblox/scenario-roblox-data",
+   "name": "scenario-roblox-data",
+   "description": "Use when a Roblox game saves or loads player data, or when players report data not saving, lost progress, rollbacks, duplicated items or a purchase granted twice. Triggers: DataStoreService, UpdateAsync, SetAsync, BindToClose, ProfileStore, ProfileService, DataStore2, session locking, data schema...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-environment",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/roblox/scenario-roblox-environment",
+   "name": "scenario-roblox-environment",
+   "description": "Use when building or lighting a Roblox map: graybox or blockout, level layout, landmarks, doors and walls, parts versus unions (CSG), collision fidelity, terrain (generate, sculpt, paint, water, Part to Terrain), MaterialVariants, custom terrain materials, PBR textures from Scenario, skyboxes,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-expert",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/roblox/scenario-roblox-expert",
+   "name": "scenario-roblox-expert",
+   "description": "Use when an agent builds, fixes or tests anything in Roblox Studio: \\\"make a Roblox game\\\", \\\"Roblox Studio\\\", a Luau script, \\\"my Roblox game lags\\\", agent control of Studio, the Studio MCP server (execute_luau, start_stop_play, screen_capture), Rojo or Script Sync projects, offline Luau checks,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-gameplay",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/roblox/scenario-roblox-gameplay",
+   "name": "scenario-roblox-gameplay",
+   "description": "Use when building Roblox gameplay systems: NPC or enemy AI that patrols, chases and attacks, state machines or behavior trees, 'NPC pathfinding stuck', 100 zombies lag the server, hitboxes, melee combos, M1 combat, 'hits register twice', raycasts, Spherecast, Shapecast, guns and projectiles,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-luau",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/roblox/scenario-roblox-luau",
+   "name": "scenario-roblox-luau",
+   "description": "Use when writing, reviewing or debugging Luau in a Roblox experience: task.spawn vs task.defer vs task.wait, replacing wait() or spawn(), Deferred events and SignalBehavior, handlers running in the wrong order or not at all, 'attempt to yield across metamethod/C-call boundary', --!strict and the...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-monetization",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/roblox/scenario-roblox-monetization",
+   "name": "scenario-roblox-monetization",
+   "description": "Use when a Roblox game sells something or plans live ops: Developer Products, game passes, experience subscriptions, Roblox Plus perks, ProcessReceipt or BindReceiptHandler, \\\"bought it but didn't get it\\\", a purchase granted twice, shop UI prices, eggs, crates or loot boxes with odds (paid random...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-networking",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/roblox/scenario-roblox-networking",
+   "name": "scenario-roblox-networking",
+   "description": "Use when securing a Roblox experience against exploiters or designing its networking: RemoteEvent, RemoteFunction or UnreliableRemoteEvent design, validating remote arguments on the server, remote spam and rate limits, speed hacks, teleport or fly hacks, kill aura or hitbox abuse, hit validation...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-performance",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/roblox/scenario-roblox-performance",
+   "name": "scenario-roblox-performance",
+   "description": "Use when a Roblox experience is slow, laggy, stuttering, crashing or out of memory, or before shipping or updating one: my game lags on mobile, low FPS, frame spikes, server lag or low heartbeat, physics lag, network lag or high KB/s, memory leaks or memory that keeps growing, crashes on phones,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-tooling",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/roblox/scenario-roblox-tooling",
+   "name": "scenario-roblox-tooling",
+   "description": "Use when setting up or repairing a Roblox team project outside Studio: Rojo or Script Sync, Wally packages, Rokit pins, luau-lsp type checking, Selene, StyLua, unit tests in Lune or the engine, GitHub Actions CI on pull requests, Open Cloud place publishing, Luau Execution or API key scopes,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-ui",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/roblox/scenario-roblox-ui",
+   "name": "scenario-roblox-ui",
+   "description": "Use when building or fixing Roblox game UI or input: HUD (health bar, currency, ability cooldowns), main menu, shop with a scrolling grid, settings screen, inventory, \\\"UI scales wrong on phone\\\", buttons hidden behind the jump button, UI too small on a tablet or TV, portrait and landscape, top bar...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-vfx-audio",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/roblox/scenario-roblox-vfx-audio",
+   "name": "scenario-roblox-vfx-audio",
+   "description": "Use when making or fixing Roblox visual effects or game audio: ParticleEmitter, Beam, Trail, flipbook sprite sheets, slash, hit, impact, explosion, fireball, aura or projectile VFX; effects only one player sees, effects that lag or pile up, particles invisible, popping or too bright; the Audio API...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unity/scenario-unity-2d",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unity/scenario-unity-2d",
+   "name": "scenario-unity-2d",
+   "description": "Use when building a 2D game in Unity 6.3 URP: pixel-art or HD sprite import and PPU, sprite atlases, Tilemaps, Rule Tiles and reskins, the 2D Renderer and 2D lights with normal maps, 2D animation, a platformer or top-down controller (\"make a platformer controller that feels good\", coyote time, jump...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unity/scenario-unity-animation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unity/scenario-unity-animation",
+   "name": "scenario-unity-animation",
+   "description": "Use when a Unity 6.3 task involves character animation or cameras: Mixamo or mocap humanoid import and retargeting, Animator Controllers, blend trees, layers and avatar masks, root motion, foot sliding, IK and Animation Rigging, Playables, Timeline cutscenes, custom tracks and markers, Cinemachine...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unity/scenario-unity-architecture",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unity/scenario-unity-architecture",
+   "name": "scenario-unity-architecture",
+   "description": "Use when structuring Unity 6.3 C# code: ScriptableObject data vs runtime state, events and services, inventory, health, save and load, Input System actions and key rebinding, async with Awaitable, assembly definitions, Enter Play Mode and domain reload, .meta files, Git, Smart Merge and LFS. Also...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unity/scenario-unity-expert",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unity/scenario-unity-expert",
+   "name": "scenario-unity-expert",
+   "description": "Use when an agent drives Unity 6.3 (6000.3) on a Mac for any task: batch mode and -executeMethod jobs, a running editor (the user's GUI editor or a headless one), the Unity CLI and com.unity.pipeline, MCP servers, the Test Framework, command-line builds; when a batch run fails silently, 'Scripts...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unity/scenario-unity-gameplay",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unity/scenario-unity-gameplay",
+   "name": "scenario-unity-gameplay",
+   "description": "Use when building or debugging Unity gameplay systems: enemy AI that patrols, chases and attacks, NavMesh baking and agents (AI Navigation 2), feet sliding on agents, state machines or behavior trees, physics projectiles that tunnel, the physics spiral, layers and the collision matrix,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unity/scenario-unity-mobile",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unity/scenario-unity-mobile",
+   "name": "scenario-unity-mobile",
+   "description": "Use when a Unity 6.3 game targets Android or iOS: phone frame budget, overheating after 20 minutes, 'my game stutters on phones', ASTC or ETC2 textures, audio import, URP mobile settings, touch controls, on-screen joystick, UI under the notch or safe area, slow startup, ANRs, 'Android build fails',...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unity/scenario-unity-performance",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unity/scenario-unity-performance",
+   "name": "scenario-unity-performance",
+   "description": "Use when a Unity 6.3 game is slow or stutters: low fps, frame spikes, hitches when entering areas or on first effects, GC spikes, too many draw calls or SetPass calls, CPU vs GPU bound questions, Profiler, Profile Analyzer, Memory Profiler, Frame Debugger or Project Auditor work, GPU Resident...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unity/scenario-unity-pipeline-automation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unity/scenario-unity-pipeline-automation",
+   "name": "scenario-unity-pipeline-automation",
+   "description": "Use when automating a Unity 6.3 content pipeline or build: importing an art drop (FBX, PNG) with AssetPostprocessor rules and naming conventions, generating prefabs or editing scenes from script with correct Undo and SetDirty, Addressables groups, labels and content builds, content-validation...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unity/scenario-unity-rendering-lighting",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unity/scenario-unity-rendering-lighting",
+   "name": "scenario-unity-rendering-lighting",
+   "description": "Use when setting up URP (or choosing URP vs HDRP), configuring URP assets and quality tiers for PC and phones, lighting a stylized or realistic Unity scene (sun, sky, baked or mixed lightmaps, Shadowmask, Adaptive Probe Volumes, reflection probes), or fixing blurry shadows, light leaks, gray bakes,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unity/scenario-unity-shaders",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unity/scenario-unity-shaders",
+   "name": "scenario-unity-shaders",
+   "description": "Use when a Unity 6.3 URP task involves shaders: hand-written HLSL, Shader Graph water, toon, dissolve or outline, Custom Function nodes, a renderer feature or full-screen effect on Render Graph, compute shaders, shader variants, keywords, stripping, Shader Build Settings, PSO warm-up, or shader...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unity/scenario-unity-ui",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unity/scenario-unity-ui",
+   "name": "scenario-unity-ui",
+   "description": "Use when building or fixing game UI in Unity 6.3: main menu, settings screen (resolution, quality, volume, key rebinding), HUD, health bar, minimap frame; choosing uGUI or UI Toolkit or mixing both; 'UI scales wrong on phones', portrait to 4K, Canvas Scaler, anchors, layout groups collapsing, sort...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unity/scenario-unity-vfx",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unity/scenario-unity-vfx",
+   "name": "scenario-unity-vfx",
+   "description": "Use when making or fixing real-time VFX in Unity 6.3: explosions, fireballs, projectiles with muzzle, trail and impact, spells, slashes, shockwaves, smoke, sparks, Particle System (Shuriken) or VFX Graph ('VFX Graph explosion', 'particles look bad', 'effect kills fps on mobile', 'too much...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unity/scenario-unity-web",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unity/scenario-unity-web",
+   "name": "scenario-unity-web",
+   "description": "Use when a Unity 6.3 game must run in a browser: 'export to WebGL', Web build settings or Build Profiles, gzip or Brotli, Decompression Fallback, server headers, 'Unable to parse .framework.js.br', build too big or slow to load, itch.io, CrazyGames or Poki limits, Addressables or AssetBundles on...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unity/scenario-unity-world-building",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unity/scenario-unity-world-building",
+   "name": "scenario-unity-world-building",
+   "description": "Use when building a Unity 6.3 level or open world: terrain from code or heightmaps, procedural islands, erosion, splat and foliage rules, trees and grass, ProBuilder graybox, level gym, modular kit and prefab placement, set dressing, landmarks and player guidance, the island's edge, spline roads,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unreal/scenario-unreal-animation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unreal/scenario-unreal-animation",
+   "name": "scenario-unreal-animation",
+   "description": "Use when a UE5 task involves characters in motion: \"import FBX from Maya\" with a skeleton, \"retarget animations\", IK Rig, IK Retargeter, feet sinking or floating after retarget, mocap cleanup, Motion Matching, Pose Search, Choosers, GASP, state machine vs motion matching, root motion, offset root...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unreal/scenario-unreal-cinematics",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unreal/scenario-unreal-cinematics",
+   "name": "scenario-unreal-cinematics",
+   "description": "Use when making a trailer, cutscene, cinematic or short film in Unreal Engine 5.8 with Sequencer: shot lists, master and shot sequences, cameras, lenses, depth of field, camera cuts, spawnables, character animation in shots, per-shot lighting, Movie Render Graph or Movie Render Queue EXR renders,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unreal/scenario-unreal-expert",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unreal/scenario-unreal-expert",
+   "name": "scenario-unreal-expert",
+   "description": "Use when an agent drives Unreal Engine 5.8 on a Mac for any task: Editor Python (the unreal module), headless UnrealEditor-Cmd -run=pythonscript jobs, Epic's Unreal MCP server, the Remote Control API, console commands and cvars; when a script breaks on 5.8 (EditorLevelLibrary, Remote Control calls...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unreal/scenario-unreal-gameplay",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unreal/scenario-unreal-gameplay",
+   "name": "scenario-unreal-gameplay",
+   "description": "Use when building or debugging UE5 gameplay: a character with double jump or dash, abilities with cooldowns, enemy AI that patrols, chases and attacks, a health bar or HUD; choosing Blueprint vs C++, GAS or not, StateTree vs Behavior Tree, EQS or Mass; setting up Enhanced Input, Common UI or UMG;...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unreal/scenario-unreal-lighting-rendering",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unreal/scenario-unreal-lighting-rendering",
+   "name": "scenario-unreal-lighting-rendering",
+   "description": "Use when lighting or rendering in Unreal Engine 5.8: physical light units and exposure (EV100, lux, lumens), Lumen GI and reflections, MegaLights, virtual shadow maps, sky, fog and clouds, post process and color grading, the path tracer, or Movie Render Graph stills. Triggers: \"Lumen is noisy\",...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unreal/scenario-unreal-materials",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unreal/scenario-unreal-materials",
+   "name": "scenario-unreal-materials",
+   "description": "Use when a UE5 task involves materials or textures: a master material and instances for a kit, Substrate or legacy, Blendable vs Adaptive GBuffer, glass, emissive screens, decals, edge wear and dirt, landscape layers and RVT, toon or cel shading, \"too many shaders\" or shader permutations, static...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unreal/scenario-unreal-performance",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unreal/scenario-unreal-performance",
+   "name": "scenario-unreal-performance",
+   "description": "Use when an Unreal Engine 5.8 project misses its frame rate or stutters: \"optimize to 60 fps\", \"we run at 38 fps\", CPU or GPU bound, game or render thread too long, hitches, traversal or shader stutter (PSO), GC spikes, camera-cut spikes, Lumen, Nanite, VSM, ray tracing, foliage, crowds or Niagara...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unreal/scenario-unreal-pipeline-automation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unreal/scenario-unreal-pipeline-automation",
+   "name": "scenario-unreal-pipeline-automation",
+   "description": "Use when importing FBX, USD, OBJ or glTF from Maya, ZBrush or Blender into Unreal Engine 5.8 in bulk or reimporting changed files, writing Editor Python tools, Interchange pipelines or import presets, enforcing naming conventions, assigning material instances by script, setting Nanite, collision...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unreal/scenario-unreal-vfx",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unreal/scenario-unreal-vfx",
+   "name": "scenario-unreal-vfx",
+   "description": "Use when a UE5 task involves Niagara or Chaos destruction: a Niagara fireball, projectile trail, impact explosion, muzzle flash, spell, smoke, sparks, debris, Niagara fluids or flipbooks; \"Niagara is too expensive\", stat NiagaraOverview, Effect Types, pooling, Data Channels, lightweight emitters,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/game-engines/unreal/scenario-unreal-world-building",
+   "repo": "scenario-labs/skills",
+   "path": "skills/game-engines/unreal/scenario-unreal-world-building",
+   "name": "scenario-unreal-world-building",
+   "description": "Use when building or fixing an Unreal Engine 5 level or open world: World Partition, OFPA, Data Layers, Level Instances, Packed Level Actors, HLOD, landscape size, heightmap import or clipping, edit layers, terrain material rules, foliage and grass, a PCG forest or rock scatter, runtime GPU grass,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario",
+   "name": "scenario",
+   "description": "Use when connecting an AI agent to Scenario (scenario.com) through MCP, or when a task involves generating images, video, 3D, audio, sprites, textures, or game assets. Also when picking a Scenario model, running a LoRA, refining a generation prompt, uploading reference images, waiting on generation...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-3d",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-3d",
+   "name": "scenario-3d",
+   "description": "Use when generating or handling 3D assets through the Scenario MCP server, including text-to-3D or image-to-3D meshes, editable meshes with named parts, GLB, FBX, OBJ, STL, or VOX files, PBR-textured or game-ready models, voxel models, multi-view reconstruction, editing a mesh by prompt, retexture,...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-3d-worlds",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-3d-worlds",
+   "name": "scenario-3d-worlds",
+   "description": "Use when generating navigable 3D worlds or Gaussian splat scenes on Scenario via MCP: text-to-world, image-to-world, a 360 panorama or skybox turned into a walkable splat, multi-view photos or a video walkthrough reconstructed as a splat, or one object photo to splat. Keywords: World Labs Marble...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-ace-step",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-ace-step",
+   "name": "scenario-ace-step",
+   "description": "Use when creating or editing music with ACE-Step models on Scenario via MCP: text-to-music songs with sung vocals from a lyric sheet, instrumental tracks, covering or restyling an existing song, repainting one section in place, changing sung lyrics, adding an instrument layer, completing a partial...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-ad-variants",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-ad-variants",
+   "name": "scenario-ad-variants",
+   "description": "Use when making multiple independent ad or campaign edits from existing footage with Scenario: hook, CTA, copy, end-card, placement, or targeted visual variants. Also for revising one variant or resuming a partially completed batch. Not for a new commercial from a still image, ordinary single-clip...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-admin-analytics",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-admin-analytics",
+   "name": "scenario-admin-analytics",
+   "description": "Use when answering Scenario admin analytics questions about Creative Unit consumption, most-used models, usage by user or project, AI adoption observability, cached usage data, CSV exports, enterprise PDF reports with charts, or a local analytics dashboard. Keywords: usage API, CU, analytics,...",
+   "extras": [
+    "assets",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-asset-analysis",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-asset-analysis",
+   "name": "scenario-asset-analysis",
+   "description": "Use when finished Scenario assets have to give something back: a caption for a dataset or alt text, a reusable style description, a verdict against a brief, a canny, depth, pose, or segmentation control map for the next model, or the asset itself found again by text, tags, or visual similarity and...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-audio",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-audio",
+   "name": "scenario-audio",
+   "description": "Use when generating or handling audio on Scenario via MCP. Triggers include music tracks, full-length songs with vocals written from lyrics, background scores, soundtracks, game sound effects, SFX, foley, ambience, looping audio, voiceover, narration, speech, TTS, text-to-speech, dialogue, voice...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-blender-2d-animation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-blender-2d-animation",
+   "name": "scenario-blender-2d-animation",
+   "description": "Use when a 2D side-scroller shot, platformer cutscene, game trailer or parallax animation has to be built in Blender from Scenario-generated pictures (flat image cards, an orthographic camera, keyed jumps, rigid-body props), or when a finished shot needs a new theme or look without re-animating....",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-brand-kit",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-brand-kit",
+   "name": "scenario-brand-kit",
+   "description": "Use when building a visual identity or brand kit with Scenario: a logo, wordmark, or icon as editable SVG, a color palette and typography spec, logo variants (mono, reversed, favicon), and brand applications like social templates, avatars, banners, or merchandise mockups. Also for a rebrand or...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-caption-studio",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-caption-studio",
+   "name": "scenario-caption-studio",
+   "description": "Use when a video needs its spoken words on screen through Scenario via MCP: burned-in styled captions for a TikTok, Reels, or Shorts cut, ad captions for sound-off feeds, YouTube subtitles, an SRT sidecar, transcription of a clip's audio, captions translated into another language, karaoke or...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "captions"
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-chatgpt-pet-create",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-chatgpt-pet-create",
+   "name": "scenario-chatgpt-pet-create",
+   "description": "Use when creating a ChatGPT pet or Codex pet with Scenario: hatching an animated companion from a text idea, a character, mascot or brand cue, or reference photos and art; making the 1536x2288 v2 pet sprite sheet with nine animation states and sixteen look directions, the 1536x1872 v1 sheet ChatGPT...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-chatgpt-pet-update",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-chatgpt-pet-update",
+   "name": "scenario-chatgpt-pet-update",
+   "description": "Use when changing an existing ChatGPT pet or Codex pet sprite sheet with Scenario: fixing a broken row, frame, jump or edge, regenerating one animation state, adding the sixteen look directions to a 1536x1872 v1 sheet, giving the pet a new outfit, color or accessory, renaming it in its pet.json, or...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-comic-creator",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-comic-creator",
+   "name": "scenario-comic-creator",
+   "description": "Use when a user wants to make their own comic, manga, BD, graphic novel or illustrated book with Scenario, from an idea, a script, photos or a video clip: a personalized gift, a branded or training comic, an album, a book adapted from a text, or changes to a finished one (reletter, recast,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-consistency",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-consistency",
+   "name": "scenario-consistency",
+   "description": "Use when one look must hold across Scenario generations: one character across scenes, a turnaround, or a video animated from its references, one product across angles, one style across icon sets, a character from an uploaded drawing, a variant off an approved baseline, or deciding when references...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-delete-restore",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-delete-restore",
+   "name": "scenario-delete-restore",
+   "description": "Use when deleting Scenario assets, models, or collections through MCP, or undoing a deletion: restoring images, videos, or LoRAs deleted by mistake, finding something a user says they deleted, listing what was deleted recently, or cleaning up a project before a bulk delete. Keywords: delete,...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-elevenlabs",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-elevenlabs",
+   "name": "scenario-elevenlabs",
+   "description": "Use when generating or transforming audio with ElevenLabs models on Scenario via MCP: text-to-speech with inline emotion tags, music from a prompt or sectioned songs, sound effects and loops, dubbing audio or video into another language, re-voicing a recording with a preset or cloned voice, or...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-fan-cam",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-fan-cam",
+   "name": "scenario-fan-cam",
+   "description": "Use when putting a person from a photo into live-broadcast crowd footage with Scenario: a stadium or arena fan-cam reaction, a jumbotron or kiss-cam moment, a spectator cutaway at a match or concert, a courtside or front-row sighting, or a personalized sports-TV still that then animates into video....",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-formats",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-formats",
+   "name": "scenario-formats",
+   "description": "Use when one approved visual, image or video, must ship at many sizes or placements through Scenario: adapting a master to 1:1, 4:5, 9:16, or 16:9, social formats for feeds and stories, YouTube thumbnails, storefront capsules and app store graphics, marketplace product images, link previews,...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-game-assets",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-game-assets",
+   "name": "scenario-game-assets",
+   "description": "Use when creating game art through Scenario MCP: sprites, sprite sheets, icons, props, loot, tilesets and autotile terrain transitions, seamless tiles, isometric buildings, top-down maps, pixel art, UI buttons and panels, parallax background layers or depth planes for side-scrollers, and character...",
+   "extras": [
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-game-ua-ads",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-game-ua-ads",
+   "name": "scenario-game-ua-ads",
+   "description": "Use when making a finished mobile game user-acquisition (UA) video ad with Scenario at an exact length for TikTok, Reels, Stories, Meta feed, YouTube Shorts, or ad networks: from a one-line concept or the game's own screenshots, screen recording, gameplay video, characters, icon, or UI kit....",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-gemini-image",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-gemini-image",
+   "name": "scenario-gemini-image",
+   "description": "Use when generating or editing images with Google's Gemini image models (Nano Banana) on Scenario via MCP: text-to-image, natural-language instruction editing, identity locking or style transfer from reference images, multi-image fusion, pulling stills from a video clip, Google Search grounding,...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-gemini-omni",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-gemini-omni",
+   "name": "scenario-gemini-omni",
+   "description": "Use when generating, extending, editing, or upscaling video with Gemini Omni models on Scenario via MCP: text-to-video, image-to-video from first and last frames, reference-to-video keeping a character, product, or place consistent, appending footage to a clip, restyling footage by prompt, native...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-gpt-image",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-gpt-image",
+   "name": "scenario-gpt-image",
+   "description": "Use when generating or editing images with OpenAI's GPT Image models on Scenario via MCP: text-to-image, edits from reference images, inpainting with an alpha mask, in-image text for logos and infographics, transparent cutouts, pixel sizing up to 4K, quality tiers up to xhigh and max, input...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-grok-imagine-image",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-grok-imagine-image",
+   "name": "scenario-grok-imagine-image",
+   "description": "Use when generating or editing images with Grok Imagine models on Scenario via MCP: text-to-image, instruction editing with up to three reference images, posters, packaging, ads, or infographics with exact in-image text, photoreal shots from camera and lighting cues, extended aspect ratios up to...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-grok-imagine-video",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-grok-imagine-video",
+   "name": "scenario-grok-imagine-video",
+   "description": "Use when generating or editing video with Grok Imagine models on Scenario via MCP: text-to-video, image-to-video from a first frame, reference-to-video with @image tags for consistent people, products, or clothing, prompt-based editing, extending a clip from its last frame, native audio with...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-happywan-films",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-happywan-films",
+   "name": "scenario-happywan-films",
+   "description": "Use when making a long single-pass video, short film, animation, or music video with Alibaba's HappyWan or HappyWan Prime on Scenario via MCP: 15 to 45 second multi-shot clips with native sound and dialogue, many reference images, a blockout or playblast as video reference, a song as audio...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-identity-library",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-identity-library",
+   "name": "scenario-identity-library",
+   "description": "Use when a named character or prop must become a reusable identity in Scenario: creating a character or prop from a brief or interview, building its approved image collection (character: <name> or props: <name>), assembling a character sheet or turnaround, or generating new images of an established...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-ideogram",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-ideogram",
+   "name": "scenario-ideogram",
+   "description": "Use when generating or editing images with Ideogram models on Scenario via MCP: posters, logos, menus, packaging, or signage with exact in-image text, editing an image in place while keeping its exact size, transparent PNG generation, background removal that keeps hair and glass edges, editable...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-image",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-image",
+   "name": "scenario-image",
+   "description": "Use when generating or editing images with Scenario through MCP: text-to-image, image-to-image, instruction editing, inpainting or outpainting with a mask, background control, aspect ratio or resolution sizing, several outputs per run, or choosing between Scenario image models. Also when a run...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-image-editing",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-image-editing",
+   "name": "scenario-image-editing",
+   "description": "Use when editing an existing image on Scenario through MCP with a tool model, not a new generation: upscale or enhance to 2x, 4K, 8K, super resolution, 3D LUT color grade, color correction, posterize, solarize, vignette, film grain, blur, sharpen, glow, chromatic aberration, oilify, cubism,...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-inspiration",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-inspiration",
+   "name": "scenario-inspiration",
+   "description": "Use when a creative task has no direction yet: finding inspiration, exploring looks or styles, proposing concept directions to pick between, building a moodboard or reference board, doing visual research, mining existing assets for a style, or escaping generic AI-looking output. Also when a saved...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-kinetic-film",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-kinetic-film",
+   "name": "scenario-kinetic-film",
+   "description": "Use when making a launch film, game teaser, trailer, product promo or brand film from a brief in kinetic typography: huge type on every beat, whip pans, 3D letters, key art cut in, beat sync to generated music and sound effects, a 1080p or 4K render with motion blur. Not for a song the user already...",
+   "extras": [
+    "assets",
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-kinetic-music-video",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-kinetic-music-video",
+   "name": "scenario-kinetic-music-video",
+   "description": "Use when turning a song into a kinetic-typography or motion-design music video, lyric video, visualizer or K-pop style MV with Scenario, landscape or vertical 9:16 for TikTok, Reels and Shorts: a generated subject sheet, style frames and footage, plus a deterministic JavaScript/three.js engine for...",
+   "extras": [
+    "assets",
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-kling",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-kling",
+   "name": "scenario-kling",
+   "description": "Use when generating or editing video with Kling models on Scenario via MCP: text-to-video, image-to-video with start and end frames, multi-shot scenes, reference-to-video with elements, images, and clips, prompt-based video editing, motion control, lipsync, talking avatars, native audio and...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-luma-image",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-luma-image",
+   "name": "scenario-luma-image",
+   "description": "Use when generating or editing images with Luma Uni-1 models on Scenario via MCP: text-to-image, prompt-based editing of an existing image, style or character reference images with named roles, web search grounding for real-world subjects, rendering exact title text into posters, aspect ratio...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-luma-video",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-luma-video",
+   "name": "scenario-luma-video",
+   "description": "Use when generating or editing video with Luma Ray models on Scenario via MCP: cinematic text-to-video, image-to-video from a start frame, start plus end frame anchors, seamless looping clips, HDR output, restyling footage while preserving motion with edit strengths and face, pose, depth, or...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-mai-image",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-mai-image",
+   "name": "scenario-mai-image",
+   "description": "Use when generating or editing images with Microsoft MAI Image models on Scenario via MCP: photoreal or stylized text-to-image with legible in-image typography, posters, packaging, magazine covers, ads, key art, or instruction-based editing such as text swaps, recoloring, object removal or...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-mangaka",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-mangaka",
+   "name": "scenario-mangaka",
+   "description": "Use when a comic must read and look like manga, made with Scenario: a manga one-shot or chapter, right-to-left pages and spreads, screentone, speed lines and focus lines, Japanese or localized lettering and sound effects, a 4-koma strip, a shonen, shojo, seinen, josei, sports, horror or gag look,...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-meshy",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-meshy",
+   "name": "scenario-meshy",
+   "description": "Use when creating or refining 3D assets with Meshy models on Scenario via MCP: image-to-3D from one photo or 1-4 angles, text-to-3D, retexturing a GLB, remeshing to a target polycount, UV unwrapping, auto-rigging a humanoid or four-legged character (dog, horse), or applying a library animation...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-minimax-music",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-minimax-music",
+   "name": "scenario-minimax-music",
+   "description": "Use when generating music with MiniMax models on Scenario via MCP: full songs with vocals from a lyric sheet, structure tags like [Verse] and [Chorus], auto-written lyrics from a plain-language brief, instrumental tracks from a style prompt, or covering an uploaded MP3 or WAV in a new genre while...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-minimax-video",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-minimax-video",
+   "name": "scenario-minimax-video",
+   "description": "Use when generating or editing video with MiniMax Hailuo models on Scenario via MCP: text-to-video, image-to-video, first and last frame anchors, reference images, videos, or audio, native stereo audio, bracketed camera commands, extending a clip, inserting a new scene into one, or recasting the...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-model-comparison",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-model-comparison",
+   "name": "scenario-model-comparison",
+   "description": "Use when comparing Scenario models on the same brief through MCP: a bake-off with shared prompts and inputs, cost, generation time and quality measured side by side, choosing a default model, testing a new release against the incumbent, or finding which model handles a style, edit, or reference...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-model-training",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-model-training",
+   "name": "scenario-model-training",
+   "description": "Use when generated assets must keep a consistent style, character, or product look and references stop scaling, or when a user asks to train a custom model through the Scenario MCP, fine-tune an image or video LoRA (MiniMax H3), clone a voice, curate a training dataset, choose a base model, set...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-moderation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-moderation",
+   "name": "scenario-moderation",
+   "description": "Use when a Scenario generation is blocked, refused, or returns a moderation or sensitive-content error, when a video is rejected after rendering or its audio track is flagged, when an output is flagged for likeness to a real person or for IP and copyright detection, when the same prompt passes on...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-motion-loops",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-motion-loops",
+   "name": "scenario-motion-loops",
+   "description": "Use when someone wants seamless looping motion graphics for video in their own brand colors: animated backgrounds behind titles, filler for the dead seconds between AI shots, bumpers, transitions or shape animations, built as code and rendered to MP4, optionally with their mascot, product or...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "video-composition"
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-multi-reference",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-multi-reference",
+   "name": "scenario-multi-reference",
+   "description": "Use when one image must be composed from several reference pictures through the Scenario MCP server, each lending one thing: the character from one, the place, pose, style, light, palette, material, outfit, or layout from others. Also when a reference leaks into the result (its object, colors, or...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-orbit-views",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-orbit-views",
+   "name": "scenario-orbit-views",
+   "description": "Use when a single image of a character, creature, prop, vehicle, or building must be seen from new camera angles through the Scenario MCP server: turnarounds, a 360 orbit, views from behind, above, below, or straight down, consistent multi-angle renders on the same grounded background or on...",
+   "extras": [
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-patina-retexture",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-patina-retexture",
+   "name": "scenario-patina-retexture",
+   "description": "Use when retexturing an existing 3D asset with PATINA PBR materials through the Scenario MCP server: a GLB or Blender scene (an image-to-3D result with flat colors, a prop, a diorama) whose surfaces need basecolor, normal, roughness, metalness, and height maps per material family with geometry...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "blender-knowledge"
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-playable-ads",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-playable-ads",
+   "name": "scenario-playable-ads",
+   "description": "Use when a mobile game's gameplay recording, screenshots, existing art and sound, or only an idea or a genre name should become a playable ad: an HTML5 interactive ad or end card for Meta, Google Ads App campaigns, AppLovin, Unity Ads, Mintegral, Moloco, Liftoff, TikTok Pangle or any MRAID network....",
+   "extras": [
+    "assets",
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-product-shots",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-product-shots",
+   "name": "scenario-product-shots",
+   "description": "Use when producing product photography with Scenario from a real product photo: e-commerce packshots on white, transparent, or brand backgrounds, lifestyle scenes placing the product in an environment, hero shots for a landing page or marketplace listing, angle and colorway sets, relighting or...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-quality-gate",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-quality-gate",
+   "name": "scenario-quality-gate",
+   "description": "Use when a generated Scenario image needs a quality check or a brand-brief compliance verdict before it ships: pass/warn/fail scoring, on-brand review against a configured brief, QA gating a batch, pricing or refreshing a stored verdict, or iterating a generation until it clears the gate. Keywords:...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-reel-recast",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-reel-recast",
+   "name": "scenario-reel-recast",
+   "description": "Use when recreating a trending reel, TikTok or Short with a different performer: the same dance, moves, timing and camera, performed by the user's own character from a reference sheet, optionally in another outfit or a redecorated room, keeping the original song in sync. Keywords: reel recast,...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "video-composition"
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-refine-loop",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-refine-loop",
+   "name": "scenario-refine-loop",
+   "description": "Use when a Scenario output must be checked and improved rather than accepted first roll: iterating a generation until it matches the brief, fixing a batch that came back off-brief, retrying failed shots methodically, wiring an automated generate, review, revise loop, or deciding whether to...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-report",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-report",
+   "name": "scenario-report",
+   "description": "Use when a Scenario user wants to report a bug or request a change, on the public tracker at github.com/scenario-labs/skills or by email to support@scenario.com: turning a failed generation, MCP tool error, or unclear skill into a reproducible report, collecting trace ids with diagnostics_run,...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-reve",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-reve",
+   "name": "scenario-reve",
+   "description": "Use when generating or editing images with Reve models on Scenario via MCP: text-to-image from a prompt alone, instruction edits (swap poster text, recolor a product, change materials, relight or restyle a scene), merging references with consistent subjects, blending up to 6 images into one...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-rodin",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-rodin",
+   "name": "scenario-rodin",
+   "description": "Use when generating 3D assets with Rodin Hyper3D models on Scenario via MCP: image-to-3D from up to five multiview stills, text-to-3D from a prompt, fast prototyping versus full quality tiers, quad or triangle topology, PBR materials, HighPack 4K textures, T-pose or A-pose characters for rigging,...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-runway",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-runway",
+   "name": "scenario-runway",
+   "description": "Use when generating or editing video with Runway models on Scenario via MCP: text-to-video or image-to-video from a first frame with Gen4.5 (cinematic motion, sequenced actions, camera choreography), or video-to-video editing of real footage with Aleph 2 (remove objects, swap products, restyle or...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-seedance",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-seedance",
+   "name": "scenario-seedance",
+   "description": "Use when generating or editing video with Seedance models on Scenario via MCP: text-to-video, image-to-video, first and last frame anchors, reference-to-video from identity, product, or world references, prompt-based editing, extending a clip, audio-conditioned motion or voice, shot sound without...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-seedance-drafts",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-seedance-drafts",
+   "name": "scenario-seedance-drafts",
+   "description": "Use when exploring several Seedance video takes before paying for a final: cheap 480p previews, variations of one shot to compare, reviewing and ranking takes before a pick, or finalizing a chosen preview to 1080p without regenerating it, including within its 7-day window. Keywords: Seedance draft,...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-seedance-music-video",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-seedance-music-video",
+   "name": "scenario-seedance-music-video",
+   "description": "Use when turning a song, track, or audio master into a finished music video with Scenario and Seedance: planning shots against beats and sections, transcribing lyrics, generating clips that cut to music, keeping the shots' own sound while the song stays the only score, assembling a delivery over...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-seedance-storyboard",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-seedance-storyboard",
+   "name": "scenario-seedance-storyboard",
+   "description": "Use when a Seedance video must hold continuous movement across shots: dance choreography, fights, sports, or any performance where limbs teleport, feet slide, or motion resets at every cut, or when turning a storyboard and character sheet into a multi-shot sequence that plays as one take. Keywords:...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-seedream",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-seedream",
+   "name": "scenario-seedream",
+   "description": "Use when generating or editing images with Seedream models on Scenario via MCP: text-to-image, reference-image editing, posters or packaging with exact in-image text, transparent PNG output, keeping a cutout's alpha through an edit, sets of related images in one run, splitting an image into...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-side-view-game-kit",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-side-view-game-kit",
+   "name": "scenario-side-view-game-kit",
+   "description": "Use when making the art for a side-scroller or 2D platformer: side-view pixel-art sprite sheets for a hero and ground enemies (run, walk, idle, attack, hurt cycles, air spin, jump and fall poses) and per-level layers (parallax background and midground, seamless wall texture, platform strip, props)....",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-skyboxes",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-skyboxes",
+   "name": "scenario-skyboxes",
+   "description": "Use when a task involves generating or iterating on skyboxes, 360 panoramas, equirectangular images, environment maps, HDRI-style backdrops, or VR backdrops through the Scenario MCP. Triggers include text-to-skybox, turning a photo into a 360 environment, restyling a panorama's mood, upscaling a...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-sonilo",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-sonilo",
+   "name": "scenario-sonilo",
+   "description": "Use when adding sound to a video or generating standalone audio with Sonilo models on Scenario via MCP: text-to-sound-effects, text-to-music, video-to-sound-effects or video-to-music from a clip, scoring silent AI video, foley, ambience, muxed video-to-video variants returning the clip with the new...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-sparc3d",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-sparc3d",
+   "name": "scenario-sparc3d",
+   "description": "Use when turning images or photos into 3D meshes with Sparc3D models on Scenario via MCP: single-image or multi-view image-to-3D, watertight meshes for game assets, AR/VR, or 3D printing, mesh-only versus PBR-textured output, face count targets, resolution tiers, or reconstructing human heads and...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-sprite-animation",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-sprite-animation",
+   "name": "scenario-sprite-animation",
+   "description": "Use when animating 2D game art with Scenario: walk, idle or attack cycles in 4 or 8 directions, isometric sprite sheets, animated GIFs, frame-by-frame pixel art animation, VFX loops such as fire or smoke, looping a sprite seamlessly, animating an existing character image, a full animation sheet...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-storyboards",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-storyboards",
+   "name": "scenario-storyboards",
+   "description": "Use when a story must unfold across a sequence of Scenario images: a comic page or strip, manga or webtoon panels, a children's storybook, a film, game, or ad storyboard, animatic pre-viz frames, or any shot list where the same characters and world must persist from panel to panel and dialogue must...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-task-tracking",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-task-tracking",
+   "name": "scenario-task-tracking",
+   "description": "Use when a Scenario billed call is refused with task-id-required, when a project attributes Creative Units to tasks of the team's task tracker, when the user asks which task their generations are billed to, or when the user moves on to other work on such a project. Keywords: task_id, task tracker,...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-team-admin",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-team-admin",
+   "name": "scenario-team-admin",
+   "description": "Use when administering a Scenario team from an agent through MCP: restricting which models a team or project can run (model access control, allowlist, blocklist), inviting or removing team and project members, changing roles, capping a member's Creative Unit spend, creating or deleting projects,...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-text-overlay",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-text-overlay",
+   "name": "scenario-text-overlay",
+   "description": "Use when text must appear letter-perfect on generated media: taglines, CTAs, prices, legal supers, lower thirds, end cards, nameplates, or styled rich cards composited over Scenario images and video. Keywords: text overlay, text card, caption card, CTA, legal super, tagline, end card, lower third,...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-textures",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-textures",
+   "name": "scenario-textures",
+   "description": "Use when a task involves game textures or materials through the Scenario MCP: seamless or tileable textures, themed texture packs (brick, wood, stone, floors, hand-painted), PBR materials (albedo, metallic, roughness, normal) on 3D assets, retexturing a mesh, material iteration from reference...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-thumbnails",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-thumbnails",
+   "name": "scenario-thumbnails",
+   "description": "Use when creating or revising finished video thumbnails or cover images with Scenario: game trailers, boss reveals, patch updates, devlogs, or community videos needing readable composition, exact headline text and consistent characters. Not for title ideas or critique alone, in-video title cards,...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-ugc",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-ugc",
+   "name": "scenario-ugc",
+   "description": "Use when producing UGC-style creator video with Scenario: a talking-head ad or testimonial from a portrait and a script, a founder clip, a product demo or unboxing, a reaction or before-after cut, a faceless voiceover over b-roll, or vertical social video for TikTok, Reels, or Shorts that must feel...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-veo",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-veo",
+   "name": "scenario-veo",
+   "description": "Use when generating or extending video with Google Veo models on Scenario via MCP: text-to-video, image-to-video from a first frame, first and last frame transitions, reference-to-video (R2V) with asset or style reference images, native audio with dialogue, sound effects, and ambience, negative...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-video",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-video",
+   "name": "scenario-video",
+   "description": "Use when generating or editing video on Scenario via MCP: text-to-video, a music video from a song, image-to-video (still animation, frame anchors), motion prompting, lipsync and talking avatars, dubbing a clip, video upscale to 4K, prompt-based editing, trim, split, concat, extend, reframe,...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-video-ads",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-video-ads",
+   "name": "scenario-video-ads",
+   "description": "Use when producing a video ad with Scenario from a product shot or brand assets: a mobile 9:16 or landscape 16:9 commercial, a TikTok, Reels, Shorts, YouTube, or CTV spot, or campaign creative needing a creative brief, storyboard, cinematic camera work, brand-faithful product footage, music and...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-video-assembly",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-video-assembly",
+   "name": "scenario-video-assembly",
+   "description": "Use when generated clips must become a finished video on Scenario via MCP: cutting a shot list together, laying a timeline, concatenating with transitions, overlaying a logo or title card, adding a music bed or voiceover, burning in or exporting captions and subtitles, trimming and splitting, or...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "captions"
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-video-color-grade",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-video-color-grade",
+   "name": "scenario-video-color-grade",
+   "description": "Use when color grading, color correcting, or relighting an existing video or still with deterministic code instead of a generative model: cinematic looks (teal and orange, film stock, bleach bypass, noir, duotone, faded 70s), golden hour, blue hour or day-for-night, log footage (S-Log3) to Rec.709,...",
+   "extras": [
+    "assets",
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-video-editing",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-video-editing",
+   "name": "scenario-video-editing",
+   "description": "Use when editing footage already on Scenario through MCP with a tool model, not a new generation: LUT grading, color correction, grain, vignette, blur, sharpen, glow, tint, desaturate, posterize, solarize, oilify, cubism, chromatic aberration, dodge and burn on a clip; trimming, splitting,...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-video-to-motion",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-video-to-motion",
+   "name": "scenario-video-to-motion",
+   "description": "Use when turning a reference video into 3D character animation through the Scenario MCP: markerless motion capture from a phone clip or generated performance, auto-rigging an uploaded FBX, GLB, or OBJ character with the captured motion, raw motion on a Mixamo or MetaHuman skeleton to retarget...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-vidu",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-vidu",
+   "name": "scenario-vidu",
+   "description": "Use when generating video with Vidu models on Scenario via MCP: text-to-video, image-to-video from a single still, start and end frame interpolation, reference-to-video keeping characters and props consistent from up to 7 reference images or reference videos, anime-style motion, movement amplitude...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-walkable-room",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-walkable-room",
+   "name": "scenario-walkable-room",
+   "description": "Use when one interior photo, uploaded or generated on Scenario, should become a room a visitor walks into in a web browser and plays with: props lifted out of the photo and rebuilt as 3D objects to grab, throw, and hear land, inside a Gaussian splat world, or restyled variants of one room....",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-wan",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-wan",
+   "name": "scenario-wan",
+   "description": "Use when generating or editing video with Wan models on Scenario via MCP: text-to-video, image-to-video with first and last frames, reference-to-video from images, clips, and audio, video from a document or web page, instruction-based video editing, character motion transfer or person replacement...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-workflow-authoring",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-workflow-authoring",
+   "name": "scenario-workflow-authoring",
+   "description": "Use when a task involves creating or editing a Scenario workflow graph through MCP: building an app from a brief, adding or rewiring nodes (models, prompts, approval gates, loops), authoring editor_info, publishing, unpublishing or renaming, importing an exported workflow JSON, migrating a graph...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "scenario-labs/skills:skills/scenario-workflows",
+   "repo": "scenario-labs/skills",
+   "path": "skills/scenario-workflows",
+   "name": "scenario-workflows",
+   "description": "Use when a task involves running a Scenario workflow through MCP, including anything the user calls a Scenario app, a saved pipeline, or a multi-step generation graph. Triggers include listing workflows, building workflow_run's inputs object, pricing a run with a dry run, approving or rejecting a...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "smixs/visual-skills:image",
+   "repo": "smixs/visual-skills",
+   "path": "image",
+   "name": "image",
+   "description": "Image prompts, Style Roulette and reference style extraction. Use when the entire message is \"рандом\" or \"random\" (new visual style), \"экстракт\" or \"extract\" (reference style), even without a subject or attachment. Also use for \"random style\", \"surprise me with a look\", \"match this reference\",...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "smixs/visual-skills:video",
+   "repo": "smixs/visual-skills",
+   "path": "video",
+   "name": "video",
+   "description": "Use this skill whenever the user asks to create, improve, audit, or split prompts for AI video generators (Seedance, Kling, Veo, Runway, Luma, Pika, Sora, any image-to-video system). The skill also covers storyboards, shot lists, director treatments, dynamic montage, multi-clip story structure,...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
    "id": "Vincentwei1021/anything2explainer:.",
    "repo": "Vincentwei1021/anything2explainer",
    "path": ".",
@@ -15609,6 +19096,74 @@
    ],
    "bundle": false,
    "job": "video-composition",
+   "maybe_job": null
+  },
+  {
+   "id": "weaiw/storybook-generator-skill:.",
+   "repo": "weaiw/storybook-generator-skill",
+   "path": ".",
+   "name": "storybook-generator",
+   "description": "生成儿童绘本、图画书、连续故事插画和绘本项目包。Use when the user asks to create a children's picture book, storybook MVP, page-by-page illustration prompts, consistent characters across pages, bilingual/trilingual layouts, KDP-ready publishing notes, or a complete story-to-images workflow. 默认先建立故事节奏、角色圣经、视觉风格和逐页提示词，再用...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "Weizhena/Deep-Research-skills:skills/research-codex-en/research",
+   "repo": "Weizhena/Deep-Research-skills",
+   "path": "skills/research-codex-en/research",
+   "name": "research",
+   "description": "Conduct preliminary research on a topic and generate research outline. For academic research, benchmark research, technology selection, etc.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "Weizhena/Deep-Research-skills:skills/research-codex-en/research-add-fields",
+   "repo": "Weizhena/Deep-Research-skills",
+   "path": "skills/research-codex-en/research-add-fields",
+   "name": "research-add-fields",
+   "description": "Add field definitions to existing research outline.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "Weizhena/Deep-Research-skills:skills/research-codex-en/research-add-items",
+   "repo": "Weizhena/Deep-Research-skills",
+   "path": "skills/research-codex-en/research-add-items",
+   "name": "research-add-items",
+   "description": "Add items (research objects) to existing research outline.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "Weizhena/Deep-Research-skills:skills/research-codex-en/research-deep",
+   "repo": "Weizhena/Deep-Research-skills",
+   "path": "skills/research-codex-en/research-deep",
+   "name": "research-deep",
+   "description": "Read research outline, launch independent agent for each item for deep research. Disable task output.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "Weizhena/Deep-Research-skills:skills/research-codex-en/research-report",
+   "repo": "Weizhena/Deep-Research-skills",
+   "path": "skills/research-codex-en/research-report",
+   "name": "research-report",
+   "description": "Summarize deep research results into markdown report, cover all fields, skip uncertain values.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
    "maybe_job": null
   },
   {
@@ -15642,5 +19197,5 @@
    "maybe_job": null
   }
  ],
- "built": "2026-12-14"
+ "built": "2026-12-15"
 }

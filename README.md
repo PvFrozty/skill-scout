@@ -4,8 +4,9 @@ An agent skill for [Claude Code](https://claude.com/claude-code), [OpenAI Codex]
 libraries on GitHub for a design, motion, 3D or game project, scores them, and installs the winners
 into **that project only**.
 
-- **A searchable database.** `index.json` lists 1,263 skills from 33 GitHub repos: web design,
-  motion, video, Blender, 3D, UX and game development (Godot, Three.js, Unity, Unreal and more).
+- **A searchable database.** `index.json` lists 1,532 skills from 44 GitHub repos: web design,
+  motion, video, Blender, 3D, UX, game development (Godot, Three.js, Unity, Unreal and more),
+  fiction writing and worldbuilding, de-AI-ing prose, deep research, and AI image and film direction.
 - **One tool per job.** 29 "slots" (video composition, web motion, Blender, game physics, terrain,
   noise and so on) each have one evaluated pick, the alternatives that lost, and why.
 - **Scored head to head.** Two repos that do the same job are scored 0–100, and the higher one wins.
