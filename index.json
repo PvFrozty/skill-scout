@@ -6380,14 +6380,14 @@
   },
   "blader/humanizer": {
    "commit": "a7d8ee0",
-   "score": 99.4,
-   "stars": 80698,
+   "score": 99.5,
+   "stars": 81217,
    "pushed": "2026-12-13",
    "license": "MIT",
-   "indexed": "2026-12-15",
+   "indexed": "2026-12-16",
    "count": 1,
    "safety": {
-    "scanned": "2026-12-15",
+    "scanned": "2026-12-16",
     "commit": "a7d8ee0",
     "level": "clean",
     "counts": {},
@@ -7181,6 +7181,23 @@
       "caution"
      ]
     ]
+   }
+  },
+  "smixs/creative-director-skill": {
+   "commit": "9d08ec1",
+   "score": 58.4,
+   "stars": 361,
+   "pushed": "2026-12-12",
+   "license": "CC-BY-4.0",
+   "indexed": "2026-12-17",
+   "count": 1,
+   "safety": {
+    "scanned": "2026-12-17",
+    "commit": "9d08ec1",
+    "level": "clean",
+    "counts": {},
+    "findings": [],
+    "by_file": []
    }
   }
  },
@@ -25866,6 +25883,21 @@
    "maybe_job": null
   },
   {
+   "id": "smixs/creative-director-skill:creative-director",
+   "repo": "smixs/creative-director-skill",
+   "path": "creative-director",
+   "name": "creative-director",
+   "description": "AI creative director with recursive self-assessment. Generates concepts using world-class methodologies (SIT, TRIZ, Lateral Thinking, bisociation), scores against 6 weighted criteria with Cannes/D&AD/HumanKind calibration, and recursively refines until the 9+ threshold is reached. Accepts briefs in...",
+   "extras": [
+    "assets",
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
    "id": "smixs/visual-skills:image",
    "repo": "smixs/visual-skills",
    "path": "image",
@@ -26005,5 +26037,5 @@
    "companion_of": "pixel-art"
   }
  ],
- "built": "2026-12-15"
+ "built": "2026-12-17"
 }

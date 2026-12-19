@@ -180,6 +180,10 @@
     {
       "repo": "199-biotechnologies/claude-deep-research-skill",
       "area": "8-phase deep research pipeline with source credibility scoring and automated citation validation (MIT stated in the README only; no LICENSE file)"
+    },
+    {
+      "repo": "smixs/creative-director-skill",
+      "area": "AI creative director: ad and campaign concepts scored against award-show criteria and refined until they pass (CC-BY-4.0)"
     }
   ],
   "jobs": {
