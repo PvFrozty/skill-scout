@@ -7199,6 +7199,424 @@
     "findings": [],
     "by_file": []
    }
+  },
+  "kokonut-labs/kokonutui": {
+   "commit": "1c6d951",
+   "score": null,
+   "stars": null,
+   "pushed": "2026-12-19",
+   "license": "MIT",
+   "indexed": "2026-12-20",
+   "count": 1,
+   "safety": {
+    "scanned": "2026-12-20",
+    "commit": "1c6d951",
+    "level": "caution",
+    "counts": {
+     "installs-packages": 27,
+     "home-paths": 3,
+     "mcp-server": 1
+    },
+    "findings": [
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "components/kokonutui/ai-terminal.tsx",
+      "line": 184,
+      "text": "cwd = \"~/shop\","
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "lib/agents.ts",
+      "line": 86,
+      "text": "file: \"~/.codex/config.toml\","
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "lib/agents.ts",
+      "line": 296,
+      "text": "file: \"~/.codeium/windsurf/mcp_config.json\","
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "app/llms.txt/route.ts",
+      "line": 96,
+      "text": "\"`npx shadcn@latest add @kokonutui/card-flip`. Each page below links to\","
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "components/landing/home/data.ts",
+      "line": 21,
+      "text": "`npx shadcn@latest add ${REGISTRY_NAMESPACE}/${name}`;"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "components/mdx/component-guide.tsx",
+      "line": 314,
+      "text": "code={`npx shadcn@latest add @kokonutui/${part.name}`}"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "components/mdx/component-guide.tsx",
+      "line": 325,
+      "text": "code={`npm install ${part.dependencies.join(\" \")}`}"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "components/mdx/open-in.tsx",
+      "line": 70,
+      "text": "const prompt = `Read ${siteConfig.url}${markdownUrl}, the Kokonut UI docs for ${name}. Then help me add it to my project with npx shadcn@lat"
+     },
+     {
+      "kind": "mcp-server",
+      "level": "caution",
+      "file": "plugins/kokonutui/.mcp.json",
+      "line": 0,
+      "text": "ships an MCP server definition"
+     }
+    ],
+    "by_file": [
+     [
+      "app/llms.txt/route.ts",
+      "caution"
+     ],
+     [
+      "components/kokonutui/ai-terminal.tsx",
+      "caution"
+     ],
+     [
+      "components/landing/home/data.ts",
+      "caution"
+     ],
+     [
+      "components/mdx/component-guide.tsx",
+      "caution"
+     ],
+     [
+      "components/mdx/open-in.tsx",
+      "caution"
+     ],
+     [
+      "components/mdx/pro-peek.tsx",
+      "caution"
+     ],
+     [
+      "lib/agents.ts",
+      "caution"
+     ],
+     [
+      "lib/brand-facts.ts",
+      "caution"
+     ],
+     [
+      "lib/get-llm-text.ts",
+      "caution"
+     ],
+     [
+      "lib/llm-blocks.ts",
+      "caution"
+     ],
+     [
+      "lib/mcp/server.ts",
+      "caution"
+     ],
+     [
+      "lib/mcp/skill.ts",
+      "caution"
+     ],
+     [
+      "plugins/kokonutui/.mcp.json",
+      "caution"
+     ],
+     [
+      "scripts/build-plugin.ts",
+      "caution"
+     ],
+     [
+      "scripts/build-registry.ts",
+      "caution"
+     ]
+    ]
+   }
+  },
+  "bklit/bklit-ui": {
+   "commit": "2f2ea62",
+   "score": null,
+   "stars": null,
+   "pushed": "2026-12-18",
+   "license": "MIT",
+   "indexed": "2026-12-20",
+   "count": 4,
+   "safety": {
+    "scanned": "2026-12-20",
+    "commit": "2f2ea62",
+    "level": "caution",
+    "counts": {
+     "mcp-server": 1,
+     "agent-hook": 1,
+     "credentials": 31,
+     "installs-packages": 54,
+     "network": 1,
+     "install-hook": 1,
+     "home-paths": 1
+    },
+    "findings": [
+     {
+      "kind": "agent-hook",
+      "level": "caution",
+      "file": ".cursor/hooks.json",
+      "line": 0,
+      "text": "ships hooks that run automatically inside the agent"
+     },
+     {
+      "kind": "credentials",
+      "level": "caution",
+      "file": "apps/web/components/charts/box-plot/box-plot-examples.tsx",
+      "line": 111,
+      "text": "<BarWhisker lowKey=\"boxMin\" highKey=\"boxMax\" outliersKey=\"boxOutliers\" />"
+     },
+     {
+      "kind": "credentials",
+      "level": "caution",
+      "file": "apps/web/components/charts/box-plot/box-plot-examples.tsx",
+      "line": 133,
+      "text": "<BarWhisker highKey=\"boxMax\" lowKey=\"boxMin\" outliersKey=\"boxOutliers\" />"
+     },
+     {
+      "kind": "credentials",
+      "level": "caution",
+      "file": "apps/web/components/charts/box-plot/box-plot-examples.tsx",
+      "line": 153,
+      "text": "<BarWhisker lowKey=\"boxMin\" highKey=\"boxMax\" outliersKey=\"boxOutliers\" capWidth={0} />"
+     },
+     {
+      "kind": "credentials",
+      "level": "caution",
+      "file": "apps/web/components/charts/box-plot/box-plot-examples.tsx",
+      "line": 171,
+      "text": "highKey=\"boxMax\""
+     },
+     {
+      "kind": "credentials",
+      "level": "caution",
+      "file": "apps/web/components/charts/box-plot/box-plot-examples.tsx",
+      "line": 190,
+      "text": "<BarWhisker colorKey=\"color\" lowKey=\"boxMin\" highKey=\"boxMax\" outliersKey=\"boxOutliers\" outlierFill=\"currentColor\" strokeDasharray=\"3 3\" />"
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "skills/bklit-ui-migrate/scripts/detect-recharts.mjs",
+      "line": 1589,
+      "text": "* imports are resolved; aliases (`@/`, `~/`) match on the path suffix."
+     },
+     {
+      "kind": "install-hook",
+      "level": "caution",
+      "file": "package.json",
+      "line": 0,
+      "text": "npm prepare: husky"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "apps/web/components/compare/compare-view.tsx",
+      "line": 329,
+      "text": "npx shadcn@latest add @bklit/line-chart"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "apps/web/components/docs/package-manager-tabs.tsx",
+      "line": 18,
+      "text": "npm: \"npx shadcn@latest add\","
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "apps/web/components/docs/package-manager-tabs.tsx",
+      "line": 19,
+      "text": "yarn: \"npx shadcn@latest add\","
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "apps/web/components/docs/package-manager-tabs.tsx",
+      "line": 25,
+      "text": "npm: \"npm install\","
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "apps/web/components/recipes/definitions/gantt-recipes.tsx",
+      "line": 304,
+      "text": "\"Install TanStack Virtual (`npm i @tanstack/react-virtual`).\","
+     },
+     {
+      "kind": "mcp-server",
+      "level": "caution",
+      "file": ".cursor-plugin/mcp.json",
+      "line": 0,
+      "text": "ships an MCP server definition"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "apps/web/components/providers/github-stats-provider.tsx",
+      "line": 50,
+      "text": "fetch(\"https://api.github.com/repos/bklit/bklit-ui\"),"
+     }
+    ],
+    "by_file": [
+     [
+      ".cursor-plugin/mcp.json",
+      "caution"
+     ],
+     [
+      ".cursor/hooks.json",
+      "caution"
+     ],
+     [
+      "apps/web/components/charts/box-plot/box-plot-examples.tsx",
+      "caution"
+     ],
+     [
+      "apps/web/components/compare/compare-view.tsx",
+      "caution"
+     ],
+     [
+      "apps/web/components/docs/customize/pages/box-plot-chart.client.tsx",
+      "caution"
+     ],
+     [
+      "apps/web/components/docs/package-manager-tabs.tsx",
+      "caution"
+     ],
+     [
+      "apps/web/components/providers/github-stats-provider.tsx",
+      "caution"
+     ],
+     [
+      "apps/web/components/recipes/definitions/gantt-recipes.tsx",
+      "caution"
+     ],
+     [
+      "apps/web/lib/agent/__tests__/remark-agent-markdown.test.ts",
+      "caution"
+     ],
+     [
+      "apps/web/lib/agent/openapi.ts",
+      "caution"
+     ],
+     [
+      "apps/web/lib/agent/remark-agent-markdown.ts",
+      "caution"
+     ],
+     [
+      "apps/web/lib/agent/site-markdown.ts",
+      "caution"
+     ],
+     [
+      "apps/web/lib/blocks/block-links.ts",
+      "caution"
+     ],
+     [
+      "apps/web/lib/compare.ts",
+      "caution"
+     ],
+     [
+      "apps/web/lib/home-faq.ts",
+      "caution"
+     ],
+     [
+      "apps/web/lib/recipes/prompts.ts",
+      "caution"
+     ],
+     [
+      "apps/web/lib/skills-install.ts",
+      "caution"
+     ],
+     [
+      "apps/web/lib/snap/github-auth.ts",
+      "caution"
+     ],
+     [
+      "package.json",
+      "caution"
+     ],
+     [
+      "packages/studio/scripts/generate-chart-import-map.mjs",
+      "caution"
+     ],
+     [
+      "packages/studio/src/components/charts/box-plot-studio-preview.tsx",
+      "caution"
+     ],
+     [
+      "packages/studio/src/lib/__tests__/prompt-gen.test.ts",
+      "caution"
+     ],
+     [
+      "packages/studio/src/lib/box-plot-studio.ts",
+      "caution"
+     ],
+     [
+      "packages/studio/src/lib/chart-links.ts",
+      "caution"
+     ],
+     [
+      "packages/studio/src/lib/prompt-gen.ts",
+      "caution"
+     ],
+     [
+      "packages/studio/src/lib/public-chart-imports.ts",
+      "caution"
+     ],
+     [
+      "packages/ui/registry/examples/box-plot-chart.tsx",
+      "caution"
+     ],
+     [
+      "packages/ui/scripts/generate-v0-examples.mjs",
+      "caution"
+     ],
+     [
+      "packages/ui/src/charts/bar-whisker.tsx",
+      "caution"
+     ],
+     [
+      "packages/ui/src/charts/box-plot-chart-example.tsx",
+      "caution"
+     ],
+     [
+      "packages/ui/src/charts/box-plot.ts",
+      "caution"
+     ],
+     [
+      "packages/ui/src/charts/waterfall-chart-example.tsx",
+      "caution"
+     ],
+     [
+      "scripts/build-claude-plugin.mjs",
+      "caution"
+     ],
+     [
+      "skills/bklit-ui-design/scripts/detect-design.mjs",
+      "caution"
+     ],
+     [
+      "skills/bklit-ui-migrate/scripts/detect-recharts.mjs",
+      "caution"
+     ]
+    ]
+   }
   }
  },
  "skills": [
@@ -7332,6 +7750,58 @@
    "bundle": false,
    "job": null,
    "maybe_job": "captions"
+  },
+  {
+   "id": "bklit/bklit-ui:skills/bklit-ui",
+   "repo": "bklit/bklit-ui",
+   "path": "skills/bklit-ui",
+   "name": "bklit-ui",
+   "description": "Install, compose, theme, and animate Bklit UI charts (the @bklit shadcn registry) in a React / Next.js app, or a React Native / Expo app (beta). Use when the user wants a chart, graph, or data visualization: line, area, bar, live/streaming line, composed, scatter, candlestick/OHLC, pie, ring/donut,...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "bklit/bklit-ui:skills/bklit-ui-design",
+   "repo": "bklit/bklit-ui",
+   "path": "skills/bklit-ui-design",
+   "name": "bklit-ui-design",
+   "description": "Turns plain-language chart design requests into exact Bklit UI (@bklit shadcn registry) components and props, styled to fit the host app. Use when someone describes how a chart should look rather than naming props, e.g. \"diagonal pattern background that fades out\", \"squircle bars\", \"3D glass bars\",...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "bklit/bklit-ui:skills/bklit-ui-migrate",
+   "repo": "bklit/bklit-ui",
+   "path": "skills/bklit-ui-migrate",
+   "name": "bklit-ui-migrate",
+   "description": "Migrate an app's charts from Recharts or TanStack Charts to Bklit UI. Detects Recharts usage — direct `recharts` imports or shadcn/ui's `components/ui/chart.tsx` wrapper (ChartContainer, ChartConfig, ChartTooltipContent, ChartLegendContent) — and `@tanstack/charts` definitions (defineChart with...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "bklit/bklit-ui:skills/bklit-ui-vocabulary",
+   "repo": "bklit/bklit-ui",
+   "path": "skills/bklit-ui-vocabulary",
+   "name": "bklit-ui-vocabulary",
+   "description": "Reverse-lookup glossary for data visualization. It turns a loose description of a chart, chart part or chart behavior into its exact term and the Bklit UI component or prop that provides it. Examples: \"the line that follows my mouse\" → Crosshair (`ChartTooltip showCrosshair`); \"the stick with a dot...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
   },
   {
    "id": "blader/humanizer:.",
@@ -11116,6 +11586,19 @@
    "name": "variant",
    "description": "Builds multiple variants of a component you're working on and helps you iterate and pick one.",
    "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "kokonut-labs/kokonutui:plugins/kokonutui/skills/kokonutui",
+   "repo": "kokonut-labs/kokonutui",
+   "path": "plugins/kokonutui/skills/kokonutui",
+   "name": "kokonutui",
+   "description": "Find, install and use Kokonut UI React components (AI chat inputs, tool calls, model pickers, cards, buttons, inputs, text effects, backgrounds) with the shadcn CLI. Use when building UI in a React and Tailwind project, before writing an animated, interactive or AI chat component from scratch, or...",
+   "extras": [
+    "references"
+   ],
    "bundle": false,
    "job": null,
    "maybe_job": null
@@ -26037,5 +26520,5 @@
    "companion_of": "pixel-art"
   }
  ],
- "built": "2026-12-17"
+ "built": "2026-12-20"
 }
