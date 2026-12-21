@@ -184,6 +184,22 @@
     {
       "repo": "smixs/creative-director-skill",
       "area": "AI creative director: ad and campaign concepts scored against award-show criteria and refined until they pass (CC-BY-4.0)"
+    },
+    {
+      "repo": "wrong-nebula/sculta",
+      "area": "Headless pure-Rust 3D modelling engine for agents: CAD parts, booleans, 20-format conversion with GLB export, PNG previews, CLI and MCP server (GPL-3.0 copyleft: code that bundles or modifies it must also be GPL-3.0)"
+    },
+    {
+      "repo": "doorlessai/explainer-video",
+      "area": "Explainer videos from 132 code templates (100+ YouTube channel styles plus developer launch, CLI and Shorts), Three.js and Canvas rendered to MP4, no AI video cost (MIT)"
+    },
+    {
+      "repo": "DeadInternetStudios/unslop-godot",
+      "area": "Godot 4 checker: finds broken GDScript and scene or signal connections, tests fixes in a copy of the game; skill plus MCP server (MIT)"
+    },
+    {
+      "repo": "ibelick/skills",
+      "area": "UI skills: baseline UI, improve and polish, accessibility, motion performance, metadata, DESIGN.md, taste, references, device frames, software screenshots and reels (MIT)"
     }
   ],
   "jobs": {

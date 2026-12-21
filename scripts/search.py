@@ -134,6 +134,9 @@ def main():
         if s.get("companion_of"):
             tag = f"  [companion in slot {s['companion_of']}: a different job, not a rival of the pick]"
         extra = f" [has {', '.join(s['extras'])}]" if s["extras"] else ""
+        lic = (IDX["repos"].get(s["repo"]) or {}).get("license") or ""
+        if re.match(r"(A|L)?GPL|MPL|EUPL|CC-BY-SA", lic, re.I):
+            extra += f" [COPYLEFT {lic}: code that bundles or modifies it must use the same licence]"
         safe = safety_tag(s)
         if safe:
             extra += f" [{safe}]"

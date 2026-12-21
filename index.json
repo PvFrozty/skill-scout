@@ -7199,6 +7199,1256 @@
     "findings": [],
     "by_file": []
    }
+  },
+  "wrong-nebula/sculta": {
+   "commit": "729f70e",
+   "score": 90.2,
+   "stars": 34734,
+   "pushed": "2026-12-21",
+   "license": "GPL-3.0",
+   "indexed": "2026-12-21",
+   "count": 1,
+   "safety": {
+    "scanned": "2026-12-21",
+    "commit": "729f70e",
+    "level": "risk",
+    "counts": {
+     "pipe-to-shell": 4,
+     "network": 28,
+     "home-paths": 4,
+     "installs-packages": 5,
+     "binary": 1
+    },
+    "findings": [
+     {
+      "kind": "pipe-to-shell",
+      "level": "risk",
+      "file": "scripts/install.ps1",
+      "line": 4,
+      "text": "#   irm https://raw.githubusercontent.com/wrong-nebula/sculta/main/scripts/install.ps1 | iex"
+     },
+     {
+      "kind": "pipe-to-shell",
+      "level": "risk",
+      "file": "scripts/install.sh",
+      "line": 5,
+      "text": "#   curl -fsSL https://raw.githubusercontent.com/wrong-nebula/sculta/main/scripts/install.sh | sh"
+     },
+     {
+      "kind": "binary",
+      "level": "caution",
+      "file": "wasm/sculta.wasm",
+      "line": 0,
+      "text": "compiled or data file (.wasm)"
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "bench/colab_autoresearch_w4.py",
+      "line": 121,
+      "text": "cargo_bin = os.path.expanduser(\"~/.cargo/bin\")"
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "bench/run_track5_export_io.py",
+      "line": 110,
+      "text": "cargo_bin = str(Path.home() / \".cargo\" / \"bin\")"
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "package.json",
+      "line": 57,
+      "text": "\"build:wasm\": \"RUSTFLAGS=\\\"--remap-path-prefix=$HOME=/home -C target-feature=+simd128\\\" cargo build --locked --profile wasm-release --target"
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "scripts/install.sh",
+      "line": 13,
+      "text": "DIR=\"${SCULTA_INSTALL_DIR:-$HOME/.local/bin}\""
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "scripts/install.ps1",
+      "line": 7,
+      "text": "# Anywhere with Node 18+: `npx -y sculta-3d`."
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "scripts/install.sh",
+      "line": 8,
+      "text": "# Windows: use scripts/install.ps1. Anywhere with Node 18+: `npx -y sculta-3d`."
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "scripts/install.sh",
+      "line": 20,
+      "text": "*) echo \"sculta: unsupported CPU '$arch'; use 'npx -y sculta-3d' instead\" >&2; exit 1 ;;"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "scripts/install.sh",
+      "line": 25,
+      "text": "*) echo \"sculta: unsupported OS '$os'; on Windows run scripts/install.ps1, or use 'npx -y sculta-3d'\" >&2; exit 1 ;;"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "tests/npm_docs_examples.mjs",
+      "line": 2,
+      "text": "// zero-install path (`npx -y sculta-3d ...`) would. Catches docs that teach syntax the"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "bench/colab_autoresearch.py",
+      "line": 46,
+      "text": "import urllib.request"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "bench/colab_autoresearch.py",
+      "line": 1316,
+      "text": "req = urllib.request.Request("
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "bench/colab_autoresearch.py",
+      "line": 1327,
+      "text": "with urllib.request.urlopen(req, timeout=120) as resp:"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "bench/colab_autoresearch_w2.py",
+      "line": 32,
+      "text": "import urllib.request"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "bench/colab_autoresearch_w4.py",
+      "line": 76,
+      "text": "import urllib.request"
+     },
+     {
+      "kind": "pipe-to-shell",
+      "level": "caution",
+      "file": "README.md",
+      "line": 200,
+      "text": "curl -fsSL https://raw.githubusercontent.com/wrong-nebula/sculta/main/scripts/install.sh | sh"
+     },
+     {
+      "kind": "pipe-to-shell",
+      "level": "caution",
+      "file": "README.md",
+      "line": 205,
+      "text": "irm https://raw.githubusercontent.com/wrong-nebula/sculta/main/scripts/install.ps1 | iex"
+     }
+    ],
+    "by_file": [
+     [
+      "README.md",
+      "caution"
+     ],
+     [
+      "bench/colab_autoresearch.py",
+      "caution"
+     ],
+     [
+      "bench/colab_autoresearch_w2.py",
+      "caution"
+     ],
+     [
+      "bench/colab_autoresearch_w4.py",
+      "caution"
+     ],
+     [
+      "bench/eval_baseline.py",
+      "caution"
+     ],
+     [
+      "bench/eval_complex_abc.py",
+      "caution"
+     ],
+     [
+      "bench/eval_matrix.py",
+      "caution"
+     ],
+     [
+      "bench/eval_mcp_ax.py",
+      "caution"
+     ],
+     [
+      "bench/run_track5_export_io.py",
+      "caution"
+     ],
+     [
+      "package.json",
+      "caution"
+     ],
+     [
+      "scripts/install.ps1",
+      "caution"
+     ],
+     [
+      "scripts/install.ps1",
+      "risk"
+     ],
+     [
+      "scripts/install.sh",
+      "caution"
+     ],
+     [
+      "scripts/install.sh",
+      "risk"
+     ],
+     [
+      "tests/npm_docs_examples.mjs",
+      "caution"
+     ],
+     [
+      "wasm/sculta.wasm",
+      "caution"
+     ]
+    ]
+   }
+  },
+  "doorlessai/explainer-video": {
+   "commit": "54a75ec",
+   "score": 87.1,
+   "stars": 4736,
+   "pushed": "2026-12-20",
+   "license": "MIT",
+   "indexed": "2026-12-21",
+   "count": 1,
+   "safety": {
+    "scanned": "2026-12-21",
+    "commit": "54a75ec",
+    "level": "caution",
+    "counts": {
+     "installs-packages": 53,
+     "credentials": 2,
+     "network": 2,
+     "minified": 215
+    },
+    "findings": [
+     {
+      "kind": "credentials",
+      "level": "caution",
+      "file": "core/repo-ingest.mjs",
+      "line": 156,
+      "text": "if (process.env.GITHUB_TOKEN) {"
+     },
+     {
+      "kind": "credentials",
+      "level": "caution",
+      "file": "core/repo-ingest.mjs",
+      "line": 157,
+      "text": "headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "core/audio/openspeaker-tts.mjs",
+      "line": 87,
+      "text": "# or stdio: npx -y openspeaker-mcp"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "core/cli.mjs",
+      "line": 4,
+      "text": "* Unified Developer CLI & Instant Repo-to-3D-Video Generator (`npx explainer-video ...`)"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "core/cli.mjs",
+      "line": 7,
+      "text": "*   npx explainer-video vercel/ai"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "core/cli.mjs",
+      "line": 8,
+      "text": "*   npx explainer-video https://github.com/anthropics/claude-code --style github-3d-skyline"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "core/cli.mjs",
+      "line": 9,
+      "text": "*   npx explainer-video . --aspect both --voice"
+     },
+     {
+      "kind": "minified",
+      "level": "caution",
+      "file": "docs/styles-data.js",
+      "line": 7191,
+      "text": "4303-character line: minified code can't be read"
+     },
+     {
+      "kind": "minified",
+      "level": "caution",
+      "file": "docs/styles-data.js",
+      "line": 7235,
+      "text": "5082-character line: minified code can't be read"
+     },
+     {
+      "kind": "minified",
+      "level": "caution",
+      "file": "docs/styles-data.js",
+      "line": 7279,
+      "text": "5312-character line: minified code can't be read"
+     },
+     {
+      "kind": "minified",
+      "level": "caution",
+      "file": "docs/styles-data.js",
+      "line": 7323,
+      "text": "4928-character line: minified code can't be read"
+     },
+     {
+      "kind": "minified",
+      "level": "caution",
+      "file": "docs/styles-data.js",
+      "line": 7367,
+      "text": "5231-character line: minified code can't be read"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "core/repo-ingest.mjs",
+      "line": 159,
+      "text": "const res = await fetch(`https://api.github.com/repos/${owner}/${name}`, {"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "core/repo-ingest.mjs",
+      "line": 183,
+      "text": "const htmlRes = await fetch(`https://github.com/${owner}/${name}`, {"
+     }
+    ],
+    "by_file": [
+     [
+      "core/audio/openspeaker-tts.mjs",
+      "caution"
+     ],
+     [
+      "core/cli.mjs",
+      "caution"
+     ],
+     [
+      "core/repo-ingest.mjs",
+      "caution"
+     ],
+     [
+      "core/scripts/build-gallery.mjs",
+      "caution"
+     ],
+     [
+      "core/scripts/build-launch-trailer.mjs",
+      "caution"
+     ],
+     [
+      "core/scripts/build-readmes.mjs",
+      "caution"
+     ],
+     [
+      "core/scripts/i18n-packs.mjs",
+      "caution"
+     ],
+     [
+      "core/tests/run-all-tests.mjs",
+      "caution"
+     ],
+     [
+      "docs/styles-data.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/art/001.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/art/005.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/art/024.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/art/046.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/art/085.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/art/089.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/art/118.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/cases.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/001.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/002.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/003.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/004.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/005.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/006.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/007.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/008.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/009.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/010.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/011.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/012.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/013.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/014.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/015.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/016.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/017.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/018.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/019.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/020.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/021.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/022.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/023.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/024.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/025.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/026.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/027.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/028.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/029.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/030.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/031.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/032.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/033.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/034.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/035.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/036.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/037.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/038.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/039.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/040.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/041.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/042.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/043.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/044.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/045.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/046.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/047.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/048.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/049.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/050.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/051.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/052.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/053.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/054.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/055.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/056.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/057.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/058.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/059.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/060.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/061.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/062.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/063.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/064.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/065.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/066.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/067.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/068.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/069.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/070.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/071.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/072.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/073.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/074.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/075.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/076.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/077.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/078.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/079.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/080.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/081.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/082.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/083.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/084.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/085.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/086.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/087.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/088.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/089.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/090.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/091.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/092.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/093.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/094.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/095.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/096.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/097.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/098.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/099.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/100.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/101.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/102.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/103.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/104.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/105.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/106.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/107.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/108.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/109.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/110.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/111.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/112.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/113.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/114.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/115.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/116.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/117.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/118.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/119.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/120.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/121.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/122.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/123.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/124.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/125.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/126.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/127.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/128.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/129.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/130.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/131.js",
+      "caution"
+     ],
+     [
+      "docs/thumbnails/frames/132.js",
+      "caution"
+     ]
+    ]
+   }
+  },
+  "DeadInternetStudios/unslop-godot": {
+   "commit": "64115df",
+   "score": 88.8,
+   "stars": 1347,
+   "pushed": "2026-12-20",
+   "license": "MIT",
+   "indexed": "2026-12-21",
+   "count": 1,
+   "safety": {
+    "scanned": "2026-12-21",
+    "commit": "64115df",
+    "level": "caution",
+    "counts": {
+     "agent-hook": 2,
+     "mcp-server": 2,
+     "network": 3,
+     "home-paths": 16,
+     "installs-packages": 1
+    },
+    "findings": [
+     {
+      "kind": "agent-hook",
+      "level": "caution",
+      "file": ".cursor-plugin/plugin.json",
+      "line": 0,
+      "text": "ships hooks that run automatically inside the agent"
+     },
+     {
+      "kind": "agent-hook",
+      "level": "caution",
+      "file": "hooks/hooks.json",
+      "line": 0,
+      "text": "ships hooks that run automatically inside the agent"
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "tests/engine-safety.test.mjs",
+      "line": 44,
+      "text": "const { bin } = standIn('echo \"HOME=$HOME\"; echo \"CF=$CFFIXED_USER_HOME\"; mkdir -p \"$HOME/Library/Application Support/Godot\" && echo x > \"$H"
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "tests/engine-safety.test.mjs",
+      "line": 59,
+      "text": "const { bin } = standIn(`mkdir -p \"$HOME/Library/Saved Application State/${marker}\" && echo x > \"$HOME/Library/Saved Application State/${mar"
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "tests/engine-safety.test.mjs",
+      "line": 66,
+      "text": "const { bin } = standIn('echo \"HOME=$HOME\"');"
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "tests/output.test.mjs",
+      "line": 106,
+      "text": "const loaded = { _: ['/tmp/my game/$HOME'], opts: { godot: '4.3', files: ['a b.gd', 'c.gd'], only: ['V001'], rules: ['V002'], skip: ['V003']"
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "tests/output.test.mjs",
+      "line": 113,
+      "text": "assert.ok(words(line).includes('/tmp/my game/$HOME'), `${line} names the folder as one word`);"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "tests/imports.test.mjs",
+      "line": 2,
+      "text": "// and the repository has no dependencies either, so `npm test` works on a clean clone with no `npm install`."
+     },
+     {
+      "kind": "mcp-server",
+      "level": "caution",
+      "file": ".cursor/mcp.json",
+      "line": 0,
+      "text": "ships an MCP server definition"
+     },
+     {
+      "kind": "mcp-server",
+      "level": "caution",
+      "file": ".mcp.json",
+      "line": 0,
+      "text": "ships an MCP server definition"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "steam/scrape_steamworks.py",
+      "line": 22,
+      "text": "import urllib.request"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "steam/scrape_steamworks.py",
+      "line": 46,
+      "text": "req = urllib.request.Request(url, headers={\"User-Agent\": UA})"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "steam/scrape_steamworks.py",
+      "line": 47,
+      "text": "with urllib.request.urlopen(req, timeout=45) as r:"
+     }
+    ],
+    "by_file": [
+     [
+      ".cursor-plugin/plugin.json",
+      "caution"
+     ],
+     [
+      ".cursor/mcp.json",
+      "caution"
+     ],
+     [
+      ".mcp.json",
+      "caution"
+     ],
+     [
+      "hooks/hooks.json",
+      "caution"
+     ],
+     [
+      "steam/scrape_steamworks.py",
+      "caution"
+     ],
+     [
+      "tests/engine-safety.test.mjs",
+      "caution"
+     ],
+     [
+      "tests/imports.test.mjs",
+      "caution"
+     ],
+     [
+      "tests/output.test.mjs",
+      "caution"
+     ],
+     [
+      "tools/fetch-corpus.mjs",
+      "caution"
+     ],
+     [
+      "tools/routing.mjs",
+      "caution"
+     ],
+     [
+      "verify/engine.check.mjs",
+      "caution"
+     ]
+    ]
+   }
+  },
+  "ibelick/skills": {
+   "commit": "62ac2c7",
+   "score": 86.3,
+   "stars": 3556,
+   "pushed": "2026-12-21",
+   "license": "MIT",
+   "indexed": "2026-12-21",
+   "count": 16,
+   "safety": {
+    "scanned": "2026-12-21",
+    "commit": "62ac2c7",
+    "level": "caution",
+    "counts": {
+     "minified": 3,
+     "home-paths": 4,
+     "network": 8,
+     "credentials": 2
+    },
+    "findings": [
+     {
+      "kind": "credentials",
+      "level": "caution",
+      "file": "skills/session-reels/redact.ts",
+      "line": 101,
+      "text": "/(?:^|[\\\\/])(?:\\.env[^\\\\/]*|\\.npmrc|\\.netrc|\\.pgpass|\\.pypirc|\\.htpasswd|id_(?:rsa|dsa|ecdsa|ed25519)[^\\\\/]*|known_hosts|[^\\\\/]*(?:secret|cr"
+     },
+     {
+      "kind": "credentials",
+      "level": "caution",
+      "file": "skills/session-reels/test/security.mjs",
+      "line": 111,
+      "text": "for (const f of ['.env', 'app/.env.local', 'deploy/server.pem', 'id_rsa', '.npmrc', 'config/secrets.yaml', 'credentials.json', 'infra/prod.t"
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "skills/extract-taste/measure.mjs",
+      "line": 32,
+      "text": "...['Google Chrome', 'Chromium', 'Microsoft Edge', 'Brave Browser', 'Google Chrome Canary'].flatMap((n) => [`/Applications/${n}.app/Contents"
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "skills/find-references/find.mjs",
+      "line": 48,
+      "text": "...['Google Chrome', 'Chromium', 'Microsoft Edge', 'Brave Browser', 'Google Chrome Canary'].flatMap((n) => [`/Applications/${n}.app/Contents"
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "skills/session-reels/parse.ts",
+      "line": 198,
+      "text": "const offstage = (file: string) => file.startsWith('<tmp>') || file.startsWith('~/.claude/') || file.startsWith('/tmp/')"
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "skills/session-reels/test/security.mjs",
+      "line": 83,
+      "text": "'encoded home path': '~/.claude/projects/-Users-alexandra-code-app/x.jsonl',"
+     },
+     {
+      "kind": "minified",
+      "level": "caution",
+      "file": "skills/extract-taste/canvas/annotate.js",
+      "line": 8,
+      "text": "5861-character line: minified code can't be read"
+     },
+     {
+      "kind": "minified",
+      "level": "caution",
+      "file": "skills/extract-taste/canvas/annotate.js",
+      "line": 72,
+      "text": "4842-character line: minified code can't be read"
+     },
+     {
+      "kind": "minified",
+      "level": "caution",
+      "file": "skills/extract-taste/canvas/annotate.js",
+      "line": 73,
+      "text": "10964-character line: minified code can't be read"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "skills/find-references/find.mjs",
+      "line": 295,
+      "text": "const ids = await fetch(`https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&q=${q}&limit=${max * 2}`)"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "skills/find-references/find.mjs",
+      "line": 299,
+      "text": "const met = await pool(ids, 16, (id) => fetch(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`).then((r) => r.json()"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "skills/find-references/find.mjs",
+      "line": 303,
+      "text": "const cma = await fetch(`https://openaccess-api.clevelandart.org/api/artworks/?q=${q}&cc0=1&has_image=1&limit=${max}`)"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "skills/find-references/find.mjs",
+      "line": 318,
+      "text": "const d = await fetch(`https://api.vam.ac.uk/v2/objects/search?q=${encodeURIComponent(query)}&images_exist=1&page_size=${max}`).then((r) => "
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "skills/find-references/find.mjs",
+      "line": 331,
+      "text": "const d = await fetch(`https://images-api.nasa.gov/search?q=${encodeURIComponent(query)}&media_type=image`).then((r) => r.json()).catch(() ="
+     }
+    ],
+    "by_file": [
+     [
+      "skills/extract-taste/canvas/annotate.js",
+      "caution"
+     ],
+     [
+      "skills/extract-taste/measure.mjs",
+      "caution"
+     ],
+     [
+      "skills/find-references/find.mjs",
+      "caution"
+     ],
+     [
+      "skills/refine-taste/session.mjs",
+      "caution"
+     ],
+     [
+      "skills/session-reels/parse.ts",
+      "caution"
+     ],
+     [
+      "skills/session-reels/redact.ts",
+      "caution"
+     ],
+     [
+      "skills/session-reels/test/security.mjs",
+      "caution"
+     ]
+    ]
+   }
   }
  },
  "skills": [
@@ -7889,6 +9139,20 @@
    "description": "Create places, factions, magic, \"religion\", \"political system\" records, technology, cultures, history, economies, maps, routes, calendars, naming languages or \"add a glossary term\". NOT for a glossary for translators (adaptation).",
    "extras": [
     "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "DeadInternetStudios/unslop-godot:skills/unslop-godot",
+   "repo": "DeadInternetStudios/unslop-godot",
+   "path": "skills/unslop-godot",
+   "name": "unslop-godot",
+   "description": "- Find and fix the mistakes AI assistants make in Godot code against the project's own Godot version. Use it when debugging a Godot game, checking AI edits, reviewing or unslopping GDScript, scenes, resources, shaders and project settings, or assessing a Godot 4 upgrade such as 4.7 to 4.8. Handles...",
+   "extras": [
+    "references",
+    "scripts"
    ],
    "bundle": false,
    "job": null,
@@ -8781,6 +10045,20 @@
    "name": "write-changelog",
    "description": "Writes a changelog from git commits and sprint data. Use for an internal or player-facing one.",
    "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "doorlessai/explainer-video:skills/explainer-video",
+   "repo": "doorlessai/explainer-video",
+   "path": "skills/explainer-video",
+   "name": "explainer-video",
+   "description": "- Replicate the visual styles of 100+ iconic YouTube 3D & animation channels including Vox, Kurzgesagt, Fern, 3Blue1Brown, Johnny Harris, LEMMiNO, Branch Education, OverSimplified, TED-Ed, Hoog and MetaBallStudios in pure Three.js and Canvas code at $0 AI generation cost. Choose from 132...",
+   "extras": [
+    "references",
+    "scripts"
+   ],
    "bundle": false,
    "job": null,
    "maybe_job": null
@@ -10939,6 +12217,184 @@
    "path": "skills/engine-guide",
    "name": "engine-guide",
    "description": "Building on Godot 4 (C# or GDScript), Bevy, Babylon.js, three.js or HTML: which to choose, installing its toolchain, the project sketch, build commands, headless capture to screenshots and video, and the traps that fail silently. Use when starting or working on a game, a video made in an engine...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "ibelick/skills:skills/baseline-ui",
+   "repo": "ibelick/skills",
+   "path": "skills/baseline-ui",
+   "name": "baseline-ui",
+   "description": "Quickly deslop UI code by fixing spacing, hierarchy, typography, and small layout issues. Use when the interface needs a fast cleanup or polish pass.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "ibelick/skills:skills/component-canvas",
+   "repo": "ibelick/skills",
+   "path": "skills/component-canvas",
+   "name": "component-canvas",
+   "description": "Build a full-screen, interactive canvas to explore existing UI components and their variants with pan and zoom.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "ibelick/skills:skills/create-canvas",
+   "repo": "ibelick/skills",
+   "path": "skills/create-canvas",
+   "name": "create-canvas",
+   "description": "Build a freeform canvas to explore, compare, and iterate on anything.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "ibelick/skills:skills/create-design-md",
+   "repo": "ibelick/skills",
+   "path": "skills/create-design-md",
+   "name": "create-design-md",
+   "description": "Create or update a DESIGN.md from an existing product repository or public website. Use when asked to document an interface's design language, reconstruct its visual system, extract design tokens and guidance from current evidence, or give coding agents persistent UI context. Do not modify product...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "ibelick/skills:skills/device-frames",
+   "repo": "ibelick/skills",
+   "path": "skills/device-frames",
+   "name": "device-frames",
+   "description": "Create device-framed screenshots, product images, videos, or live UI mockups. Use when placing an image, recording, webpage, or component inside a phone, foldable, tablet, watch, laptop, monitor, or browser frame, including App Store-style visuals and launch videos.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "ibelick/skills:skills/extract-taste",
+   "repo": "ibelick/skills",
+   "path": "skills/extract-taste",
+   "name": "extract-taste",
+   "description": "Turn any visual reference (a website, image, video or app) into a canvas of its taste in real code: palette, fonts, type scale, signature moment and key elements, for an agent to build from. Use when asked to extract, capture or study a style, to build \"in the style of\" something, or when building...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "ibelick/skills:skills/filming-software",
+   "repo": "ibelick/skills",
+   "path": "skills/filming-software",
+   "name": "filming-software",
+   "description": "Make a product film of software — a website or app filmed on a real screen through a real lens, as a sequence of moving shots joined by hard cuts, rendered frame by frame to MP4. Use for launch videos, product films, feature trailers, hero loops, teasers and social clips that should look filmed...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "video-composition"
+  },
+  {
+   "id": "ibelick/skills:skills/find-references",
+   "repo": "ibelick/skills",
+   "path": "skills/find-references",
+   "name": "find-references",
+   "description": "Search references for an image, site or brief, each linked to its source, on a canvas. Use when asked for references, inspiration, a moodboard or \"more like this\".",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "ibelick/skills:skills/fixing-accessibility",
+   "repo": "ibelick/skills",
+   "path": "skills/fixing-accessibility",
+   "name": "fixing-accessibility",
+   "description": "Audit and fix HTML accessibility issues including ARIA labels, keyboard navigation, focus management, color contrast, and form errors. Use when adding interactive controls, forms, dialogs, or reviewing WCAG compliance.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "ibelick/skills:skills/fixing-metadata",
+   "repo": "ibelick/skills",
+   "path": "skills/fixing-metadata",
+   "name": "fixing-metadata",
+   "description": "Audit and fix HTML metadata including page titles, meta descriptions, canonical URLs, Open Graph tags, Twitter cards, favicons, JSON-LD structured data, and robots directives. Use when adding SEO metadata, fixing social share previews, reviewing Open Graph tags, setting up canonical URLs, or...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "ibelick/skills:skills/fixing-motion-performance",
+   "repo": "ibelick/skills",
+   "path": "skills/fixing-motion-performance",
+   "name": "fixing-motion-performance",
+   "description": "Audit and fix animation performance issues including layout thrashing, compositor properties, scroll-linked motion, and blur effects. Use when animations stutter, transitions jank, or reviewing CSS/JS animation performance.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "ibelick/skills:skills/improve-ui",
+   "repo": "ibelick/skills",
+   "path": "skills/improve-ui",
+   "name": "improve-ui",
+   "description": "Audit an existing product surface against its own design evidence, identify verified UI problems, and write self-contained implementation plans for another agent. Strictly read-only on product source. Use when asked to review, refine, improve, or clean up an interface without replacing its...",
+   "extras": [
+    "references"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "ibelick/skills:skills/photographing-software",
+   "repo": "ibelick/skills",
+   "path": "skills/photographing-software",
+   "name": "photographing-software",
+   "description": "Create photographic images of software — a website or app shown on a real-looking laptop, display, tablet or phone, shot through a camera with depth of field, room light and film finish. Use for product photos, launch visuals, hero images and social posts that should look photographed rather than...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "ibelick/skills:skills/refine-taste",
+   "repo": "ibelick/skills",
+   "path": "skills/refine-taste",
+   "name": "refine-taste",
+   "description": "Bring a taste canvas closer to its source, one version at a time: each run compares every piece with the original, fixes what differs most, and saves it as v2, v3 … Comments on the canvas steer the next version. Use when asked to refine, improve, iterate on or remix a taste canvas in taste/.",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
+   "id": "ibelick/skills:skills/session-reels",
+   "repo": "ibelick/skills",
+   "path": "skills/session-reels",
+   "name": "session-reels",
+   "description": "Turn past coding-agent sessions into a swipeable web feed of short visual reels, one session = one reel, showing everything you've built. Opens a local page to swipe, replay and export each reel as MP4. Use when someone wants to see, browse or show what they built, a visual history of their work, a...",
+   "extras": [],
+   "bundle": false,
+   "job": null,
+   "maybe_job": "video-composition"
+  },
+  {
+   "id": "ibelick/skills:skills/ui-skills-root",
+   "repo": "ibelick/skills",
+   "path": "skills/ui-skills-root",
+   "name": "ui-skills-root",
+   "description": "Use before UI-related work to select the smallest useful UI Skills context through the ui-skills CLI.",
    "extras": [],
    "bundle": false,
    "job": null,
@@ -26006,6 +27462,20 @@
    "maybe_job": null
   },
   {
+   "id": "wrong-nebula/sculta:.",
+   "repo": "wrong-nebula/sculta",
+   "path": ".",
+   "name": "sculta",
+   "description": "Create, modify, inspect, convert, render, and export watertight 3D polyhedral models in milliseconds using Sculta (a ~1.7 MB native / ~0.8 MB WASM pure-Rust headless 3D modeling engine). Use whenever a task involves 3D mesh/CAD generation, mechanical parts, gears, enclosures, brackets, threads,...",
+   "extras": [
+    "assets",
+    "scripts"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null
+  },
+  {
    "id": "xikhar/papercraft:skills/papercraft",
    "repo": "xikhar/papercraft",
    "path": "skills/papercraft",
@@ -26037,5 +27507,5 @@
    "companion_of": "pixel-art"
   }
  ],
- "built": "2026-12-17"
+ "built": "2026-12-21"
 }

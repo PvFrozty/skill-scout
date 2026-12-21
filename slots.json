@@ -793,6 +793,33 @@
    "alternates": [],
    "overrides": [],
    "note": "Large download and build. Almost every project should use an existing engine instead."
+  },
+  {
+   "id": "search-trends",
+   "job": "Check search demand with Google Trends from the agent: interest over time, comparisons, regions, trending now, and daily search-volume estimates.",
+   "when": "Picking keywords, names, topics or content ideas by real search interest (SEO, launches, content planning).",
+   "pick": {
+    "repo": "meka-im/google-trends-for-agent",
+    "score": 82.2,
+    "kind": "mcp",
+    "install": {
+     "type": "mcp",
+     "name": "google-trends",
+     "server": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "-p",
+       "google-trends-for-agent",
+       "gtfa-mcp"
+      ]
+     }
+    },
+    "why": "Only candidate (731 stars, pushed daily, MIT). Scored 2026-12-21."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Unofficial: it reads Google Trends from this machine's IP, so heavy use can hit Google's rate limits. Search-volume figures are estimates calibrated against public Google Ads numbers. Also a CLI (npx -y -p google-trends-for-agent gtfa). Needs Node 20+. No SKILL.md in the repo, so it appears here and not in the skill search."
   }
  ],
  "references": {

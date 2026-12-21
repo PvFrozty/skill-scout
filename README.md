@@ -4,10 +4,10 @@ An agent skill for [Claude Code](https://claude.com/claude-code), [OpenAI Codex]
 libraries on GitHub for a design, motion, 3D, game, writing or research project, scores them, and installs the winners
 into **that project only**.
 
-- **A searchable database.** `index.json` lists 1,533 skills from 45 GitHub repos: web design,
+- **A searchable database.** `index.json` lists 1,553 skills from 50 GitHub repos: web design,
   motion, video, Blender, 3D, UX, game development (Godot, Three.js, Unity, Unreal and more),
   fiction writing and worldbuilding, de-AI-ing prose, deep research, and AI image and film direction.
-- **One tool per job.** 29 "slots" (video composition, web motion, Blender, game physics, terrain,
+- **One tool per job.** 30 "slots" (video composition, web motion, Blender, game physics, terrain,
   noise and so on) each have one evaluated pick, the alternatives that lost, and why.
 - **Scored head to head.** Two repos that do the same job are scored 0–100, and the higher one wins.
 - **Project-scoped installs.** Skills are copied into the project (`.claude/skills/` for Claude Code,
@@ -382,6 +382,7 @@ is better, so close calls are read side by side.
 | `game-multiplayer` | colyseus/colyseus | Real-time online multiplayer for web games |
 | `pixel-art` | diivi/aseprite-mcp | 2D pixel-art games |
 | `native-render-framework` | ConfettiFX/The-Forge | Only engines built from scratch |
+| `search-trends` | meka-im/google-trends-for-agent | Picking keywords, names or topics by real search interest |
 
 Each slot in `slots.json` also lists its losing alternates with `lost_because`, and `overrides`:
 the specific cases where an alternate is the right choice.
