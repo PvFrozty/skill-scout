@@ -200,6 +200,14 @@
     {
       "repo": "ibelick/skills",
       "area": "UI skills: baseline UI, improve and polish, accessibility, motion performance, metadata, DESIGN.md, taste, references, device frames, software screenshots and reels (MIT)"
+    },
+    {
+      "repo": "kokonut-labs/kokonutui",
+      "area": "KokonutUI: 100+ React components for AI chat and agents (chat inputs, tool calls, model pickers, cards, text effects, backgrounds), Tailwind CSS v4, Motion and shadcn/ui, installed with the shadcn CLI (MIT)"
+    },
+    {
+      "repo": "bklit/bklit-ui",
+      "area": "Bklit UI: React and React Native chart components (line, area, bar, live, composed and more) from a shadcn registry, with design, migration and vocabulary skills (MIT; Bklit Studio in packages/studio is under a separate all-rights-reserved licence and is not indexed)"
     }
   ],
   "jobs": {
@@ -209,12 +217,33 @@
     }
   },
   "exclude": {
-    "about": "Skills that are for a repo's own maintainers, not users. Never indexed.",
+    "about": "Skills that are for a repo's own maintainers, or a narrower duplicate of another skill indexed from the same repo, not for users. Never indexed.",
     "ids": [
       "getopenscreen/openscreen:design",
       "openai/plugins:.agents/skills/plugin-creator",
       "Donchitos/Claude-Code-Game-Studios:.claude/skills/skill-improve",
-      "Donchitos/Claude-Code-Game-Studios:.claude/skills/skill-test"
+      "Donchitos/Claude-Code-Game-Studios:.claude/skills/skill-test",
+      "kokonut-labs/kokonutui:.agents/skills/building-components",
+      "kokonut-labs/kokonutui:.agents/skills/frontend-design",
+      "kokonut-labs/kokonutui:.agents/skills/next-best-practices",
+      "kokonut-labs/kokonutui:.agents/skills/next-cache-components",
+      "kokonut-labs/kokonutui:.agents/skills/next-upgrade",
+      "kokonut-labs/kokonutui:.agents/skills/vercel-composition-patterns",
+      "kokonut-labs/kokonutui:.agents/skills/vercel-react-best-practices",
+      "kokonut-labs/kokonutui:.agents/skills/vercel-react-native-skills",
+      "kokonut-labs/kokonutui:.agents/skills/web-design-guidelines",
+      "kokonut-labs/kokonutui:public/.well-known/agent-skills/install-component",
+      "bklit/bklit-ui:.agents/skills/add-x-tweet",
+      "bklit/bklit-ui:.agents/skills/bklit-changelog",
+      "bklit/bklit-ui:.agents/skills/bklit-playground",
+      "bklit/bklit-ui:.agents/skills/bklit-ship",
+      "bklit/bklit-ui:.agents/skills/bklit-studio-chart-performance",
+      "bklit/bklit-ui:.agents/skills/bklit-studio",
+      "bklit/bklit-ui:.agents/skills/pr-open",
+      "bklit/bklit-ui:.agents/skills/shadcn",
+      "bklit/bklit-ui:.agents/skills/turborepo",
+      "bklit/bklit-ui:.agents/skills/unit-tests",
+      "bklit/bklit-ui:.agents/skills/wiki-llms-text"
     ]
   }
 }
