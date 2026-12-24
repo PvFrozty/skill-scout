@@ -10,7 +10,7 @@ Usage:
 For each source repo: shallow, blob-less clone into a temp folder, check out only SKILL.md files,
 read their frontmatter, list sibling scripts/assets/templates from the git tree, score the repo with
 evaluate.py, tag each skill with a job (slot) when it does a slot's job, run the safety scan (scan.py) and
-record its findings on the repo, then delete the temp folder. A repo the scan flags RISK is shown loudly.
+record its findings on the repo, score each skill into quality.json (quality.py), then delete the temp folder. A repo the scan flags RISK is shown loudly.
 """
 import argparse
 import datetime as dt
@@ -25,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from evaluate import score_repo  # noqa: E402
+import quality  # noqa: E402
 import scan  # noqa: E402
 
 SOURCES = os.path.join(ROOT, "sources.json")
@@ -181,6 +182,7 @@ def main():
     idx["skills"].sort(key=lambda s: s["id"].lower())
     idx["built"] = dt.date.today().isoformat()
     json.dump(idx, open(INDEX, "w"), indent=1, ensure_ascii=False)
+    quality.update([r for r in todo if r in idx["repos"]], idx)
     print(f"index.json: {len(idx['skills'])} skills from {len(idx['repos'])} repos")
 
 

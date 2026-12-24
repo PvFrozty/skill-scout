@@ -3,13 +3,14 @@
 
 Usage:
   check.py --project PATH              # both .claude and .agents; exit 0 in step, 1 drift
-  check.py --project PATH --updates    # also list skills whose repo moved on (from index.json)
+  check.py --project PATH --updates    # also ask GitHub whether each installed skill's own files changed
   check.py --project PATH --json
   check.py --hook                      # as a Claude Code or Codex PostToolUse hook (JSON on stdin)
 
 Finds: missing (in the lockfile, folder gone), untracked (folder with .scout-source the lockfile doesn't
 list), commit (folder from another commit than recorded), no-skill-md, slot-skill (a filled slot names a
-skill that isn't there), mcp (recorded server missing from .mcp.json). With --updates: update.
+skill that isn't there), mcp (recorded server missing from .mcp.json). With --updates
+(updates.py, needs git and network): update, and unchecked when GitHub couldn't be read.
 
 As a hook it runs only after a shell command that calls the scout's install.py, finds the project from
 that command's --project (or the hook's cwd), and returns one line to the agent through
@@ -23,13 +24,15 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import state  # noqa: E402
+
 BASES = (".claude", ".agents")
 
 
 def load(path):
     try:
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             return json.load(f)
     except (OSError, ValueError):
         return None
@@ -45,7 +48,49 @@ def source_of(folder):
     return {"ref": ref, "repo": ref.split(":")[0], "commit": sha.strip() or None}
 
 
-def check_base(project, base, updates, index):
+def installed(project):
+    """Every skill folder the scout copied: [{name, base, id, repo, path, commit, folder}]."""
+    out = []
+    for base in BASES:
+        root = os.path.join(project, base, "skills")
+        for n in sorted(os.listdir(root)) if os.path.isdir(root) else []:
+            src = source_of(os.path.join(root, n))
+            if src and ":" in src["ref"]:
+                out.append({"name": n, "base": base, "id": src["ref"], "repo": src["repo"], "path": src["ref"].split(":", 1)[1],
+                            "commit": src["commit"], "folder": os.path.join(root, n)})
+    return out
+
+
+def live_updates(projects):
+    """{project: {"checked": date, "findings": [...]}} from GitHub, remembered so context.py can show it offline."""
+    import updates
+    skills = {p: installed(p) for p in projects}
+    got = updates.check([((p, s["base"], s["name"]), s["repo"], s["path"], s["commit"], s["folder"])
+                         for p, ss in skills.items() for s in ss])
+    out = {}
+    for p, ss in skills.items():
+        found = []
+        for s in ss:
+            r = got[(p, s["base"], s["name"])]
+            if r["status"] != "current":
+                found.append({"kind": "unchecked" if r["status"] == "unchecked" else "update",
+                              "where": f"{s['base']}/skills/{s['name']}", "detail": f"{s['repo']}: {updates.describe(r)}", "id": s["id"], "commit": s["commit"]})
+        out[p] = {"checked": state.today(), "findings": found}
+        if ss:
+            state.remember(p, out[p])
+    return out
+
+
+def last_updates(project):
+    """The remembered update check, without skills removed or replaced since. None if never checked."""
+    last = (state.projects().get(project) or {}).get("updates")
+    if not last:
+        return None
+    now = {(f"{s['base']}/skills/{s['name']}", s["commit"]) for s in installed(project)}
+    return {**last, "findings": [f for f in last["findings"] if (f["where"], f.get("commit")) in now]}
+
+
+def check_base(project, base):
     found = []
     root = os.path.join(project, base, "skills")
     lock_path = os.path.join(project, base, "scout-stack.json")
@@ -90,14 +135,6 @@ def check_base(project, base, updates, index):
         if src and e.get("commit") and src["commit"] and src["commit"] != e["commit"]:
             found.append({"kind": "commit", "where": f"{base}/skills/{name}",
                           "detail": f"folder is from {src['commit']}, the lockfile says {e['commit']}"})
-        if updates and src and index:
-            repo = index.get("repos", {}).get(src["repo"]) or {}
-            latest, indexed = repo.get("commit"), repo.get("indexed")
-            # A different commit is newer only if the database read the repo after this copy was made.
-            if latest and src["commit"] and latest != src["commit"] and indexed and e.get("installed") \
-                    and indexed > e["installed"]:
-                found.append({"kind": "update", "where": f"{base}/skills/{name}",
-                              "detail": f"{src['repo']} was at {latest} on {indexed}; installed from {src['commit']} on {e['installed']}"})
 
     for name, d in on_disk.items():
         if name not in expected and source_of(d):
@@ -107,22 +144,25 @@ def check_base(project, base, updates, index):
 
 
 def run(project, updates=False):
-    index = load(os.path.join(ROOT, "index.json")) if updates else None
     findings, counted, bases = [], 0, []
     for base in BASES:
         if os.path.isdir(os.path.join(project, base, "skills")) or os.path.exists(os.path.join(project, base, "scout-stack.json")):
             bases.append(base)
-            f, n = check_base(project, base, updates, index)
+            f, n = check_base(project, base)
             findings += f
             counted += n
+    if updates:
+        findings += live_updates([project])[project]["findings"]
     return {"project": project, "checked": bases, "skills": counted, "findings": findings,
-            "drift": any(x["kind"] != "update" for x in findings)}
+            "updates_checked": bool(updates),
+            "drift": any(x["kind"] not in ("update", "unchecked") for x in findings)}
 
 
 def summary(r):
     if not r["checked"]:
         return "skill-scout check: no .claude/skills or .agents/skills in this project yet."
-    drift = [x for x in r["findings"] if x["kind"] != "update"]
+    drift = [x for x in r["findings"] if x["kind"] not in ("update", "unchecked")]
+    unread = [x for x in r["findings"] if x["kind"] == "unchecked"]
     upd = [x for x in r["findings"] if x["kind"] == "update"]
     if not drift:
         line = f"skill-scout check: lockfile matches the {r['skills']} installed skill(s) in {', '.join(r['checked'])}."
@@ -131,7 +171,11 @@ def summary(r):
                 + "; ".join(f"{x['kind']} {x['where']}: {x['detail']}" for x in drift)
                 + ". See reference/check.md for the fix; don't delete anything without the user's yes.")
     if upd:
-        line += " Updates available: " + "; ".join(f"{x['where']} ({x['detail']})" for x in upd) + "."
+        line += "\nUPDATES AVAILABLE:\n" + "\n".join(f"  {x['where']}  {x['detail']}" for x in upd)
+    if unread:
+        line += "\nCOULDN'T CHECK (so an update may be missing here):\n" + "\n".join(f"  {x['where']}  {x['detail']}" for x in unread)
+    if r.get("updates_checked") and not upd and not unread:
+        line += "\nNo updates: none of these skills' own files have changed on GitHub."
     return line
 
 
@@ -188,6 +232,8 @@ def main():
     if not os.path.isdir(project):
         sys.exit(f"no such folder: {project}")
     r = run(project, a.updates)
+    if installed(project):
+        state.remember(project)
     if a.json:
         print(json.dumps(r, indent=2))
     else:

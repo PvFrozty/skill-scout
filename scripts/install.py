@@ -311,7 +311,8 @@ def do_slot(a, lock):
 
 # ---------- single skill install ----------
 sys.path.insert(0, HERE)
-from search import similarity  # noqa: E402
+import state  # noqa: E402
+from search import GONE, qscore, similarity  # noqa: E402
 
 
 def do_skill(a, lock):
@@ -319,6 +320,9 @@ def do_skill(a, lock):
         f"not in index.json: {a.skill}. Use search.py, or build_index.py --add OWNER/REPO.")
     if s["bundle"]:
         sys.exit(f"refused: {s['id']} holds other skills; install the ones inside it.")
+    if s["id"] in GONE:
+        sys.exit(f"refused: {s['id']} was moved or removed in its repo. Refresh the catalogue with "
+                 f"build_index.py --only {s['repo']}, then search again.")
     problems = []
     if s["job"]:
         slot = SLOTS[s["job"]]
@@ -342,6 +346,8 @@ def do_skill(a, lock):
     sha = copy_skills(a.project, s["repo"], [s["path"]], [name], a.dry_run)
     reason = a.reason or "fits the task"
     say = [f"skill -> {BASE}/skills/{name}"]
+    if qscore(s) is not None:
+        say.append(f"skill score {qscore(s)}/100 (quality.py --skill \"{s['id']}\" for the parts)")
     if s.get("companion_of"):
         say.append(f"a companion in slot {s['companion_of']}: a different job from the pick, so no --reason needed")
     if s["extras"]:
@@ -351,7 +357,7 @@ def do_skill(a, lock):
         today = dt.date.today().isoformat()
         lock["skills"][name] = {"id": s["id"], "repo": s["repo"], "commit": sha, "job": s["job"] or s["maybe_job"],
                                 "repo_score": (IDX["repos"].get(s["repo"]) or {}).get("score"),
-                                "reason": reason, "installed": today}
+                                "skill_score": qscore(s), "reason": reason, "installed": today}
         if LAST_SAFETY:
             lock["skills"][name]["safety"] = LAST_SAFETY.get("level")
         if s["job"] and s["job"] not in lock["slots"]:
@@ -466,6 +472,7 @@ def main():
     if not a.dry_run:
         save_lock(a.project, lock)
         print(f"  lockfile: {lock_path(a.project)}")
+        state.remember(a.project)  # for projects.py
         import check  # the post-install check: does the lockfile match what's on disk?
         print("  " + check.summary(check.run(a.project)))
 

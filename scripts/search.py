@@ -2,23 +2,37 @@
 """Search the skill database (index.json) and flag skills that do the same job.
 
 Usage:
-  search.py pricing landing                # any of the words, best matches first
+  search.py make my game run faster        # plain words, best matches first
+  search.py boring combat --project PATH   # also favour the tools that project uses (Godot, Blender...)
   search.py "scroll storytelling" --all    # every word must match
   search.py --slot web-motion              # everything that does (or may do) a slot's job
   search.py --repo MengTo/Skills --limit 300
 
+Ranking is in rank.py: words, everyday-word meanings (words.json), tools, then small nudges from each
+skill's own score (quality.json), its repo's score and your "did it help?" notes.
+
 Duplicates: two results from DIFFERENT repos are flagged as doing the same job when they share a
 slot (hard or possible), have the same name, or their descriptions overlap strongly. For each group
-the skill from the higher-scoring repo is marked TOP; pick only that one unless the project needs the other.
+the better one is marked TOP (the average of the skill's own score and its repo's); pick only that one
+unless the project needs the other.
 """
 import argparse
 import json
 import os
 import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import quality  # noqa: E402
+import rank  # noqa: E402
+import state  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IDX = json.load(open(os.path.join(ROOT, "index.json")))
-SLOTS = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "slots.json")))["slots"]}
+IDX = json.load(open(os.path.join(ROOT, "index.json"), encoding="utf-8"))
+SLOTS = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "slots.json"), encoding="utf-8"))["slots"]}
+QUALITY = quality.load()
+GONE = {i for r in QUALITY["repos"].values() for i in r.get("gone", [])}
 STOP = set("a an and the of to for in on with use when or your you it is are be by as from this that any into "
            "build create make skill skills using used user".split())
 SIMILAR = 0.14
@@ -52,6 +66,45 @@ def rscore(repo):
     return (IDX["repos"].get(repo) or {}).get("score") or 0
 
 
+def qscore(s):
+    return (QUALITY["skills"].get(s["id"]) or {}).get("score")
+
+
+def pick_score(s):
+    """For choosing between two skills: the skill's own score and its repo's count the same."""
+    q = qscore(s)
+    return rscore(s["repo"]) if q is None else (rscore(s["repo"]) + q) / 2
+
+
+def ranker():
+    with open(os.path.join(ROOT, "sources.json"), encoding="utf-8") as f:
+        areas = {r["repo"]: r.get("area", "") for r in json.load(f)["repos"]}
+    return rank.Ranker(IDX["skills"], IDX["repos"], areas, {k: v["score"] for k, v in QUALITY["skills"].items()},
+                       state.notes_by_skill(), GONE)
+
+
+def project_view(path):
+    """(tools the project uses, ids of skills installed there)."""
+    import context
+    project = os.path.realpath(os.path.expanduser(path))
+    if not os.path.isdir(project):
+        sys.exit(f"no such folder: {project}")
+    stack = context.detect(project)["stack"]
+    names = {"three": "threejs"}
+    tools = set().union(*(rank.tools_in(names.get(k, k)) for k, on in stack.items() if on))
+    have = {(i["source"] or "").partition(" @ ")[0] for b in (".claude", ".agents") for i in context.skills_in(project, b)}
+    return tools, have - {""}
+
+
+def notes_tag(s, notes):
+    mine = notes.get(s["id"])
+    if not mine:
+        return ""
+    label = {"helped": "helped", "mixed": "mixed", "no": "didn't help"}
+    return "your notes: " + "; ".join(f"{label.get(n['verdict'], n['verdict'])} in {os.path.basename(n['project'])}"
+                                      + (f" ({n['note'][:80]})" if n.get("note") else "") for n in mine[-3:])
+
+
 def safety_tag(s):
     """Short note from the repo's recorded safety scan (scan.py), for the folders this skill copies."""
     rec = (IDX["repos"].get(s["repo"]) or {}).get("safety")
@@ -64,15 +117,6 @@ def safety_tag(s):
     level = "RISK" if any(lv == "risk" for _, lv in mine) else "caution"
     kinds = sorted({f["kind"] for f in rec.get("findings", []) if f["file"].startswith(pre)})
     return f"safety {level}" + (f": {', '.join(kinds)}" if kinds else "") + " (scan.py --skill ID)"
-
-
-def hits(s, terms, need_all):
-    text = f"{s['name']} {s['path']} {s['description']}".lower()
-    found = [t for t in terms if t in text]
-    if need_all and len(found) < len(terms):
-        return 0
-    name_bonus = sum(2 for t in terms if t in s["name"].lower())
-    return len(found) + name_bonus
 
 
 def overlaps(rows):
@@ -103,9 +147,12 @@ def main():
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--slot")
     ap.add_argument("--repo")
+    ap.add_argument("--project", help="favour the tools this project uses, and mark what it already has")
     ap.add_argument("--limit", type=int, default=15)
     a = ap.parse_args()
 
+    tools, have = project_view(a.project) if a.project else (set(), set())
+    notes = state.notes_by_skill()
     pool = IDX["skills"]
     if a.repo:
         pool = [s for s in pool if s["repo"].lower() == a.repo.lower()]
@@ -113,10 +160,9 @@ def main():
         pool = [s for s in pool if a.slot in (s["job"], s["maybe_job"], s.get("companion_of"))]
         rows = sorted(pool, key=lambda s: -rscore(s["repo"]))
     else:
-        terms = [t.lower() for t in a.terms]
-        if terms:
-            scored = [(hits(s, terms, a.all), s) for s in pool]
-            rows = [s for h, s in sorted(scored, key=lambda x: (-x[0], -rscore(x[1]["repo"]))) if h > 0]
+        if a.terms:
+            found = ranker().search(" ".join(a.terms), a.all, tools, {s["id"] for s in pool})
+            rows = [s for _, s, _ in found]
         else:
             rows = pool
     rows = rows[: a.limit]
@@ -124,6 +170,8 @@ def main():
         print("No matches. Try fewer or other words, or discover.py to search GitHub for a new source.")
         return
 
+    if tools:
+        print("Favouring this project's tools: " + ", ".join(sorted(t for _, t in tools)))
     for n, s in enumerate(rows, 1):
         tag = ""
         if s["job"]:
@@ -140,7 +188,15 @@ def main():
         safe = safety_tag(s)
         if safe:
             extra += f" [{safe}]"
-        print(f"{n:>2}. {s['name']}  ({s['repo']}, repo {rscore(s['repo'])}){extra}{tag}")
+        if s["id"] in have:
+            extra += " [already installed in this project]"
+        if s["id"] in GONE:
+            extra += " [MOVED OR REMOVED in its repo: rebuild it with build_index.py --only before installing]"
+        said = notes_tag(s, notes)
+        if said:
+            extra += f" [{said}]"
+        q = qscore(s)
+        print(f"{n:>2}. {s['name']}  ({s['repo']}, skill {'not scored' if q is None else q}, repo {rscore(s['repo'])}){extra}{tag}")
         print(f"    id: {s['id']}")
         print(f"    {s['description'][:220]}")
 
@@ -156,9 +212,9 @@ def main():
                   ": keep only if it is a different job (a specific recipe or style, not another general guide);"
                   " installing needs --reason.")
     for i, k in pairs:
-        hi, lo = sorted((i, k), key=lambda x: -rscore(rows[x]["repo"]))
-        gap = rscore(rows[hi]["repo"]) - rscore(rows[lo]["repo"])
-        call = "close call: read both, pick on fit" if gap < 5 else f"TOP #{hi + 1} by {gap:.1f} repo points"
+        hi, lo = sorted((i, k), key=lambda x: -pick_score(rows[x]))
+        gap = pick_score(rows[hi]) - pick_score(rows[lo])
+        call = "close call: read both, pick on fit" if gap < 5 else f"TOP #{hi + 1} by {gap:.1f} points"
         print(f"  #{hi + 1} {rows[hi]['name']} ({rows[hi]['repo']}) ~ #{lo + 1} {rows[lo]['name']} ({rows[lo]['repo']}): {call}")
 
 

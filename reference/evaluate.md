@@ -25,4 +25,19 @@ Load when two repos could do the same job, when the user asks "is X better than 
 | Licence | 15 | permissive: 15 · copyleft (GPL/AGPL/LGPL): 8 · missing or custom: 3 |
 | Releases | 10 | a release in the last 365 days: 10 · any release: 5 · none: 0 (skill repos without releases get 5) |
 
-The score ranks repos, not skills: two good skills from repos with close scores need reading side by side.
+This score ranks repos and decides slots. A single skill has its own score too, in `quality.json`:
+
+```bash
+python3 $SCOUT/scripts/quality.py --skill "OWNER/REPO:path"   # part by part
+```
+
+| Part | Points | What earns it |
+|---|---:|---|
+| When | 20 | the description says what it does and when to use it |
+| Depth | 25 | enough instructions to work from |
+| Concrete | 25 | code, steps, examples, checks or common mistakes |
+| Support | 10 | references, scripts, templates or assets |
+| Links | 10 | the files it points to exist |
+| Safety | 10 | the recorded safety scan of its folder |
+
+`search.py` compares two single skills on the average of the two scores. The skill score measures how well a skill is put together, not whether its advice is right: read close calls side by side.

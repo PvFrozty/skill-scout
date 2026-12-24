@@ -135,7 +135,7 @@ All scripts live in `scripts/`. Run them with `python3`, pointing `S` at whereve
 S=~/.claude/skills/skill-scout/scripts     # Codex: ~/.agents/skills/... · Antigravity: ~/.gemini/config/skills/...
 ```
 
-**Read a project** (no network, changes nothing)
+**Read a project** (no network, changes nothing in it)
 
 ```bash
 python3 $S/context.py --project /path/to/project          # a short report
@@ -148,20 +148,41 @@ filled / covered / not needed with the reason, and search keywords.
 **Search the database**
 
 ```bash
-python3 $S/search.py godot                  # any of the words, best first
+python3 $S/search.py make my game run faster --project /path/to/project   # plain words; favours its tools
+python3 $S/search.py godot                  # keywords work too, best first
 python3 $S/search.py "game feel" --all      # every word must match
 python3 $S/search.py --slot web-motion      # everything that does a slot's job
 python3 $S/search.py --repo MengTo/Skills --limit 300
 ```
 
-When two results from different repos do the same job, they are grouped and the one from the
-higher-scoring repo is marked **TOP**.
+It matches whole words, knows everyday words for the catalogue's terms ("laggy" finds performance; add
+your own to `words.json`), drops skills for a rival engine or 3D program, and then nudges by score and
+by your notes. Each result shows the skill's own score and its repo's. When two results from different
+repos do the same job, they are grouped and the better one on the average of both is marked **TOP**.
+
+**See every project at once**
+
+```bash
+python3 $S/projects.py --find ~/Projects    # first time: find the projects that use the scout
+python3 $S/projects.py                      # skills, slots, drift, updates and notes for each
+python3 $S/projects.py --updates            # ask GitHub whether any installed skill changed
+```
+
+**Note whether a skill helped**
+
+```bash
+python3 $S/notes.py --project /path/to/project --skill animate --verdict helped --note "fixed the menu timing"
+```
+
+The project list and the notes live in `~/.skill-scout/` on your computer (set `SKILL_SCOUT_HOME` to move
+it). They are never written into a project, committed or sent anywhere.
 
 **Score repos head to head**
 
 ```bash
 python3 $S/evaluate.py greensock/gsap-skills motiondivision/motion
 python3 $S/evaluate.py --slot game-terrain  # a slot's pick against its alternates
+python3 $S/quality.py --skill "OWNER/REPO:path"   # one skill's own score, part by part
 ```
 
 **Install into a project** (run from anywhere; `--project` is the target)
@@ -189,7 +210,7 @@ $I --agent codex --slot web-motion          # OpenAI Codex
 $I --agent antigravity --slot web-motion    # Google Antigravity
 ```
 
-It writes only inside the project:
+It writes only inside the project, apart from adding the project to your list in `~/.skill-scout/`:
 
 | File | Claude Code | Codex / Antigravity |
 |---|---|---|
@@ -254,7 +275,7 @@ Search results carry a `[safety ...]` tag when a skill's own folder has findings
 
 ```bash
 python3 $S/check.py --project /path/to/project             # exit 0 in step, 1 drift
-python3 $S/check.py --project /path/to/project --updates   # also: skills with a newer version in the database
+python3 $S/check.py --project /path/to/project --updates   # also: skills whose own files changed on GitHub
 python3 $S/check.py --project /path/to/project --json
 ```
 
@@ -315,6 +336,8 @@ Borrowed from the structure of the [impeccable](https://impeccable.style) skill:
 | refresh | `reference/refresh.md` | `build_index.py`, `discover.py --refresh` |
 | scan | `reference/scan.md` | `scan.py` |
 | list / remove | `reference/manage.md` | `install.py --list`, `--remove` |
+| projects | `reference/projects.md` | `projects.py` |
+| notes | `reference/notes.md` | `notes.py` |
 | check | `reference/check.md` | `check.py` |
 | hooks | `reference/hooks.md` | `hooks.py` |
 | update | `reference/update.md` | `update.py` |
@@ -345,6 +368,10 @@ Every repo is scored 0–100 with the same weights, so any two are comparable:
 | Agent fit | 20 | ships a SKILL.md 20 · Claude plugin or MCP server 15 · plain library 5 |
 | Licence | 15 | permissive 15 · copyleft 8 · missing or custom 3 |
 | Releases | 10 | a release in the last year 10 · any release 5 · none 0 |
+
+Each skill also gets its own 0–100 score, in `quality.json`, so a thin skill in a famous repo doesn't ride
+on the stars: when to use it (20), depth (25), code, steps, examples and checks (25), supporting files (10),
+working links (10) and safety (10). It measures how well a skill is put together, not whether it's right.
 
 Archived, disabled and forked repos are left out. The score breaks ties; it doesn't prove one skill
 is better, so close calls are read side by side.
@@ -402,9 +429,16 @@ model, early) and `0x0funky/agent-sprite-forge` (sprites, maps and media from an
 | `index.json` | The skill database. Search it with `search.py`; it's too big to read whole |
 | `sources.json` | The GitHub repos the database is built from |
 | `slots.json` | The toolchain: one pick per job, its alternates, overrides and companions |
-| `scripts/` | `context`, `search`, `evaluate`, `install`, `scan`, `check`, `hooks`, `update`, `discover`, `build_index` |
+| `quality.json` | Each skill's own score, made by `quality.py` |
+| `words.json` | Everyday words and what the catalogue calls them, used by search |
+| `scripts/` | `context`, `search`, `evaluate`, `install`, `scan`, `check`, `projects`, `notes`, `quality`, `hooks`, `update`, `discover`, `build_index`, and their helpers |
+| `tests/` | Run with `python3 -m unittest discover tests`; GitHub runs them on every push |
 
 ## Contributing
+
+Run `python3 -m unittest discover tests` before a pull request (no network or packages needed). Search is
+measured by the plain-English requests in `tests/search_cases.json`: if it misses something you asked for,
+add that request to `tuning` there.
 
 Suggestions for new source repos or better slot picks are welcome. Open an issue or a pull request
 with the repo, what job it does, and its `evaluate.py` score.

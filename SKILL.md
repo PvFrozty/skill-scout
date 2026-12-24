@@ -13,7 +13,7 @@ One scout for design, motion, 3D, games, writing and research. Skills are read *
    ```bash
    python3 $SCOUT/scripts/context.py --project <PROJECT>
    ```
-   It reads the project (stack and engine files, existing skills, the lockfile) and prints its best guess at `--agent` (always pass the agent you are actually running in), what's installed, the slots the project likely needs with the evidence, and search keywords. Base picks on it; don't rerun it. If it fails, say so in one line and read the project yourself: `package.json`, engine files, `.claude/skills` or `.agents/skills`, `.claude/scout-stack.json` or `.agents/scout-stack.json`.
+   It reads the project (stack and engine files, existing skills, the lockfile) and prints its best guess at `--agent` (always pass the agent you are actually running in), what's installed, updates found by the last check, the slots the project likely needs with the evidence, and search keywords. If it lists updates, mention them once. Base picks on it; don't rerun it. If it fails, say so in one line and read the project yourself: `package.json`, engine files, `.claude/skills` or `.agents/skills`, `.claude/scout-stack.json` or `.agents/scout-stack.json`.
 3. **Load the playbook** for the command the request calls for (table below) and follow it. Load only that one.
 
 ## Commands
@@ -27,15 +27,17 @@ One scout for design, motion, 3D, games, writing and research. Skills are read *
 | `discover` | find repos that aren't in the database yet | [reference/discover.md](reference/discover.md) |
 | `refresh` | rebuild the database, add a source, re-check slot picks | [reference/refresh.md](reference/refresh.md) |
 | `list` / `remove` | what's installed in a project; take a slot or skill out | [reference/manage.md](reference/manage.md) |
+| `projects` | every project that uses the scout: skills, drift, updates | [reference/projects.md](reference/projects.md) |
+| `notes` | the user says a skill helped or didn't | [reference/notes.md](reference/notes.md) |
 | `scan` | safety scan of a repo: hooks, downloads run in a shell, executables, network, home paths | [reference/scan.md](reference/scan.md) |
-| `check` | does the lockfile match the installed skills? | [reference/check.md](reference/check.md) |
+| `check` | does the lockfile match the installed skills, and has any of them changed on GitHub? | [reference/check.md](reference/check.md) |
 | `hooks` | run the check automatically (Claude Code, Codex) | [reference/hooks.md](reference/hooks.md) |
 | `update` | get the latest skill-scout from GitHub (`/skill-scout update`, `$skill-scout update` in Codex, `@skill-scout update` in the Antigravity IDE) | [reference/update.md](reference/update.md) |
 
 Routing:
 - **No command, a project task** ("what skills does this project need?"): Setup, then `toolchain` and `search`, then propose once.
 - **A named or clearly implied command:** load its playbook. Ask once if two fit. `update` is the scout itself; `refresh` is its database.
-- **`update` needs no project:** skip the context script for it.
+- **`update` and `projects` need no project:** skip the context script for them.
 - **Not a design, motion, 3D, game, writing, research or AI-art task:** stop silently.
 
 ## Rules
@@ -51,5 +53,7 @@ Routing:
 ## Files
 - `index.json`: the skill database (every SKILL.md in the source repos with name, description, path, extras, repo score and job tag). **Search it with `search.py`, never read it whole.**
 - `sources.json`: the GitHub repos the database is built from. `slots.json`: one evaluated pick per job, its alternates, `overrides` and `companions`.
-- `scripts/`: `context`, `search`, `evaluate`, `install`, `scan`, `check`, `hooks`, `update`, `discover`, `build_index`.
+- `quality.json`: each skill's own 0-100 score. `words.json`: everyday words and what the catalogue calls them, used by search.
+- `scripts/`: `context`, `search`, `evaluate`, `install`, `scan`, `check`, `projects`, `notes`, `quality`, `hooks`, `update`, `discover`, `build_index` (`rank`, `updates`, `state` and `gitread` are their helpers).
+- `~/.skill-scout/`: the user's project list and notes, on their computer only.
 - `reference/`: one playbook per command.
