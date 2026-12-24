@@ -14,6 +14,8 @@ Each source is read with a shallow, temporary clone that is deleted afterwards. 
 
 Adding or rebuilding a repo also runs the **safety scan** ([scan.md](scan.md)) and records the findings on the repo. When it prints `!! RISK`, read the lines and tell the user before anyone installs from it. Re-scan the whole catalogue with `python3 $SCOUT/scripts/scan.py --all --write`.
 
+Each skill in a rebuilt repo is also scored again into `quality.json`. To re-score without rebuilding: `python3 $SCOUT/scripts/quality.py --all` (under a minute); it also marks skills that were moved or removed in their repos.
+
 ## Re-check the slot picks
 
 ```bash
@@ -24,7 +26,7 @@ When a pick has been beaten, edit `slots.json`: move the old pick to `alternates
 
 ## Installed skills in a project
 
-`python3 $SCOUT/scripts/check.py --project <PROJECT> --updates` lists installed skills whose repo the database read at a newer commit after they were copied, so rebuild the database first. Offer to refresh those (remove, then install again, with the user's yes).
+`python3 $SCOUT/scripts/check.py --project <PROJECT> --updates` asks GitHub which installed skills' own files changed; the database doesn't need rebuilding first. See [check.md](check.md).
 
 ## Afterwards
 

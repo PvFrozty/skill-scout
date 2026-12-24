@@ -5,9 +5,11 @@ Usage:
   context.py --project PATH            # a short report for the agent
   context.py --project PATH --json     # the same, machine-readable
 
-Reads only (never writes): package.json, requirements.txt, pyproject.toml, engine and stack files
+Never writes in the project. Reads: package.json, requirements.txt, pyproject.toml, engine and stack files
 (Godot, Unity, Unreal, .csproj, Cargo.toml, go.mod), asset files by extension, the skills already in
 .claude/skills and .agents/skills, .mcp.json, and the scout lockfile. Standard library only; no network.
+The last update check and your "did it help?" notes come from ~/.skill-scout (see state.py), which also
+remembers that this project uses the scout.
 
 Prints: the agent to pass to install.py as --agent, the stack found, what is installed, every slot sorted
 into likely / maybe / covered / not needed with the evidence, and keywords for search.py.
@@ -20,6 +22,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import state  # noqa: E402
+
 SLOTS = json.load(open(os.path.join(ROOT, "slots.json")))["slots"]
 SKIP_DIRS = {".git", "node_modules", ".godot", ".import", "Library", "Temp", "obj", "bin", "build", "dist",
              ".venv", "venv", "__pycache__", ".next", ".nuxt", ".cache", "target", "Intermediate", "Saved",
@@ -274,7 +279,14 @@ def main():
             verdict, why = "filled", f"installed: {filled[sid]}"
         slots[sid] = {"verdict": verdict, "why": why}
 
-    out = {"project": project, "agent": agent, "agent_why": agent_why, "stack": [k for k, v in found["stack"].items() if v],
+    last, unnoted = None, []
+    if any(i["scout"] for items in installed.values() for i in items) or locks:
+        state.remember(project)
+        import notes
+        import check
+        last = check.last_updates(project)
+        unnoted = [s["name"] for s in notes.pending(project)]
+    out = {"updates": last, "no_note_yet": unnoted, "project": project, "agent": agent, "agent_why": agent_why, "stack": [k for k, v in found["stack"].items() if v],
            "engine": found["engine"], "installed": installed, "mcp_servers": mcp,
            "lockfiles": sorted(locks), "slots": slots, "search": found["search"],
            "note": "file scan stopped early: a very large project" if found["file_count_capped"] else None}
@@ -293,6 +305,15 @@ def main():
     if mcp:
         print(f"MCP      {', '.join(mcp)}")
     print(f"LOCKFILE {', '.join(b + '/scout-stack.json' for b in out['lockfiles']) or 'none yet'}")
+    if any(i["scout"] for items in installed.values() for i in items):
+        if not last:
+            print("UPDATES  never checked: python3 $SCOUT/scripts/check.py --project <PROJECT> --updates")
+        else:
+            new = [f for f in last["findings"] if f["kind"] == "update"]
+            print(f"UPDATES  {len(new)} available" + (": " + ", ".join(os.path.basename(f["where"]) for f in new) if new else "")
+                  + f" (checked {last['checked']}; ask again with check.py --updates)")
+    if unnoted:
+        print("NOTES    no \"did it help?\" note yet: " + ", ".join(unnoted))
     order = ["likely", "maybe", "filled", "covered"]
     for v in order:
         rows = [(s, d["why"]) for s, d in slots.items() if d["verdict"] == v]
@@ -303,7 +324,7 @@ def main():
     rest = [s for s, d in slots.items() if d["verdict"] == "not"]
     print(f"\nNOT NEEDED  {', '.join(rest)}")
     if found["search"]:
-        print(f"\nSEARCH   " + " | ".join(found["search"]) + "   (python3 $SCOUT/scripts/search.py <words>)")
+        print(f"\nSEARCH   " + " | ".join(found["search"]) + "   (python3 $SCOUT/scripts/search.py <words> --project <PROJECT>)")
     if out["note"]:
         print(f"NOTE     {out['note']}")
 

@@ -1,0 +1,344 @@
+{
+ "about": "Plain-English requests and every catalogue id that answers them. 'tuning' was used while writing rank.py and words.json. 'held_out' was written by someone who hadn't seen the ranking code: don't add words to words.json just to fix one of these, or it stops measuring anything. Add new requests to 'tuning' instead.",
+ "tuning": [
+  {
+   "query": "sound effects",
+   "good": [
+    "MengTo/Skills:agent-skills/game-development/author-game-foley",
+    "MengTo/Skills:agent-skills/game-development/build-game-audio-feedback",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/audio-design",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/godot/godot-audio",
+    "getopenscreen/openscreen:plugin/skills/openscreen-sound",
+    "htdt/godogen:skills/asset-gen",
+    "majidmanzarpour/threejs-game-skills:skills/threejs-audio-generator",
+    "scenario-labs/skills:skills/scenario-audio"
+   ]
+  },
+  {
+   "query": "make my game run faster on iphone",
+   "good": [
+    "Donchitos/Claude-Code-Game-Studios:.claude/skills/perf-profile",
+    "EL4CTEO/blender-skills:skills/blender-game-optimization",
+    "MengTo/Skills:agent-skills/codex/performance-profiling",
+    "MengTo/Skills:agent-skills/game-development/build-mobile-threejs-games",
+    "MengTo/Skills:agent-skills/game-development/optimize-threejs-games",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/performance-optimization",
+    "majidmanzarpour/threejs-game-skills:skills/threejs-debug-profiler"
+   ]
+  },
+  {
+   "query": "make my writing not sound like ai",
+   "good": [
+    "Aboudjem/humanizer-skill:skills/humanizer",
+    "Flaeren/fantasy-fiction-writer:.",
+    "blader/humanizer:.",
+    "haowjy/creative-writing-skills:plugin/claude/skills/llm-writing",
+    "haowjy/creative-writing-skills:skills/writing-principles"
+   ]
+  },
+  {
+   "query": "rig a dinosaur in blender",
+   "good": [
+    "EL4CTEO/blender-skills:skills/blender-character-rigging",
+    "scenario-labs/skills:skills/dcc/blender/scenario-blender-rigging"
+   ]
+  },
+  {
+   "query": "players save their progress",
+   "good": [
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/save-systems",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/other-engines/roblox-datastores"
+   ]
+  },
+  {
+   "query": "add subtitles to my video",
+   "good": [
+    "openai/plugins:plugins/higgsfield/skills/subtitles",
+    "openai/plugins:plugins/remotion/skills/remotion-captions",
+    "remotion-dev/skills:skills/remotion-captions",
+    "scenario-labs/skills:skills/scenario-caption-studio"
+   ]
+  },
+  {
+   "query": "my page animations feel janky",
+   "good": [
+    "MengTo/Skills:agent-skills/codex/optimize-web-animations",
+    "emilkowalski/skills:skills/animation-performance",
+    "emilkowalski/skills:skills/improve-animations",
+    "emilkowalski/skills:skills/review-animations",
+    "greensock/gsap-skills:skills/gsap-performance",
+    "ibelick/skills:skills/fixing-motion-performance"
+   ]
+  },
+  {
+   "query": "enemies that chase the player",
+   "good": [
+    "MengTo/Skills:agent-skills/game-development/tune-enemy-ai",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/ai-behavior-trees-utility-ai",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/game-ai",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/unity/unity-navmesh",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/unreal/unreal-behavior-trees"
+   ]
+  },
+  {
+   "query": "website looks ai generated",
+   "good": [
+    "Leonxlnx/taste-skill:skills/taste-skill",
+    "MengTo/Skills:agent-skills/ui/audit-ai-design-slop",
+    "MengTo/Skills:agent-skills/ui/no-ai-design-slop",
+    "Nutlope/hallmark:skills/hallmark",
+    "heydamir/unslop:skills/unslop"
+   ]
+  },
+  {
+   "query": "plan a fantasy world for my novel",
+   "good": [
+    "Flaeren/fantasy-fiction-writer:.",
+    "danjdewhurst/story-skills:skills/worldbuilding",
+    "haowjy/creative-writing-skills:plugin/claude/skills/atlas",
+    "haowjy/creative-writing-skills:skills/story-planning",
+    "narrastory/story-architect-skill:."
+   ]
+  },
+  {
+   "query": "play online with friends",
+   "good": [
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/godot/godot-multiplayer",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/other-engines/roblox-networking",
+    "scenario-labs/skills:skills/game-engines/godot/scenario-godot-multiplayer",
+    "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-networking"
+   ]
+  },
+  {
+   "query": "fix controls for touch screens in godot",
+   "good": [
+    "MengTo/Skills:agent-skills/game-development/build-mobile-threejs-games",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/input-systems",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/godot/godot-ui-control",
+    "scenario-labs/skills:skills/game-engines/godot/scenario-godot-ui"
+   ]
+  }
+ ],
+ "held_out": [
+  {
+   "query": "remember where the player left off",
+   "good": [
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/save-systems",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/other-engines/roblox-datastores",
+    "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-data",
+    "scenario-labs/skills:skills/game-engines/godot/scenario-godot-architecture",
+    "scenario-labs/skills:skills/game-engines/unity/scenario-unity-architecture"
+   ]
+  },
+  {
+   "query": "make the bad dinosaurs hunt the player down",
+   "good": [
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/game-ai",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/ai-behavior-trees-utility-ai",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/unity/unity-navmesh",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/unreal/unreal-behavior-trees",
+    "scenario-labs/skills:skills/game-engines/godot/scenario-godot-gameplay",
+    "scenario-labs/skills:skills/game-engines/unity/scenario-unity-gameplay",
+    "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-gameplay",
+    "scenario-labs/skills:skills/game-engines/unreal/scenario-unreal-gameplay",
+    "MengTo/Skills:agent-skills/game-development/tune-enemy-ai"
+   ]
+  },
+  {
+   "query": "hitting things feels weak and boring",
+   "good": [
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/game-feel",
+    "scenario-labs/skills:skills/game-engines/godot/scenario-godot-vfx",
+    "majidmanzarpour/threejs-game-skills:skills/threejs-gameplay-systems",
+    "MengTo/Skills:agent-skills/game-development/design-action-combat",
+    "MengTo/Skills:agent-skills/game-combat/game-dev-combat-skill-polish",
+    "MengTo/Skills:agent-skills/game-combat/game-dev-combat-animation"
+   ]
+  },
+  {
+   "query": "let friends play together online in Godot",
+   "good": [
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/godot/godot-multiplayer",
+    "scenario-labs/skills:skills/game-engines/godot/scenario-godot-multiplayer"
+   ]
+  },
+  {
+   "query": "a different map every time you play",
+   "good": [
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/procedural-gen",
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/genres/roguelike"
+   ]
+  },
+  {
+   "query": "put my game on Steam",
+   "good": [
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/workflows/steam-publish"
+   ]
+  },
+  {
+   "query": "talk to villagers and pick what to say",
+   "good": [
+    "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/dialogue-systems"
+   ]
+  },
+  {
+   "query": "a backpack for items the player picks up",
+   "good": [
+    "MengTo/Skills:agent-skills/game-development/build-game-inventory",
+    "scenario-labs/skills:skills/game-engines/godot/scenario-godot-architecture",
+    "scenario-labs/skills:skills/game-engines/unity/scenario-unity-architecture"
+   ]
+  },
+  {
+   "query": "my site looks like every other AI website",
+   "good": [
+    "heydamir/unslop:skills/unslop",
+    "Leonxlnx/taste-skill:skills/taste-skill",
+    "Nutlope/hallmark:skills/hallmark",
+    "MengTo/Skills:agent-skills/ui/audit-ai-design-slop",
+    "MengTo/Skills:agent-skills/ui/no-ai-design-slop",
+    "ibelick/skills:skills/baseline-ui"
+   ]
+  },
+  {
+   "query": "website looks squashed on my phone",
+   "good": [
+    "Owl-Listener/designer-skills:ui-design/skills/responsive-design",
+    "jakubkrehel/skills:skills/better-layout",
+    "emilkowalski/skills:skills/mobile-native"
+   ]
+  },
+  {
+   "query": "my homepage takes forever to open",
+   "good": [
+    "ChromeDevTools/chrome-devtools-mcp:skills/debug-optimize-lcp",
+    "openai/plugins:plugins/cloudflare/skills/web-perf"
+   ]
+  },
+  {
+   "query": "help people find my company on Google",
+   "good": [
+    "ibelick/skills:skills/fixing-metadata"
+   ]
+  },
+  {
+   "query": "put my website live on the internet",
+   "good": [
+    "openai/skills:skills/.curated/vercel-deploy",
+    "openai/skills:skills/.curated/netlify-deploy",
+    "openai/skills:skills/.curated/cloudflare-deploy",
+    "openai/skills:skills/.curated/render-deploy",
+    "openai/plugins:plugins/vercel/skills/deployments-cicd",
+    "openai/plugins:plugins/vercel/skills/vercel-cli"
+   ]
+  },
+  {
+   "query": "show the spoken words on my video",
+   "good": [
+    "openai/plugins:plugins/higgsfield/skills/subtitles",
+    "openai/plugins:plugins/remotion/skills/remotion-captions",
+    "remotion-dev/skills:skills/remotion-captions",
+    "scenario-labs/skills:skills/scenario-caption-studio",
+    "scenario-labs/skills:skills/scenario-video-assembly",
+    "openai/plugins:plugins/hyperframes/skills/hyperframes",
+    "scenario-labs/skills:skills/dcc/after-effects/scenario-after-effects-typography"
+   ]
+  },
+  {
+   "query": "things slide in as you scroll down the page",
+   "good": [
+    "MengTo/Skills:agent-skills/web-design/animation-on-scroll",
+    "greensock/gsap-skills:skills/gsap-scrolltrigger",
+    "MengTo/Skills:agent-skills/web-design/gsap",
+    "MengTo/Skills:agent-skills/web-design/cinematic-gsap-lenis-motion-system",
+    "MengTo/Skills:agent-skills/web-design/cinematic-scroll-storytelling",
+    "MengTo/Skills:agent-skills/web-design/gsap-scrolltrigger-storytelling",
+    "MengTo/Skills:agent-skills/web-design/masked-reveal",
+    "MengTo/Skills:agent-skills/web-design/staggered-word-reveal"
+   ]
+  },
+  {
+   "query": "promo video showing my app being used",
+   "good": [
+    "getopenscreen/openscreen:plugin/skills/openscreen-demo",
+    "ibelick/skills:skills/filming-software",
+    "MengTo/Skills:agent-skills/codex/browser-video-recording",
+    "MengTo/Skills:agent-skills/media/html-explainer-video",
+    "openai/plugins:plugins/hyperframes/skills/website-to-hyperframes"
+   ]
+  },
+  {
+   "query": "cut my long video down for TikTok",
+   "good": [
+    "MengTo/Skills:agent-skills/video-editing/long-video-to-short",
+    "MengTo/Skills:agent-skills/video-editing/room-short-9x16",
+    "MengTo/Skills:agent-skills/media/html-reel",
+    "openai/plugins:plugins/adobe/skills/adobe-edit-quick-cut"
+   ]
+  },
+  {
+   "query": "give my Blender dinosaur bones so it can move",
+   "good": [
+    "EL4CTEO/blender-skills:skills/blender-character-rigging",
+    "scenario-labs/skills:skills/dcc/blender/scenario-blender-rigging"
+   ]
+  },
+  {
+   "query": "make it rain in my Blender scene",
+   "good": [
+    "EL4CTEO/blender-skills:skills/blender-weather-fx"
+   ]
+  },
+  {
+   "query": "my 3D model is too heavy for the game",
+   "good": [
+    "EL4CTEO/blender-skills:skills/blender-game-optimization",
+    "EL4CTEO/blender-skills:skills/blender-retopology-uv",
+    "scenario-labs/skills:skills/dcc/blender/scenario-blender-retopology",
+    "scenario-labs/skills:skills/dcc/3dsmax/scenario-3dsmax-game-assets",
+    "scenario-labs/skills:skills/dcc/maya/scenario-maya-retopology-uv",
+    "scenario-labs/skills:skills/dcc/zbrush/scenario-zbrush-retopology-export",
+    "openai/plugins:plugins/game-studio/skills/web-3d-asset-pipeline",
+    "majidmanzarpour/threejs-game-skills:skills/threejs-3d-generator",
+    "scenario-labs/skills:skills/scenario-meshy",
+    "scenario-labs/skills:skills/game-engines/roblox/scenario-roblox-assets"
+   ]
+  },
+  {
+   "query": "make this sound like a person wrote it",
+   "good": [
+    "Aboudjem/humanizer-skill:skills/humanizer",
+    "blader/humanizer:."
+   ]
+  },
+  {
+   "query": "invent kingdoms and magic rules for my story",
+   "good": [
+    "danjdewhurst/story-skills:skills/worldbuilding",
+    "Flaeren/fantasy-fiction-writer:.",
+    "narrastory/story-architect-skill:.",
+    "kshanxs/book-writer-skill:book-writer"
+   ]
+  },
+  {
+   "query": "dig into a topic and show me the sources",
+   "good": [
+    "199-biotechnologies/claude-deep-research-skill:.",
+    "Weizhena/Deep-Research-skills:skills/research-codex-en/research",
+    "Weizhena/Deep-Research-skills:skills/research-codex-en/research-deep",
+    "openai/plugins:plugins/nvidia/skills/aiq-research",
+    "haowjy/creative-writing-skills:skills/creative-research"
+   ]
+  },
+  {
+   "query": "keep my hero looking the same in every picture",
+   "good": [
+    "scenario-labs/skills:skills/scenario-consistency",
+    "scenario-labs/skills:skills/scenario-identity-library",
+    "scenario-labs/skills:skills/scenario-model-training",
+    "scenario-labs/skills:skills/scenario-storyboards",
+    "weaiw/storybook-generator-skill:."
+   ]
+  }
+ ]
+}

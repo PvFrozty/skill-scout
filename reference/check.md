@@ -6,7 +6,7 @@ Load when the installer's check reports drift, when the hook reports drift, or w
 
 ```bash
 python3 $SCOUT/scripts/check.py --project <PROJECT>             # both .claude and .agents
-python3 $SCOUT/scripts/check.py --project <PROJECT> --updates   # also: repos that moved on
+python3 $SCOUT/scripts/check.py --project <PROJECT> --updates   # also: skills whose own files changed on GitHub
 python3 $SCOUT/scripts/check.py --project <PROJECT> --json
 ```
 
@@ -22,7 +22,16 @@ Exit code 0: in step. 1: drift found. The installer runs it after every install 
 | `no-skill-md` | the folder has no SKILL.md, so the agent can't load it | reinstall |
 | `slot-skill` | a filled slot names a skill that isn't installed | reinstall the slot, or remove it |
 | `mcp` | the lockfile records an MCP server that `.mcp.json` doesn't have (Claude Code) | re-add it, or remove the slot |
-| `update` (with `--updates`) | the database read the source repo at a newer commit after the copy was made (rebuild the database first) | offer a refresh (see [refresh.md](refresh.md)) |
+| `update` (with `--updates`) | files in the skill's own folder changed on GitHub since it was installed | offer to replace it (below) |
+| `unchecked` (with `--updates`) | GitHub couldn't be read, so this is not a "no" | say so; try again with network access |
+
+## Updates
+
+`--updates` asks GitHub directly and needs only `git`. A repo that moved on without touching the skill isn't reported. The result is remembered, so `context.py` shows it in later sessions without network.
+
+To replace a skill, with the user's yes: `install.py --remove <name>`, then install it again (a slot: remove and install the slot, with the same `--optional` skills). The new files are safety-scanned again. If the line says **YOU EDITED**, show the user those files first: replacing the skill deletes their edits.
+
+## Drift
 
 Report drift to the user in plain words and propose the fix. Don't repair it as a side effect of another task, and don't delete anything without their yes.
 
