@@ -23,6 +23,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import guide  # noqa: E402
 import state  # noqa: E402
 
 SLOTS = json.load(open(os.path.join(ROOT, "slots.json")))["slots"]
@@ -187,7 +188,13 @@ def detect(project):
             else f"motion library already in package.json: {', '.join(motion)}")
         put("page-capture", "maybe", "check web motion in a real browser")
     if stack["three"]:
-        put("web-3d", "covered" if dep("three") else "likely", "three.js already in package.json" if dep("three") else "3D in the browser")
+        other = dep("@babylonjs/core", "babylonjs", "playcanvas")
+        put("web-3d", "covered" if dep("three") or other else "likely",
+            "three.js already in package.json" if dep("three") else f"{other[0]} already in package.json" if other else "3D in the browser")
+        if dep("three"):
+            fx = dep("postprocessing", "@react-three/postprocessing")
+            put("web-3d-effects", "covered" if fx else "maybe",
+                f"{fx[0]} already in package.json" if fx else "only if the scene needs bloom, focus blur or a grade")
     lottie = dep("lottie-web", "@lottiefiles/", "lottie-react") or has(".lottie")
     if lottie:
         put("vector-animation", "covered" if dep("@lottiefiles/dotlottie-web") else "likely", "Lottie in the project")
@@ -199,6 +206,10 @@ def detect(project):
             f"{models} 3D model files" + ("; meshoptimizer or glTF-Transform already in package.json"
                                           if dep("meshoptimizer", "gltfpack", "@gltf-transform/") else "; needed for web or mobile budgets"))
     # games
+    if engine:
+        put("game-engine", "covered", f"the project is built on {engine.title()}")
+    if engine in ("godot", "unity"):
+        put(f"{engine}-live", "maybe", f"only if someone works in the open {engine.title()} editor with the agent")
     if engine == "godot":
         put("game-physics", "covered", "Godot 4.4+ has Jolt built in" + (" and the project uses it" if stack["godot_jolt"]
                                                                       else ": set Physics > 3D > Physics Engine to Jolt"))
@@ -219,6 +230,11 @@ def detect(project):
         put("game-physics", "likely" if not dep("jolt-physics", "@dimforge/rapier3d", "cannon-es", "ammo.js") else "covered",
             "browser game: see the slot's JavaScript override")
         put("game-pathfinding", "covered" if dep("recast-navigation") else "maybe", "browser game with characters")
+        put("game-particles", "covered" if dep("three.quarks") else "maybe",
+            "three.quarks already in package.json" if dep("three.quarks") else "only for effects: see the slot's three.js override")
+        put("web-audio", "covered" if dep("tone") else "maybe",
+            "Tone.js already in package.json" if dep("tone") else "only for music or sound made in code")
+        put("page-capture", "maybe", "let the agent play the game: see the slot's override for games")
         if dep("colyseus", "socket.io", "@geckos.io/"):
             put("game-multiplayer", "covered" if dep("colyseus") else "maybe", "networking library in package.json")
     if stack["cpp"] and not engine:
@@ -321,6 +337,10 @@ def main():
             print(f"\n{v.upper()}")
             for s, why in rows:
                 print(f"  {s:26} {why}")
+    have_guide = [s["id"] for s in SLOTS if slots[s["id"]]["verdict"] in ("likely", "maybe", "filled", "covered")
+                  and any(guide.load(r) for r in guide.repos_in(s))]
+    if have_guide:
+        print(f"\nGUIDES   set-up steps for: {', '.join(have_guide)}   (python3 $SCOUT/scripts/guide.py <slot>)")
     rest = [s for s, d in slots.items() if d["verdict"] == "not"]
     print(f"\nNOT NEEDED  {', '.join(rest)}")
     if found["search"]:

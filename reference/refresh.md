@@ -24,6 +24,12 @@ python3 $SCOUT/scripts/discover.py --refresh     # is every slot pick still on t
 
 When a pick has been beaten, edit `slots.json`: move the old pick to `alternates` with `lost_because`, put the winner in `pick` with its score and `why`, and update `evaluated_on`. A new job gets a new slot with `when`, `pick`, `alternates` and any `overrides` (the specific cases where an alternate is right; mark `alongside` when two repos may share the slot). A repo that does a **different job in the same area** goes in the slot's `companions` (`repo`, `job`, `install`, optional `needs`, `maturity`, `note`), not in a note: then rebuild that repo with `build_index.py --only` so its skills are tagged as companions.
 
+A slot also has `asks`: the everyday requests it answers, which `search.py` matches (`tools` ties it to an engine or program). Add a request it missed to `slots` in `tests/search_cases.json`.
+
+## Re-check the set-up guides
+
+`python3 $SCOUT/scripts/guide.py --old 60` lists guides that need another look. Check versions, defaults, licences and warnings at the source, fix the text and set `checked`. A repo that becomes a pick and needs more than one install line gets a guide: see [guide.md](guide.md).
+
 ## Installed skills in a project
 
 `python3 $SCOUT/scripts/check.py --project <PROJECT> --updates` asks GitHub which installed skills' own files changed; the database doesn't need rebuilding first. See [check.md](check.md).

@@ -8,6 +8,7 @@
    "id": "video-composition",
    "job": "Author a video as code (HTML/React) and render it to MP4/WebM/MOV.",
    "when": "Any project whose output is a video, explainer, launch film, social clip or title sequence.",
+   "asks": "make a video in code, explainer video, launch film, title sequence",
    "pick": {
     "repo": "heygen-com/hyperframes",
     "score": 99.9,
@@ -82,6 +83,7 @@
    "id": "web-motion",
    "job": "UI motion, kinetic type and timelines in HTML/JS.",
    "when": "Motion inside a web page or inside HTML video frames.",
+   "asks": "animate a page, scroll animation, page transitions, hover animation, kinetic type",
    "pick": {
     "repo": "greensock/gsap-skills",
     "score": 75.8,
@@ -133,6 +135,7 @@
    "id": "reference-rebuild",
    "job": "Rebuild a reference motion clip as code and check it frame by frame.",
    "when": "The brief includes 'make it move like this' with a reference video.",
+   "asks": "make it move like this video, copy this animation",
    "pick": {
     "repo": "lovisdotio/motion2code",
     "score": 73.5,
@@ -153,6 +156,7 @@
    "id": "video-review",
    "job": "Let the agent watch a video: pull frames and audio for review.",
    "when": "Always useful for checking motion rather than stills.",
+   "asks": "watch my video, check the animation frame by frame",
    "pick": {
     "repo": "bradautomates/claude-video",
     "score": 89.2,
@@ -172,6 +176,7 @@
    "id": "page-capture",
    "job": "Drive a browser so the agent can record, screenshot and profile its own page.",
    "when": "Web motion that must be checked in a real browser, or a render script that captures a page.",
+   "asks": "play my browser game, test my page in a browser, take screenshots, record the page, playtest",
    "pick": {
     "repo": "ChromeDevTools/chrome-devtools-mcp",
     "score": 98.7,
@@ -195,12 +200,35 @@
    },
    "alternates": [
     {
+     "repo": "microsoft/playwright-cli",
+     "score": 95.3,
+     "lost_because": "CLOSE CALL (chrome-devtools-mcp 98.7). Better at playing through a page with few tokens and recording video; no performance traces. Scored 2026-12-27.",
+     "install": {
+      "type": "skills",
+      "skills": [
+       "skills/playwright-cli"
+      ]
+     },
+     "library": "npm i -D @playwright/cli   (then run it as npx playwright-cli)"
+    },
+    {
      "repo": "microsoft/playwright-mcp",
      "score": 92.7,
      "lost_because": "Chrome-only projects gain nothing from it and lose DevTools traces."
+    },
+    {
+     "repo": "microsoft/playwright",
+     "score": 85.0,
+     "lost_because": "The library and test runner underneath. Agents drive it through playwright-cli. Scored 2026-12-27.",
+     "library": "npm init playwright@latest"
     }
    ],
    "overrides": [
+    {
+     "use": "microsoft/playwright-cli",
+     "if": "The agent has to play or operate the page for a while (a browser game, a long flow) or record it as video.",
+     "reason": "Short commands, key presses, screenshots and video; also runs Firefox and WebKit."
+    },
     {
      "use": "microsoft/playwright-mcp",
      "if": "Motion must be verified in Firefox or WebKit/Safari.",
@@ -212,6 +240,7 @@
    "id": "screen-demo",
    "job": "Record the screen and edit it into a polished product demo (zoom, cursor, captions) with the agent.",
    "when": "Product demos, PR videos, launch clips built from a real app on screen. Not for code-authored animation (video-composition) or the agent's own browser screenshots (page-capture).",
+   "asks": "record my screen, product demo",
    "pick": {
     "repo": "getopenscreen/openscreen",
     "score": 88.7,
@@ -233,6 +262,10 @@
    "id": "blender-knowledge",
    "job": "Teach the agent Blender modelling, rigging, lighting, rendering via bpy scripts.",
    "when": "3D characters, mascots, product shots or scenes rendered in Blender.",
+   "asks": "model in blender, render a product shot, rig a character, 3d mascot",
+   "tools": [
+    "blender"
+   ],
    "pick": {
     "repo": "EL4CTEO/blender-skills",
     "score": 92.2,
@@ -271,9 +304,13 @@
    "id": "blender-live",
    "job": "Control a live, open Blender scene from the agent.",
    "when": "Only when someone works in the Blender UI alongside the agent. Headless bpy scripts (blender-knowledge) need no bridge.",
+   "asks": "connect claude to blender, control blender, work inside blender, blender mcp",
+   "tools": [
+    "blender"
+   ],
    "pick": {
     "repo": "ahujasid/mcp-for-blender",
-    "score": 75.5,
+    "score": 75.7,
     "kind": "mcp",
     "install": {
      "type": "mcp",
@@ -284,21 +321,26 @@
        "mcp-for-blender"
       ],
       "env": {
+       "BLENDER_MCP_SAFE_MODE": "1",
        "DISABLE_TELEMETRY": "true"
       }
      },
      "post": "uvx mcp-for-blender install-addon"
     },
-    "why": "Only serious option (37.6k stars). GPL-3.0: fine as a tool, do not copy its code into shipped products."
+    "why": "Only serious option (41.6k stars). GPL-3.0: fine as a tool, do not copy its code into shipped products. Scored 2026-12-27."
    },
    "alternates": [],
    "overrides": [],
-   "note": "Different job from blender-knowledge (live control vs knowledge), so both may be installed. Telemetry is on by default: keep DISABLE_TELEMETRY=true."
+   "note": "Different job from blender-knowledge (live control vs knowledge), so both may be installed. Safe mode is off by default: the entry turns it on (it checks scripts before they run in Blender). An anonymous usage record is sent by default: keep DISABLE_TELEMETRY=true."
   },
   {
    "id": "web-3d",
    "job": "3D in the browser.",
    "when": "WebGL hero scenes, 3D product spins inside a page or HTML video frame.",
+   "asks": "3d on a website, 3d product viewer, spinning 3d model, webgl scene, react 3d, browser 3d engine",
+   "tools": [
+    "threejs"
+   ],
    "pick": {
     "repo": "mrdoob/three.js",
     "score": 85.0,
@@ -310,7 +352,20 @@
     {
      "repo": "pmndrs/react-three-fiber",
      "score": 82.2,
-     "lost_because": "Wrapper, not a rival: only adds value in React."
+     "lost_because": "Wrapper, not a rival: only adds value in React.",
+     "library": "npm i three @react-three/fiber"
+    },
+    {
+     "repo": "BabylonJS/Babylon.js",
+     "score": 81.6,
+     "lost_because": "CLOSE CALL (three.js 85.0). A rival engine: more built in, but the catalogue's browser 3D skills are written for three.js. Scored 2026-12-27.",
+     "library": "npm i @babylonjs/core @babylonjs/loaders"
+    },
+    {
+     "repo": "playcanvas/engine",
+     "score": 80.5,
+     "lost_because": "CLOSE CALL (three.js 85.0). A rival engine, strongest with its own online editor; the catalogue has no skills for it. Scored 2026-12-27.",
+     "library": "npm create playcanvas@latest"
     }
    ],
    "overrides": [
@@ -318,13 +373,51 @@
      "use": "pmndrs/react-three-fiber",
      "if": "The project is a React app.",
      "reason": "Layer on top of three.js, not a duplicate of it."
+    },
+    {
+     "use": "BabylonJS/Babylon.js",
+     "if": "The project already uses Babylon.js.",
+     "reason": "Never run two browser 3D engines in one project."
+    },
+    {
+     "use": "playcanvas/engine",
+     "if": "The project already uses PlayCanvas, or the team wants its online editor.",
+     "reason": "Never run two browser 3D engines in one project."
+    }
+   ],
+   "companions": [
+    {
+     "repo": "pmndrs/drei",
+     "job": "Ready-made helpers for React Three Fiber: cameras, controls, model loading, environments, shadows and text.",
+     "library": "npm i @react-three/drei",
+     "needs": "React Three Fiber (React 19 for the current version)"
     }
    ]
+  },
+  {
+   "id": "web-3d-effects",
+   "job": "Film-look effects over a three.js scene: bloom, depth of field, god rays, outlines, colour grading, tone mapping.",
+   "when": "A three.js or React Three Fiber scene that looks flat, or needs glow, focus blur or a grade.",
+   "asks": "bloom, glow, depth of field, blur the background behind a character, god rays, light rays, outline, colour grading of a 3d scene, film look, cinematic look, post-processing, vignette, tone mapping",
+   "tools": [
+    "threejs"
+   ],
+   "pick": {
+    "repo": "pmndrs/postprocessing",
+    "score": 76.0,
+    "kind": "library",
+    "library": "npm i three@0.187 postprocessing@6.39.6   (check the guide for the three.js versions it accepts)",
+    "why": "Only maintained library for the job; merges effects into fewer passes than three.js's own example passes. Zlib. Scored 2026-12-27."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "WebGL only. A scene on WebGPURenderer uses three.js's own TSL effects instead (skills: dgreenheck/webgpu-claude-skill)."
   },
   {
    "id": "vector-animation",
    "job": "Play Lottie / dotLottie animations (After Effects exports).",
    "when": "A designer hands over Lottie JSON or .lottie files.",
+   "asks": "lottie, play an after effects export",
    "pick": {
     "repo": "LottieFiles/dotlottie-web",
     "score": 87.9,
@@ -352,6 +445,10 @@
    "id": "compositing",
    "job": "Layer-based compositing and VFX (keyframes, masks, effects, expressions) driven by the agent.",
    "when": "Compositing, VFX passes or After-Effects-style edits that are easier on a timeline than in code. Code-first projects skip this slot.",
+   "asks": "vfx shot, green screen, composite layers, after effects",
+   "tools": [
+    "aftereffects"
+   ],
    "pick": {
     "repo": "storytold/effectcraft",
     "score": 78.9,
@@ -408,6 +505,7 @@
    "id": "browser-media-io",
    "job": "Read, write and convert video/audio in the browser without ffmpeg.",
    "when": "In-browser export or a web app that encodes video.",
+   "asks": "export video in the browser, encode video in a web app",
    "pick": {
     "repo": "Vanilagy/mediabunny",
     "score": 78.3,
@@ -423,6 +521,7 @@
    "id": "beat-sync",
    "job": "Detect beats and onsets to cut motion to music.",
    "when": "Music-driven edits.",
+   "asks": "cut to the beat, find the beats in a song, sync cuts to music",
    "pick": {
     "repo": "librosa/librosa",
     "score": 78.9,
@@ -434,9 +533,26 @@
    "overrides": []
   },
   {
+   "id": "web-audio",
+   "job": "Music and sound made in code in the browser: synths, loops, layers and effects on a shared clock.",
+   "when": "Music that changes with the action, generated sound effects, or audio that must stay on the beat in a web page or browser game.",
+   "asks": "music in code, adaptive music, music that changes with the action, synth, drum loop, generated sound effects, web audio, sound in the browser",
+   "pick": {
+    "repo": "Tonejs/Tone.js",
+    "score": 80.1,
+    "kind": "library",
+    "library": "npm i tone",
+    "why": "The standard Web Audio framework for music (15k stars, MIT). Last stable release April 2025; still pushed weekly. Scored 2026-12-27."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Playing finished audio files needs no library: use three.js's PositionalAudio or plain Web Audio. Finding beats in a finished track is beat-sync."
+  },
+  {
    "id": "captions",
    "job": "Transcribe voiceover into timed captions.",
    "when": "Videos with speech.",
+   "asks": "subtitles, add subtitles to a video, transcribe a voiceover, timed captions",
    "pick": {
     "repo": "SYSTRAN/faster-whisper",
     "score": 76.6,
@@ -458,6 +574,7 @@
    "id": "local-ai-generation",
    "job": "Generate AI images, video and audio on this machine with ComfyUI (no credits).",
    "when": "Optional. Many AI shots, styles or LoRAs where per-credit cloud generation is too costly, or work that must stay local. Needs a capable GPU / Apple Silicon and ComfyUI installed.",
+   "asks": "comfyui, generate images on my own computer",
    "pick": {
     "repo": "artokun/comfyui-mcp",
     "score": 83.0,
@@ -495,6 +612,7 @@
    "id": "media-transcode",
    "job": "Convert, trim, concatenate, mux and re-encode video/audio on the command line (proxies, social formats, audio extraction).",
    "when": "Any video pipeline that needs encoding outside the renderer: format conversion, loudness, stitching renders, frame or audio extraction.",
+   "asks": "convert a video, mov to mp4, compress a video, trim audio, ffmpeg",
    "pick": {
     "repo": "FFmpeg/FFmpeg",
     "score": 62.0,
@@ -510,6 +628,7 @@
    "id": "ai-3d-generation",
    "job": "Generate a 3D object (mesh) from a text prompt or an image.",
    "when": "Optional. Quick placeholder or concept 3D assets for web-3d or Blender scenes when no model exists.",
+   "asks": "text to 3d, image to 3d, generate a 3d model",
    "pick": {
     "repo": "openai/shap-e",
     "score": 44.5,
@@ -517,14 +636,153 @@
     "library": "git clone https://github.com/openai/shap-e && pip install -e shap-e   (PyTorch; run in its own venv, not the project)",
     "why": "Only candidate; MIT, from OpenAI. Last push June 2024, so research code: expect setup work. Scored 2026-12-13."
    },
-   "alternates": [],
+   "alternates": [
+    {
+     "repo": "Tencent-Hunyuan/Hunyuan3D-2",
+     "score": 33.2,
+     "lost_because": "Its licence does not apply in the EU, the UK or South Korea, and the makers have moved on to 2.1 (last push October 2025). Scored 2026-12-27.",
+     "library": "git clone https://github.com/Tencent-Hunyuan/Hunyuan3D-2   (PyTorch; its own venv, not the project)"
+    }
+   ],
    "overrides": [],
    "note": "Low fidelity next to current cloud 3D generators (Higgsfield generate_3d is connected): prefer those unless the work must stay local or free. Output usually needs cleanup in Blender (blender-knowledge)."
+  },
+  {
+   "id": "ai-auto-rigging",
+   "job": "Add a skeleton and skin weights to a 3D model automatically, on your own GPU.",
+   "when": "Optional. Many characters or creatures to rig, and an NVIDIA card with 14 GB or more. One character is quicker to rig in Blender (blender-knowledge).",
+   "asks": "auto rig, rig a character automatically, add a skeleton, skin weights",
+   "pick": {
+    "repo": "VAST-AI-Research/SkinTokens",
+    "score": 41.8,
+    "kind": "library",
+    "library": "git clone https://github.com/VAST-AI-Research/SkinTokens   (PyTorch and CUDA; its own venv, not the project)",
+    "why": "CLOSE CALL against VAST-AI-Research/UniRig (44.8), from the same makers. SkinTokens wins on fit: UniRig's own page names it as the successor, and it has an online demo to try first. Both scores are low: test on one model before relying on it. Scored 2026-12-27."
+   },
+   "alternates": [
+    {
+     "repo": "VAST-AI-Research/UniRig",
+     "score": 44.8,
+     "lost_because": "Replaced by its makers with SkinTokens; two separate stages and a harder install. Scored 2026-12-27.",
+     "library": "git clone https://github.com/VAST-AI-Research/UniRig   (PyTorch and CUDA; its own venv, not the project)"
+    }
+   ],
+   "overrides": [
+    {
+     "use": "VAST-AI-Research/UniRig",
+     "if": "The NVIDIA card has 8 to 13 GB of memory.",
+     "reason": "SkinTokens needs at least 14 GB."
+    }
+   ]
+  },
+  {
+   "id": "game-engine",
+   "job": "The engine a game is built on: scenes, rendering, input, physics, audio and export.",
+   "when": "Starting a new game with no engine chosen. Never to replace the engine of an existing project.",
+   "asks": "which game engine, choose an engine, start a new game, engine for a mobile game or a 2d game",
+   "pick": {
+    "repo": "godotengine/godot",
+    "score": 85.0,
+    "kind": "library",
+    "library": "Download the editor from godotengine.org (the .NET version for C#).",
+    "why": "CLOSE CALL against bevyengine/bevy (83.2). Godot wins on fit: a full editor, a stable 4.x line, export to desktop, phones and web, and the most engine skills in this catalogue. Scored 2026-12-27."
+   },
+   "alternates": [
+    {
+     "repo": "bevyengine/bevy",
+     "score": 83.2,
+     "lost_because": "Rust only, no editor, and breaking changes about every three months by its own README. Scored 2026-12-27.",
+     "library": "cargo add bevy"
+    }
+   ],
+   "overrides": [
+    {
+     "use": "bevyengine/bevy",
+     "if": "The team writes Rust and wants a code-only engine.",
+     "reason": "Data-driven engine in plain Rust."
+    }
+   ],
+   "note": "Browser-only 3D games: web-3d. Unity and Unreal are not on GitHub as open source, so they are not scored here; a project that uses them is covered."
+  },
+  {
+   "id": "godot-live",
+   "job": "Control a live, open Godot editor from the agent: scenes, nodes, scripts, running the game and reading its errors.",
+   "when": "Only when someone works in the open Godot editor alongside the agent. Editing files and running Godot from the command line needs no bridge.",
+   "asks": "connect claude to godot, control godot, godot mcp, run my godot game and read the errors",
+   "tools": [
+    "godot"
+   ],
+   "pick": {
+    "repo": "hi-godot/godot-ai",
+    "score": 86.8,
+    "kind": "editor plugin",
+    "library": "In Godot 4.7+: install 'Godot AI' from the Asset Store tab, enable it under Project Settings > Plugins, then Configure your client in its dock.",
+    "why": "TOP by 29.6 points over Coding-Solo/godot-mcp: pushed daily, signed updates, authenticated local connections. MIT. Scored 2026-12-27."
+   },
+   "alternates": [
+    {
+     "repo": "Coding-Solo/godot-mcp",
+     "score": 57.2,
+     "lost_because": "No push since April 2026. Its npm package (0.1.1) still has a hole that can run a script inside Godot; the fix is only on GitHub. Scored 2026-12-27.",
+     "library": "Build it from source, never with npx: see the guide."
+    }
+   ],
+   "overrides": [
+    {
+     "use": "Coding-Solo/godot-mcp",
+     "if": "The project must stay on a Godot version older than 4.7.",
+     "reason": "Godot AI needs Godot 4.7 or later. Build godot-mcp from source, not from npm."
+    }
+   ],
+   "note": "Sends pseudonymous usage data by default: turn it off (see the guide). Different job from unslop-godot, which checks code without the editor."
+  },
+  {
+   "id": "unity-live",
+   "job": "Control a live, open Unity editor from the agent: scenes, GameObjects, scripts and tests.",
+   "when": "Only when someone works in the open Unity editor alongside the agent.",
+   "asks": "connect claude to unity, control unity, unity mcp",
+   "tools": [
+    "unity"
+   ],
+   "pick": {
+    "repo": "CoplayDev/unity-mcp",
+    "score": 90.4,
+    "kind": "mcp",
+    "install": {
+     "type": "mcp",
+     "name": "UnityMCP",
+     "server": {
+      "command": "uvx",
+      "args": [
+       "--from",
+       "mcpforunityserver",
+       "mcp-for-unity",
+       "--transport",
+       "stdio"
+      ],
+      "env": {
+       "DISABLE_TELEMETRY": "true"
+      }
+     },
+     "post": "in Unity, Window > Package Manager > Add package from git URL: https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main"
+    },
+    "why": "CLOSE CALL against IvanMurzak/Unity-MCP (87.1). CoplayDev wins on fit: three times the stars, MIT, and it ships its own skill for agents. Scored 2026-12-27."
+   },
+   "alternates": [
+    {
+     "repo": "IvanMurzak/Unity-MCP",
+     "score": 87.1,
+     "lost_because": "Close second: fewer users, same job. Scored 2026-12-27."
+    }
+   ],
+   "overrides": [],
+   "note": "Usage data is on by default in the server code: keep DISABLE_TELEMETRY=true."
   },
   {
    "id": "game-physics",
    "job": "Rigid-body physics for a game (collisions, ragdolls, vehicles, character controllers).",
    "when": "A 3D game needs real physics: Godot 4.4+, a custom C++ engine, or a browser game.",
+   "asks": "physics, collisions, ragdoll, falling crates, vehicle physics, rope",
    "pick": {
     "repo": "jrouwe/JoltPhysics",
     "score": 79.7,
@@ -537,6 +795,12 @@
      "repo": "jrouwe/JoltPhysics.js",
      "score": 71.7,
      "lost_because": "Same engine compiled to WebAssembly, not a rival: only for browser games."
+    },
+    {
+     "repo": "dimforge/rapier",
+     "score": 60.9,
+     "lost_because": "10.8 points behind JoltPhysics.js for browser games (no GitHub releases, slower pushes). Its JavaScript code now lives in this repo; dimforge/rapier.js is archived. Scored 2026-12-27.",
+     "library": "npm i @dimforge/rapier3d-compat   (2D: @dimforge/rapier2d-compat)"
     }
    ],
    "overrides": [
@@ -544,14 +808,23 @@
      "use": "jrouwe/JoltPhysics.js",
      "if": "The game runs in the browser (three.js, Babylon, PlayCanvas).",
      "reason": "Jolt for JavaScript: npm i jolt-physics."
+    },
+    {
+     "use": "dimforge/rapier",
+     "if": "The project or an installed skill already uses Rapier (the three.js Game Studio skills in openai/plugins do), the game is 2D in the browser, or it is written in Rust.",
+     "reason": "Never run two physics engines in one game."
     }
    ],
-   "note": "In Godot 4.4+ there is nothing to install. The three.js Game Studio skills in openai/plugins use Rapier instead; Rapier is not scored here."
+   "note": "In Godot 4.4+ there is nothing to install. The three.js Game Studio skills in openai/plugins use Rapier: see the override."
   },
   {
    "id": "game-terrain",
    "job": "Large editable heightmap terrain with sculpting, texture painting and LOD.",
    "when": "Open-world or outdoor Godot 4 games bigger than a hand-built mesh.",
+   "asks": "open world, terrain, landscape, heightmap",
+   "tools": [
+    "godot"
+   ],
    "pick": {
     "repo": "TokisanGames/Terrain3D",
     "score": 77.3,
@@ -567,6 +840,10 @@
    "id": "game-voxel",
    "job": "Streaming, destructible voxel worlds (blocky or smooth), including caves and digging.",
    "when": "Minecraft-like or smooth destructible terrain in Godot 4.",
+   "asks": "minecraft like, digging, destructible terrain, voxels",
+   "tools": [
+    "godot"
+   ],
    "pick": {
     "repo": "Zylann/godot_voxel",
     "score": 76.8,
@@ -582,6 +859,7 @@
    "id": "game-noise",
    "job": "Procedural noise (Perlin, simplex, cellular, fractal) for terrain, textures and level generation.",
    "when": "Any procedural generation: heightmaps, biomes, clouds, dungeon layouts.",
+   "asks": "perlin noise, procedural generation, random maps",
    "pick": {
     "repo": "Auburn/FastNoiseLite",
     "score": 64.3,
@@ -609,6 +887,7 @@
    "id": "game-procedural-textures",
    "job": "Author procedural, tileable PBR materials and textures with a node graph.",
    "when": "A game needs custom materials (stone, wood, metal, stylised surfaces) without hand-painting.",
+   "asks": "tileable textures, pbr materials, make a stone material",
    "pick": {
     "repo": "RodZill4/material-maker",
     "score": 77.9,
@@ -624,6 +903,7 @@
    "id": "game-particles",
    "job": "Real-time particle effects (fire, magic, explosions, hits) authored in an editor and played in the game.",
    "when": "VFX that are too complex for the engine's built-in particles, or one effect library shared across engines.",
+   "asks": "particles, three.js particles, sparks, smoke, fire effect, magic effect, explosion, weapon trail",
    "pick": {
     "repo": "effekseer/Effekseer",
     "score": 68.5,
@@ -631,14 +911,28 @@
     "library": "Editor from effekseer.github.io. Runtime plugins for Godot, Unity, Unreal and WebGL from GitHub Releases.",
     "why": "Only candidate (2.6k stars, MIT); cross-engine particle editor and runtime. Scored 2026-12-13."
    },
-   "alternates": [],
-   "overrides": [],
+   "alternates": [
+    {
+     "repo": "Alchemist0823/three.quarks",
+     "score": 57.2,
+     "lost_because": "Only for three.js, so not a general pick. Scored 2026-12-27.",
+     "library": "npm i three.quarks   (React Three Fiber: also npm i quarks.r3f)"
+    }
+   ],
+   "overrides": [
+    {
+     "use": "Alchemist0823/three.quarks",
+     "if": "The scene is three.js or React Three Fiber.",
+     "reason": "Runs inside the three.js scene, with a visual editor that exports JSON; Effekseer needs its own WebGL runtime beside it."
+    }
+   ],
    "note": "Godot GPUParticles, Unity VFX Graph and Unreal Niagara often cover simple effects with nothing to install. For video VFX, see the compositing slot."
   },
   {
    "id": "game-pathfinding",
    "job": "Navigation meshes, pathfinding and crowd steering for game characters.",
    "when": "NPCs or units must find paths around a level: browser games, or custom C++ engines.",
+   "asks": "pathfinding, navmesh, enemies walk around walls, crowd",
    "pick": {
     "repo": "isaac-mason/recast-navigation-js",
     "score": 63.9,
@@ -666,6 +960,7 @@
    "id": "game-skeletal-animation",
    "job": "Skeletal animation runtime: sampling, blending, IK and compression for a custom engine.",
    "when": "Only a custom C++ engine without its own animation system.",
+   "asks": "animation blending in c++",
    "pick": {
     "repo": "guillaumeblanc/ozz-animation",
     "score": 49.1,
@@ -681,6 +976,7 @@
    "id": "mesh-optimization",
    "job": "Optimise and compress meshes and glTF files (vertex cache, LOD simplification, meshopt compression).",
    "when": "3D assets are too heavy for the web or mobile, or a build needs LODs.",
+   "asks": "model too heavy, compress a glb, reduce triangles, lod, smaller 3d file",
    "pick": {
     "repo": "zeux/meshoptimizer",
     "score": 78.9,
@@ -696,6 +992,7 @@
    "id": "game-multiplayer",
    "job": "Authoritative multiplayer game server with rooms, state sync and matchmaking.",
    "when": "Real-time online multiplayer for web or JavaScript and TypeScript games.",
+   "asks": "online multiplayer, play with friends online, game server, matchmaking, rooms",
    "pick": {
     "repo": "colyseus/colyseus",
     "score": 78.3,
@@ -711,6 +1008,7 @@
    "id": "pixel-art",
    "job": "Draw and animate pixel art and sprites in Aseprite from the agent.",
    "when": "2D pixel-art games where the art should live in editable .aseprite files.",
+   "asks": "aseprite, pixel art, sprites",
    "pick": {
     "repo": "diivi/aseprite-mcp",
     "score": 73.4,
@@ -783,6 +1081,7 @@
    "id": "native-render-framework",
    "job": "Cross-platform low-level rendering framework for a custom C++ engine (Vulkan, Metal, DirectX 12, consoles).",
    "when": "Only when building an engine from scratch for PC, mobile and console. Never for web or for Godot, Unity or Unreal projects.",
+   "asks": "build my own engine from scratch, vulkan, metal, directx",
    "pick": {
     "repo": "ConfettiFX/The-Forge",
     "score": 57.6,
@@ -798,6 +1097,7 @@
    "id": "search-trends",
    "job": "Check search demand with Google Trends from the agent: interest over time, comparisons, regions, trending now, and daily search-volume estimates.",
    "when": "Picking keywords, names, topics or content ideas by real search interest (SEO, launches, content planning).",
+   "asks": "google trends, keyword demand, search interest",
    "pick": {
     "repo": "meka-im/google-trends-for-agent",
     "score": 82.2,
@@ -823,7 +1123,7 @@
   }
  ],
  "references": {
-  "about": "Known repos that are neither a slot pick nor a source of indexed skills: agents, demo and sample apps. Listed so the scout recognises them and can point to them; install.py never installs them.",
+  "about": "Known repos that are neither a slot pick nor a source of indexed skills: agents, demo, sample and teaching repos. Listed so the scout recognises them and can point to them; install.py never installs them.",
   "repos": [
    {
     "repo": "openai/codex",
@@ -832,6 +1132,14 @@
     "what": "Codex CLI: OpenAI's terminal coding agent. Runs the skills in openai/skills and the plugins in openai/plugins.",
     "when": "The user works in Codex rather than Claude Code, or wants a skill or plugin in Codex format.",
     "note": "Its bundled sample skills (codex-rs/skills/src/assets/samples) are copies of openai/skills, so the repo is not indexed separately."
+   },
+   {
+    "repo": "anthropics/claude-code",
+    "score": 83.0,
+    "kind": "agent",
+    "what": "Claude Code: Anthropic's terminal coding agent.",
+    "when": "The user has no coding agent yet, or asks about Claude Code itself.",
+    "note": "One of the agents this scout installs into, so there is nothing to add to a project. Scored 2026-12-27."
    },
    {
     "repo": "openai/openai-sora-sample-app",
@@ -856,6 +1164,14 @@
     "what": "Example ChatGPT apps built with the Apps SDK (MCP server plus UI widgets).",
     "when": "Building an app or interactive widget that runs inside ChatGPT.",
     "note": "See also the chatgpt-apps skill in openai/skills."
+   },
+   {
+    "repo": "modelcontextprotocol/servers",
+    "score": 62.8,
+    "kind": "examples",
+    "what": "Seven teaching MCP servers (files, fetch, git, memory and others).",
+    "when": "Learning how an MCP server is built.",
+    "note": "Its README says they are examples, not production tools, and points to the MCP Registry (registry.modelcontextprotocol.io) for finding servers. Scored 2026-12-27."
    }
   ]
  }

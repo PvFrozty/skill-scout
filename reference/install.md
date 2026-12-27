@@ -35,6 +35,7 @@ Names that clash with an always-on skill get an owner prefix (e.g. `emilkowalski
 
 ## What it doesn't do for you
 
+- **Set-up guide:** when the repo has one, it is printed last, in the preview too. Tell the user its warnings before they say yes, then follow its steps. See [guide.md](guide.md).
 - **Libraries and plugins** are printed and recorded, not run. Run a library install in the project only after the user agrees. In Claude Code install plugins with `--scope project`.
 - **MCP servers:** Claude Code gets an entry in `.mcp.json`. For Codex and Antigravity the installer prints the lines to add (Codex: `~/.codex/config.toml`; Antigravity: its MCP settings); tell the user. New MCP servers need the user's approval on first use.
 

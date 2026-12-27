@@ -52,7 +52,9 @@
   "weaiw/storybook-generator-skill": {"commit": "72d30ec", "scored": "2026-12-24"},
   "wrong-nebula/sculta": {"commit": "1c43ab1", "scored": "2026-12-24", "gone": ["wrong-nebula/sculta:."]},
   "xikhar/papercraft": {"commit": "d47993e", "scored": "2026-12-24"},
-  "xikhar/pixelcore": {"commit": "8c77ab4", "scored": "2026-12-24"}
+  "xikhar/pixelcore": {"commit": "8c77ab4", "scored": "2026-12-24"},
+  "microsoft/playwright-cli": {"commit": "e21cc1f", "scored": "2026-12-27"},
+  "anthropics/skills": {"commit": "719bc4d", "scored": "2026-12-27"}
  },
  "skills": {
   "0x0funky/agent-sprite-forge:skills/codeart2d": {"score": 93, "parts": {"when": 20, "depth": 25, "concrete": 21, "support": 10, "links": 10, "safety": 7}},
@@ -64,6 +66,13 @@
   "Aboudjem/humanizer-skill:skills/humanizer": {"score": 95, "parts": {"when": 20, "depth": 25, "concrete": 25, "support": 5, "links": 10, "safety": 10}},
   "achimala/dream-loop:.": {"score": 82, "parts": {"when": 20, "depth": 25, "concrete": 10, "support": 10, "links": 10, "safety": 7}},
   "alexgreensh/anidoodle:skills/anidoodle": {"score": 95, "parts": {"when": 20, "depth": 25, "concrete": 25, "support": 8, "links": 10, "safety": 7}},
+  "anthropics/skills:skills/algorithmic-art": {"score": 93, "parts": {"when": 20, "depth": 25, "concrete": 25, "support": 3, "links": 10, "safety": 10}},
+  "anthropics/skills:skills/canvas-design": {"score": 75, "parts": {"when": 20, "depth": 25, "concrete": 10, "support": 0, "links": 10, "safety": 10}},
+  "anthropics/skills:skills/frontend-design": {"score": 77, "parts": {"when": 20, "depth": 25, "concrete": 12, "support": 0, "links": 10, "safety": 10}},
+  "anthropics/skills:skills/slack-gif-creator": {"score": 90, "parts": {"when": 20, "depth": 25, "concrete": 25, "support": 0, "links": 10, "safety": 10}},
+  "anthropics/skills:skills/theme-factory": {"score": 74, "parts": {"when": 12, "depth": 25, "concrete": 12, "support": 5, "links": 10, "safety": 10}},
+  "anthropics/skills:skills/web-artifacts-builder": {"score": 81, "parts": {"when": 20, "depth": 20, "concrete": 20, "support": 4, "links": 10, "safety": 7}},
+  "anthropics/skills:skills/webapp-testing": {"score": 89, "parts": {"when": 12, "depth": 25, "concrete": 25, "support": 7, "links": 10, "safety": 10}},
   "bklit/bklit-ui:skills/bklit-ui": {"score": 91, "parts": {"when": 20, "depth": 25, "concrete": 25, "support": 5, "links": 6, "safety": 10}, "broken": ["references/library-crosswalk.md"]},
   "bklit/bklit-ui:skills/bklit-ui-design": {"score": 96, "parts": {"when": 20, "depth": 25, "concrete": 25, "support": 9, "links": 10, "safety": 7}},
   "bklit/bklit-ui:skills/bklit-ui-migrate": {"score": 96, "parts": {"when": 20, "depth": 25, "concrete": 25, "support": 9, "links": 10, "safety": 7}},
@@ -682,6 +691,7 @@
   "MengTo/Skills:agent-skills/workflow/workflow-score-to-target": {"score": 90, "parts": {"when": 20, "depth": 25, "concrete": 17, "support": 8, "links": 10, "safety": 10}},
   "MengTo/Skills:agent-skills/workflow/workflow-ship-change": {"score": 87, "parts": {"when": 20, "depth": 25, "concrete": 21, "support": 4, "links": 10, "safety": 7}},
   "MengTo/Skills:agent-skills/workflow/workflow-threads-manager": {"score": 87, "parts": {"when": 20, "depth": 25, "concrete": 21, "support": 4, "links": 10, "safety": 7}},
+  "microsoft/playwright-cli:skills/playwright-cli": {"score": 75, "parts": {"when": 7, "depth": 25, "concrete": 18, "support": 5, "links": 10, "safety": 10}},
   "narrastory/story-architect-skill:.": {"score": 100, "parts": {"when": 20, "depth": 25, "concrete": 25, "support": 10, "links": 10, "safety": 10}},
   "Nutlope/hallmark:skills/hallmark": {"score": 91, "parts": {"when": 20, "depth": 25, "concrete": 20, "support": 9, "links": 10, "safety": 7}},
   "openai/plugins:plugins/adobe/skills/adobe-batch-edit-photos": {"score": 89, "parts": {"when": 20, "depth": 21, "concrete": 25, "support": 3, "links": 10, "safety": 10}},

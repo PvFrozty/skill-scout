@@ -1,6 +1,6 @@
 ---
 name: skill-scout
-description: Finds and installs the right skills, MCP servers and libraries for a project from an online database of 1,558 GitHub skills: web and UI design, motion, video, Blender and 3D, games (Godot, Three.js, Unity, Unreal), fiction writing and worldbuilding, de-AI-ing prose, deep research, and AI image and film direction, plus 30 scored toolchain slots (video-as-code, web motion, 3D, Lottie, compositing, captions, game physics, terrain...). Enforces one repo per job, picks the top-scoring repo when two compete, and installs into the current project only. Use at the start of any website, UI, animation, video, 3D/Blender, game, design-system, UX, fiction, worldbuilding, research or AI-art task; when asked what skills or repos a project needs, "is X better than Y", to find new skills on GitHub; to enable, disable, list or update scout skills; or to update skill-scout itself.
+description: Finds and installs the right skills, MCP servers and libraries for a project from an online database of 1,566 GitHub skills: web and UI design, motion, video, Blender and 3D, games (Godot, Three.js, Unity, Unreal), fiction writing and worldbuilding, de-AI-ing prose, deep research, and AI image and film direction, plus 36 scored toolchain slots (video-as-code, web motion, 3D, bloom and other effects, web audio, game engines, live Blender, Godot and Unity control, physics, terrain...), many with set-up steps. Enforces one repo per job, picks the top-scoring repo when two compete, and installs into the current project only. Use at the start of any website, UI, animation, video, 3D/Blender, game, design-system, UX, fiction, worldbuilding, research or AI-art task; when asked what skills or repos a project needs, "is X better than Y", to find new skills on GitHub; to enable, disable, list or update scout skills; or to update skill-scout itself.
 ---
 # Skill Scout
 
@@ -24,6 +24,7 @@ One scout for design, motion, 3D, games, writing and research. Skills are read *
 | `toolchain` | decide which slots (one tool per job) the project needs | [reference/toolchain.md](reference/toolchain.md) |
 | `evaluate` | two repos for one job, or "is X better than Y" | [reference/evaluate.md](reference/evaluate.md) |
 | `install` | after the user's yes to a specific slot or skill | [reference/install.md](reference/install.md) |
+| `guide` | how to set up a repo: warnings, steps and a first prompt | [reference/guide.md](reference/guide.md) |
 | `discover` | find repos that aren't in the database yet | [reference/discover.md](reference/discover.md) |
 | `refresh` | rebuild the database, add a source, re-check slot picks | [reference/refresh.md](reference/refresh.md) |
 | `list` / `remove` | what's installed in a project; take a slot or skill out | [reference/manage.md](reference/manage.md) |
@@ -52,8 +53,9 @@ Routing:
 
 ## Files
 - `index.json`: the skill database (every SKILL.md in the source repos with name, description, path, extras, repo score and job tag). **Search it with `search.py`, never read it whole.**
-- `sources.json`: the GitHub repos the database is built from. `slots.json`: one evaluated pick per job, its alternates, `overrides` and `companions`.
+- `sources.json`: the GitHub repos the database is built from. `slots.json`: one evaluated pick per job, its alternates, `overrides` and `companions`, with the everyday requests it answers (`asks`).
+- `guides/`: set-up steps for repos that need more than an install line. `install.py` prints a repo's guide; `guide.py` shows any of them. Follow the guide, and re-check its versions and warnings if its date is old.
 - `quality.json`: each skill's own 0-100 score. `words.json`: everyday words and what the catalogue calls them, used by search.
-- `scripts/`: `context`, `search`, `evaluate`, `install`, `scan`, `check`, `projects`, `notes`, `quality`, `hooks`, `update`, `discover`, `build_index` (`rank`, `updates`, `state` and `gitread` are their helpers).
+- `scripts/`: `context`, `search`, `evaluate`, `install`, `guide`, `scan`, `check`, `projects`, `notes`, `quality`, `hooks`, `update`, `discover`, `build_index` (`rank`, `updates`, `state` and `gitread` are their helpers).
 - `~/.skill-scout/`: the user's project list and notes, on their computer only.
 - `reference/`: one playbook per command.

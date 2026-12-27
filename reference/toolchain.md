@@ -7,13 +7,14 @@ Go through `slots.json`. For each slot mark **needed / not needed / already cove
 ## Typical bundles
 
 - **Video explainer / launch film:** video-composition, web-motion, video-review, captions (+ beat-sync for music).
-- **Animated website:** web-motion, page-capture (+ web-3d, vector-animation).
+- **Animated website:** web-motion, page-capture (+ web-3d with web-3d-effects, vector-animation).
 - **Product demo / PR video of a real app:** screen-demo, video-review.
-- **3D mascot / product film:** blender-knowledge, video-composition, video-review (+ blender-live only if someone works in the Blender UI).
+- **3D mascot / product film:** blender-knowledge, video-composition, video-review (+ blender-live only if someone works in the Blender UI; ai-auto-rigging only for many characters and a strong NVIDIA card).
 - **VFX / composited shots:** compositing (After Effects only if .aep is the deliverable), video-review.
 - **Many AI-generated shots on a budget:** local-ai-generation, only if the machine can run it; otherwise the connected cloud generators.
-- **Godot, Unity or Unreal game:** most game slots are built into the engine (Jolt physics in Godot 4.4+, FastNoiseLite, navigation, particles). Look for gaps the engine leaves: mesh-optimization for mobile, blender-knowledge for an asset pipeline, game-terrain only for editor-built open worlds, pixel-art for Aseprite work.
-- **Browser game (Three.js and similar):** web-3d, game-physics (the JavaScript override), game-pathfinding, mesh-optimization, game-multiplayer if online.
+- **Godot, Unity or Unreal game:** most game slots are built into the engine (Jolt physics in Godot 4.4+, FastNoiseLite, navigation, particles). Look for gaps the engine leaves: mesh-optimization for mobile, blender-knowledge for an asset pipeline, game-terrain only for editor-built open worlds, pixel-art for Aseprite work, godot-live or unity-live only if someone works in the open editor with the agent.
+- **Browser game (Three.js and similar):** web-3d, game-physics (the JavaScript override), game-pathfinding, mesh-optimization, page-capture (the override for playing the game), game-multiplayer if online. For looks and sound: web-3d-effects, game-particles (the three.js override), web-audio.
+- **New game, no engine yet:** game-engine, or web-3d if it must run in the browser.
 
 ## Already covered
 

@@ -208,6 +208,14 @@
     {
       "repo": "bklit/bklit-ui",
       "area": "Bklit UI: React and React Native chart components (line, area, bar, live, composed and more) from a shadcn registry, with design, migration and vocabulary skills (MIT; Bklit Studio in packages/studio is under a separate all-rights-reserved licence and is not indexed)"
+    },
+    {
+      "repo": "microsoft/playwright-cli",
+      "area": "play, test, screenshot and record a page or browser game from the command line (page-capture alternate)"
+    },
+    {
+      "repo": "anthropics/skills",
+      "area": "Anthropic's example skills for visuals: generative art in code, posters, UI direction, themes, Slack GIFs, web app checks (office and agent-building skills left out; Apache 2.0, stated in each folder)"
     }
   ],
   "jobs": {
@@ -217,7 +225,7 @@
     }
   },
   "exclude": {
-    "about": "Skills that are for a repo's own maintainers, or a narrower duplicate of another skill indexed from the same repo, not for users. Never indexed.",
+    "about": "Skills that are for a repo's own maintainers, a narrower duplicate of another skill indexed from the same repo, or outside what this scout covers (office files, company style, agent building). Never indexed.",
     "ids": [
       "getopenscreen/openscreen:design",
       "openai/plugins:.agents/skills/plugin-creator",
@@ -243,7 +251,21 @@
       "bklit/bklit-ui:.agents/skills/shadcn",
       "bklit/bklit-ui:.agents/skills/turborepo",
       "bklit/bklit-ui:.agents/skills/unit-tests",
-      "bklit/bklit-ui:.agents/skills/wiki-llms-text"
+      "bklit/bklit-ui:.agents/skills/wiki-llms-text",
+      "anthropics/skills:skills/academy-guide",
+      "anthropics/skills:skills/brand-guidelines",
+      "anthropics/skills:skills/claude-api",
+      "anthropics/skills:skills/discernment-nudge",
+      "anthropics/skills:skills/doc-coauthoring",
+      "anthropics/skills:skills/docx",
+      "anthropics/skills:skills/internal-comms",
+      "anthropics/skills:skills/mcp-builder",
+      "anthropics/skills:skills/pdf",
+      "anthropics/skills:skills/pptx",
+      "anthropics/skills:skills/skill-creator",
+      "anthropics/skills:skills/xlsx",
+      "microsoft/playwright-cli:.claude/skills/dev",
+      "anthropics/skills:template"
     ]
   }
 }

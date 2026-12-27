@@ -11,6 +11,9 @@ Usage:
 Ranking is in rank.py: words, everyday-word meanings (words.json), tools, then small nudges from each
 skill's own score (quality.json), its repo's score and your "did it help?" notes.
 
+Above the skills it names the slots that do the job (one repo per job, from slots.json), because many jobs
+need a library or an MCP server rather than a skill. guide.py prints a slot's set-up steps.
+
 Duplicates: two results from DIFFERENT repos are flagged as doing the same job when they share a
 slot (hard or possible), have the same name, or their descriptions overlap strongly. For each group
 the better one is marked TOP (the average of the skill's own score and its repo's); pick only that one
@@ -24,6 +27,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import guide  # noqa: E402
 import quality  # noqa: E402
 import rank  # noqa: E402
 import state  # noqa: E402
@@ -119,6 +123,34 @@ def safety_tag(s):
     return f"safety {level}" + (f": {', '.join(kinds)}" if kinds else "") + " (scan.py --skill ID)"
 
 
+SLOT_MIN = 4.7   # below this a slot shares a stray word with the request, not a job (tests/search_cases.json, "slots")
+
+
+def slots_for(request, tools=(), limit=2):
+    """The slots whose job the request describes, best first: [(score, slot)]."""
+    docs = [{"id": s["id"], "repo": s["pick"]["repo"], "path": " ".join(s.get("tools", [])) or ".", "name": s["id"].replace("-", " "),
+             "description": f"{s['job']} {s.get('asks', '')} {s.get('asks', '')}"} for s in SLOTS.values()]
+    found = rank.Ranker(docs).search(request, wanted=set(tools))
+    half = len(rank.parse(request)) / 2
+    good = [(score, SLOTS[d["id"]]) for score, d, hit in found if score >= SLOT_MIN and (hit >= half or hit >= 2)]
+    return [x for x in good if x[0] >= 0.6 * good[0][0]][:limit]
+
+
+def print_slots(found):
+    print("TOOLCHAIN (one repo per job; install.py --slot ID --dry-run previews it)")
+    for _, s in found:
+        p = s["pick"]
+        print(f"  {s['id']}: {p['repo']} ({p['score']})  {s['job']}")
+        g = guide.load(p["repo"])
+        if g:
+            print(f"    set-up steps, warnings and a first prompt: guide.py {s['id']}  ({guide.freshness(g)})")
+        for o in s.get("overrides", []):
+            print(f"    or {o['use']}" + (" as well" if o.get("alongside") else "") + f", if: {o['if']}")
+        for c in s.get("companions", []):
+            print(f"    + {c['repo']} (companion): {c['job']}")
+    print()
+
+
 def overlaps(rows):
     """Slot groups: results tagged with the same slot (hard or possible). The slot's pick leads.
     Pairs: untagged results from different repos with the same name or strongly similar descriptions."""
@@ -166,6 +198,9 @@ def main():
         else:
             rows = pool
     rows = rows[: a.limit]
+    slots = slots_for(" ".join(a.terms), tools) if a.terms and not (a.slot or a.repo or a.all) else []
+    if slots:
+        print_slots(slots)
     if not rows:
         print("No matches. Try fewer or other words, or discover.py to search GitHub for a new source.")
         return

@@ -13,11 +13,12 @@ Load when the user wants skills for a task, or after `context` when the project 
    python3 $SCOUT/scripts/search.py --repo MengTo/Skills --limit 300
    ```
    `index.json` is too big to read whole: always go through `search.py`.
-2. From each **SAME JOB** group keep only the one marked **TOP** (or the close-call winner on fit; see [evaluate.md](evaluate.md)). The TOP mark averages the skill's own score and its repo's: a tie-breaker, not proof, so read both SKILL.md files when the gap is small.
-3. Drop anything already installed (the `context` output lists it) or declined this session.
-4. Keep a craft skill only when it adds something specific: a named style, motion craft, 3D, a page type, a framework, an engine. Skip general guides that repeat what the agent already knows or what the project already does better.
-5. Read the tags: `your notes:` is what the user said about the skill before; `MOVED OR REMOVED` means the catalogue is behind that repo (rebuild it with `build_index.py --only` first).
-6. ConardLi descriptions are in Chinese; judge those by name.
+2. **TOOLCHAIN** at the top names the slots that do what was asked: the job may need a library or an MCP server more than a skill. Check the "if" lines against the project, then show the user the slot's guide ([guide.md](guide.md)). It is a word match, so drop a slot that doesn't fit.
+3. From each **SAME JOB** group keep only the one marked **TOP** (or the close-call winner on fit; see [evaluate.md](evaluate.md)). The TOP mark averages the skill's own score and its repo's: a tie-breaker, not proof, so read both SKILL.md files when the gap is small.
+4. Drop anything already installed (the `context` output lists it) or declined this session.
+5. Keep a craft skill only when it adds something specific: a named style, motion craft, 3D, a page type, a framework, an engine. Skip general guides that repeat what the agent already knows or what the project already does better.
+6. Read the tags: `your notes:` is what the user said about the skill before; `MOVED OR REMOVED` means the catalogue is behind that repo (rebuild it with `build_index.py --only` first).
+7. ConardLi descriptions are in Chinese; judge those by name.
 
 ## Propose, once, without blocking
 

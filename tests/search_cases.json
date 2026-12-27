@@ -1,5 +1,5 @@
 {
- "about": "Plain-English requests and every catalogue id that answers them. 'tuning' was used while writing rank.py and words.json. 'held_out' was written by someone who hadn't seen the ranking code: don't add words to words.json just to fix one of these, or it stops measuring anything. Add new requests to 'tuning' instead.",
+ "about": "Plain-English requests and every catalogue id that answers them. 'tuning' was used while writing rank.py and words.json. 'held_out' was written by someone who hadn't seen the ranking code: don't add words to words.json just to fix one of these, or it stops measuring anything. Add new requests to 'tuning' instead. 'slots' are requests that need a job from slots.json rather than a skill, and 'no_slot' ones that must not show one.",
  "tuning": [
   {
    "query": "sound effects",
@@ -340,5 +340,131 @@
     "weaiw/storybook-generator-skill:."
    ]
   }
+ ],
+ "slots": [
+  {
+   "query": "bloom in a three.js scene",
+   "slot": "web-3d-effects"
+  },
+  {
+   "query": "make my three.js scene look cinematic",
+   "slot": "web-3d-effects"
+  },
+  {
+   "query": "add light rays through the window in threejs",
+   "slot": "web-3d-effects"
+  },
+  {
+   "query": "blur the background behind the character",
+   "slot": "web-3d-effects"
+  },
+  {
+   "query": "connect claude to godot",
+   "slot": "godot-live"
+  },
+  {
+   "query": "run the open godot project and read the log",
+   "slot": "godot-live"
+  },
+  {
+   "query": "connect to my open unity editor",
+   "slot": "unity-live"
+  },
+  {
+   "query": "let claude work in blender",
+   "slot": "blender-live"
+  },
+  {
+   "query": "particles for three.js",
+   "slot": "game-particles"
+  },
+  {
+   "query": "sparks when the sword hits",
+   "slot": "game-particles"
+  },
+  {
+   "query": "snow and dust particles in my browser game",
+   "slot": "game-particles"
+  },
+  {
+   "query": "music that changes with the action",
+   "slot": "web-audio"
+  },
+  {
+   "query": "a synth that plays a tune in the browser",
+   "slot": "web-audio"
+  },
+  {
+   "query": "play my browser game and take screenshots",
+   "slot": "page-capture"
+  },
+  {
+   "query": "which game engine should I use",
+   "slot": "game-engine"
+  },
+  {
+   "query": "rust game engine",
+   "slot": "game-engine"
+  },
+  {
+   "query": "physics for a browser game",
+   "slot": "game-physics"
+  },
+  {
+   "query": "ragdoll when an enemy dies",
+   "slot": "game-physics"
+  },
+  {
+   "query": "have claude click through my web game and film it",
+   "slot": "page-capture"
+  },
+  {
+   "query": "add a skeleton to my 3d model automatically",
+   "slot": "ai-auto-rigging"
+  },
+  {
+   "query": "rig fifty monsters automatically",
+   "slot": "ai-auto-rigging"
+  },
+  {
+   "query": "make a 3d model from a picture",
+   "slot": "ai-3d-generation"
+  },
+  {
+   "query": "a 3d product viewer in react",
+   "slot": "web-3d"
+  },
+  {
+   "query": "my glb is too heavy",
+   "slot": "mesh-optimization"
+  },
+  {
+   "query": "subtitles for my video",
+   "slot": "captions"
+  },
+  {
+   "query": "online multiplayer game",
+   "slot": "game-multiplayer"
+  },
+  {
+   "query": "enemies should walk around walls",
+   "slot": "game-pathfinding"
+  }
+ ],
+ "no_slot": [
+  "make my writing not sound like ai",
+  "pricing page",
+  "write a fantasy novel",
+  "deep research on a market",
+  "review my game design document",
+  "dark mode",
+  "boring combat",
+  "character backstory",
+  "logo ideas",
+  "make my game run faster",
+  "dialogue for an npc",
+  "improve the plot of my story",
+  "icon set for a bank",
+  "balance the economy of my game"
  ]
 }

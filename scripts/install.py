@@ -24,7 +24,8 @@ After every install or removal it runs check.py and prints whether the lockfile 
 Safety: before anything is copied, the exact files fetched are scanned (scan.py) and the findings
 printed. A RISK finding (install hooks, piping a download into a shell, binaries, obfuscated code,
 system changes) stops the install unless --accept-risk is given after a person has read the lines.
-Libraries and plugins: the command is printed and recorded, not run.
+Libraries and plugins: the command is printed and recorded, not run. A repo with a set-up guide (guides/)
+gets it printed too, in a preview and after an install: warnings, steps and a first prompt.
 
 One repo per job is enforced:
   - a filled slot refuses a second repo; using a slot's losing repo needs a catalog override or --reason
@@ -54,8 +55,10 @@ AGENTS = {"claude": ".claude", "codex": ".agents", "antigravity": ".agents"}
 AGENT = "claude"
 BASE = ".claude"  # set from --agent in main()
 ACCEPT_RISK = False  # set from --accept-risk in main()
+GUIDE = {}  # the set-up guide to print at the end: after the lockfile is saved, so cutting the output short loses nothing
 LAST_SAFETY = {}  # the live scan of the last copy: level and counts, written into the lockfile
 sys.path.insert(0, HERE)
+import guide  # noqa: E402
 import scan  # noqa: E402
 
 
@@ -235,11 +238,15 @@ def do_companion(a, lock, slot):
         if LAST_SAFETY and not a.dry_run:
             entry["safety"] = LAST_SAFETY.get("level")
         say.append(f"skills -> {BASE}/skills/{{{', '.join(names)}}}")
+    if comp.get("library"):
+        entry["library"] = comp["library"]
+        say.append(f"RUN YOURSELF in the project: {comp['library']}")
     if comp.get("needs"):
         say.append(f"needs: {comp['needs']}")
     if comp.get("maturity"):
         say.append(f"maturity: {comp['maturity'].upper()}{': ' + comp['note'] if comp.get('note') else ''}")
     report(a, f"slot {a.slot} companion: {comp['repo']}", say, entry["reason"])
+    note_guide(comp["repo"], entry)
     if not a.dry_run:
         lock["slots"][key] = entry
 
@@ -271,8 +278,9 @@ def do_slot(a, lock):
             sys.exit(f"refused: {a.use} is not the evaluated top pick for {a.slot} ({pick['repo']}). "
                      f"Pass --reason with the specific need.")
         alt = next((x for x in slot.get("alternates", []) if x["repo"].lower() == a.use.lower()), {})
-        pick = {"repo": a.use, "score": alt.get("score"), "kind": "unlisted" if not alt.get("install") else alt["install"]["type"],
-                "install": alt.get("install")}
+        kind = alt["install"]["type"] if alt.get("install") else "library" if alt.get("library") else "unlisted"
+        pick = {"repo": alt.get("repo", a.use), "score": alt.get("score"), "kind": kind,
+                "install": alt.get("install"), "library": alt.get("library")}
     reason = a.reason or (override and f"override: {override['if']} {override['reason']}") or pick.get("why")
 
     entry = {"repo": pick["repo"], "score": pick.get("score"), "reason": reason, "installed": dt.date.today().isoformat()}
@@ -301,10 +309,11 @@ def do_slot(a, lock):
         say += [f"RUN YOURSELF: {c}" for c in inst["commands"]]
     if pick.get("library"):
         entry["library"] = pick["library"]
-        say.append(f"RUN YOURSELF in the project: {pick['library']}")
+        say.append(f"RUN YOURSELF: {pick['library']}")
     if kind == "unlisted":
         say.append(f"{pick['repo']} is not in the catalog: install it by hand; this records the choice")
     report(a, f"slot {a.slot}: {pick['repo']}", say, reason)
+    note_guide(pick["repo"], entry)
     if not a.dry_run:
         lock["slots"][key] = entry
 
@@ -423,6 +432,14 @@ def do_list(a, lock):
         print("ENABLED BY THE OLDER SKILL-SCOUT (not in lockfile): " + ", ".join(legacy))
 
 
+def note_guide(repo, entry):
+    """If the repo has a set-up guide, name it in the lockfile entry and keep it for main() to print last."""
+    g = guide.load(repo)
+    if g:
+        entry["guide"] = g["file"]
+        GUIDE.update(g)
+
+
 def report(a, head, lines, reason):
     print(("DRY RUN " if a.dry_run else "") + head)
     for x in lines:
@@ -475,6 +492,9 @@ def main():
         state.remember(a.project)  # for projects.py
         import check  # the post-install check: does the lockfile match what's on disk?
         print("  " + check.summary(check.run(a.project)))
+    if GUIDE:
+        print()
+        guide.show(GUIDE)
 
 
 if __name__ == "__main__":

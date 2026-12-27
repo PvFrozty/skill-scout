@@ -4,11 +4,13 @@ An agent skill for [Claude Code](https://claude.com/claude-code), [OpenAI Codex]
 libraries on GitHub for a design, motion, 3D, game, writing or research project, scores them, and installs the winners
 into **that project only**.
 
-- **A searchable database.** `index.json` lists 1,558 skills from 52 GitHub repos: web design,
+- **A searchable database.** `index.json` lists 1,566 skills from 54 GitHub repos: web design,
   motion, video, Blender, 3D, UX, game development (Godot, Three.js, Unity, Unreal and more),
   fiction writing and worldbuilding, de-AI-ing prose, deep research, and AI image and film direction.
-- **One tool per job.** 30 "slots" (video composition, web motion, Blender, game physics, terrain,
+- **One tool per job.** 36 "slots" (video composition, web motion, Blender, game physics, terrain,
   noise and so on) each have one evaluated pick, the alternatives that lost, and why.
+- **Set-up steps included.** 19 repos that need more than an install line have a guide: what to check
+  first, the steps, and a first prompt to paste, each with the date it was checked.
 - **Scored head to head.** Two repos that do the same job are scored 0–100, and the higher one wins.
 - **Project-scoped installs.** Skills are copied into the project (`.claude/skills/` for Claude Code,
   `.agents/skills/` for Codex and Antigravity), never into a global folder, and every install is
@@ -159,6 +161,20 @@ It matches whole words, knows everyday words for the catalogue's terms ("laggy" 
 your own to `words.json`), drops skills for a rival engine or 3D program, and then nudges by score and
 by your notes. Each result shows the skill's own score and its repo's. When two results from different
 repos do the same job, they are grouped and the better one on the average of both is marked **TOP**.
+
+When the request is a job that needs a library, an engine or an MCP server ("bloom in a three.js scene",
+"connect Claude to Godot"), the matching slot is shown first under **TOOLCHAIN**, with its pick.
+
+**See how to set up a repo**
+
+```bash
+python3 $S/guide.py web-3d-effects              # a slot's pick, and the slot's other guides
+python3 $S/guide.py Alchemist0823/three.quarks  # one repo
+python3 $S/guide.py --list                      # every guide and when it was checked
+```
+
+A guide gives what to check first (versions that clash, usage data that is on by default, licence limits),
+the steps, and a first prompt. `install.py` prints it too, in a preview and after an install.
 
 **See every project at once**
 
@@ -332,6 +348,7 @@ Borrowed from the structure of the [impeccable](https://impeccable.style) skill:
 | toolchain | `reference/toolchain.md` | (uses `context.py` and `slots.json`) |
 | evaluate | `reference/evaluate.md` | `evaluate.py` |
 | install | `reference/install.md` | `install.py` |
+| guide | `reference/guide.md` | `guide.py` |
 | discover | `reference/discover.md` | `discover.py` |
 | refresh | `reference/refresh.md` | `build_index.py`, `discover.py --refresh` |
 | scan | `reference/scan.md` | `scan.py` |
@@ -389,14 +406,20 @@ is better, so close calls are read side by side.
 | `blender-knowledge` | EL4CTEO/blender-skills | Characters, product shots or scenes made in Blender |
 | `blender-live` | ahujasid/mcp-for-blender | Only when someone works in the Blender UI alongside the agent |
 | `web-3d` | mrdoob/three.js | WebGL scenes and 3D inside a page |
+| `web-3d-effects` | pmndrs/postprocessing | Bloom, depth of field, god rays or a grade over a three.js scene |
 | `vector-animation` | LottieFiles/dotlottie-web | Lottie animations |
 | `compositing` | storytold/effectcraft | Compositing and VFX passes |
 | `browser-media-io` | Vanilagy/mediabunny | Encoding video in the browser |
 | `beat-sync` | librosa/librosa | Music-driven edits |
+| `web-audio` | Tonejs/Tone.js | Music and sound made in code in the browser |
 | `captions` | SYSTRAN/faster-whisper | Videos with speech |
 | `local-ai-generation` | artokun/comfyui-mcp | Optional: local image and video generation |
 | `media-transcode` | FFmpeg/FFmpeg | Encoding and conversion outside the renderer |
 | `ai-3d-generation` | openai/shap-e | Optional: placeholder 3D models |
+| `ai-auto-rigging` | VAST-AI-Research/SkinTokens | Optional: rigging many models on a strong NVIDIA card |
+| `game-engine` | godotengine/godot | A new game with no engine chosen |
+| `godot-live` | hi-godot/godot-ai | Only when someone works in the open Godot editor alongside the agent |
+| `unity-live` | CoplayDev/unity-mcp | Only when someone works in the open Unity editor alongside the agent |
 | `game-physics` | jrouwe/JoltPhysics | 3D games that need real physics |
 | `game-terrain` | TokisanGames/Terrain3D | Large outdoor Godot 4 worlds made in the editor |
 | `game-voxel` | Zylann/godot_voxel | Minecraft-like or destructible terrain in Godot 4 |
@@ -418,7 +441,9 @@ A slot can also list **companions**: repos that do a different job in the same a
 rivals of the pick and install with or without it. `pixel-art` has three: `xikhar/pixelcore` (pixel art
 drawn in code), `cayden970207/nb3-pixel-character-craft` (character sprite sheets from an image
 model, early) and `0x0funky/agent-sprite-forge` (sprites, maps and media from an image model).
-`search.py --slot pixel-art` lists them, and `install.py --list` shows them under their slot.
+`web-3d` has one: `pmndrs/drei`, ready-made
+helpers for React Three Fiber.
+`search.py --slot pixel-art` lists companions that are skills, and `install.py --list` shows them under their slot.
 
 ## Files
 
@@ -429,16 +454,17 @@ model, early) and `0x0funky/agent-sprite-forge` (sprites, maps and media from an
 | `index.json` | The skill database. Search it with `search.py`; it's too big to read whole |
 | `sources.json` | The GitHub repos the database is built from |
 | `slots.json` | The toolchain: one pick per job, its alternates, overrides and companions |
+| `guides/` | Set-up steps for repos that need more than an install line, one file per repo |
 | `quality.json` | Each skill's own score, made by `quality.py` |
 | `words.json` | Everyday words and what the catalogue calls them, used by search |
-| `scripts/` | `context`, `search`, `evaluate`, `install`, `scan`, `check`, `projects`, `notes`, `quality`, `hooks`, `update`, `discover`, `build_index`, and their helpers |
+| `scripts/` | `context`, `search`, `evaluate`, `install`, `guide`, `scan`, `check`, `projects`, `notes`, `quality`, `hooks`, `update`, `discover`, `build_index`, and their helpers |
 | `tests/` | Run with `python3 -m unittest discover tests`; GitHub runs them on every push |
 
 ## Contributing
 
 Run `python3 -m unittest discover tests` before a pull request (no network or packages needed). Search is
 measured by the plain-English requests in `tests/search_cases.json`: if it misses something you asked for,
-add that request to `tuning` there.
+add that request to `tuning` there (or to `slots`, if it needs a tool rather than a skill).
 
 Suggestions for new source repos or better slot picks are welcome. Open an issue or a pull request
 with the repo, what job it does, and its `evaluate.py` score.
