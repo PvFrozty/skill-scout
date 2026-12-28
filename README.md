@@ -7,9 +7,9 @@ into **that project only**.
 - **A searchable database.** `index.json` lists 1,570 skills from 56 GitHub repos: web design,
   motion, video, Blender, 3D, UX, game development (Godot, Three.js, Unity, Unreal and more),
   fiction writing and worldbuilding, de-AI-ing prose, deep research, and AI image and film direction.
-- **One tool per job.** 36 "slots" (video composition, web motion, Blender, game physics, terrain,
+- **One tool per job.** 37 "slots" (video composition, web motion, Blender, game physics, terrain,
   noise and so on) each have one evaluated pick, the alternatives that lost, and why.
-- **Set-up steps included.** 22 repos that need more than an install line have a guide: what to check
+- **Set-up steps included.** 23 repos that need more than an install line have a guide: what to check
   first, the steps, and a first prompt to paste, each with the date it was checked.
 - **Scored head to head.** Two repos that do the same job are scored 0–100, and the higher one wins.
 - **Project-scoped installs.** Skills are copied into the project (`.claude/skills/` for Claude Code,
@@ -417,6 +417,7 @@ is better, so close calls are read side by side.
 | `media-transcode` | FFmpeg/FFmpeg | Encoding and conversion outside the renderer |
 | `ai-3d-generation` | openai/shap-e | Optional: placeholder 3D models |
 | `ai-auto-rigging` | VAST-AI-Research/SkinTokens | Optional: rigging many models on a strong NVIDIA card |
+| `vrm-avatar` | nanocle/Charakuru | Optional: a VRM avatar from one character picture (custom licence, paid Tripo plan) |
 | `game-engine` | godotengine/godot | A new game with no engine chosen |
 | `godot-live` | hi-godot/godot-ai | Only when someone works in the open Godot editor alongside the agent |
 | `unity-live` | CoplayDev/unity-mcp | Only when someone works in the open Unity editor alongside the agent |

@@ -9,7 +9,7 @@ Go through `slots.json`. For each slot mark **needed / not needed / already cove
 - **Video explainer / launch film:** video-composition, web-motion, video-review, captions (+ beat-sync for music).
 - **Animated website:** web-motion, page-capture (+ web-3d with web-3d-effects, vector-animation).
 - **Product demo / PR video of a real app:** screen-demo, video-review.
-- **3D mascot / product film:** blender-knowledge, video-composition, video-review (+ blender-live only if someone works in the Blender UI; ai-auto-rigging only for many characters and a strong NVIDIA card).
+- **3D mascot / product film:** blender-knowledge, video-composition, video-review (+ blender-live only if someone works in the Blender UI; ai-auto-rigging only for many characters and a strong NVIDIA card; vrm-avatar if the mascot must be a live avatar with a moving face and only a picture exists).
 - **VFX / composited shots:** compositing (After Effects only if .aep is the deliverable), video-review.
 - **Many AI-generated shots on a budget:** local-ai-generation, only if the machine can run it; otherwise the connected cloud generators.
 - **Godot, Unity or Unreal game:** most game slots are built into the engine (Jolt physics in Godot 4.4+, FastNoiseLite, navigation, particles). Look for gaps the engine leaves: mesh-optimization for mobile, blender-knowledge for an asset pipeline, game-terrain only for editor-built open worlds, pixel-art for Aseprite work, godot-live or unity-live only if someone works in the open editor with the agent.

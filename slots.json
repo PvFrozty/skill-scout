@@ -752,6 +752,22 @@
    ]
   },
   {
+   "id": "vrm-avatar",
+   "job": "Turn one full-body picture of a character into a finished VRM avatar: bones, swaying hair and clothes, and face expressions.",
+   "when": "Optional. An avatar for streaming, a VTuber or an app, or a stylised hero whose face moves, when only a drawing exists and a paid Tripo account is fine.",
+   "asks": "vrm avatar, vtuber avatar, character drawing to 3d avatar, vrm model from a picture",
+   "pick": {
+    "repo": "nanocle/Charakuru",
+    "score": 64.8,
+    "kind": "library",
+    "library": "Download the charakuru zip from https://github.com/nanocle/Charakuru/releases and unzip it outside the project (see the guide; not the Source code archive)",
+    "why": "Only established candidate (4.4k stars); works with Claude Code and Codex since 2.0.0. Low marks for its custom licence, and its skills are inside the release zip, not in the repo. Scored 2026-12-28."
+   },
+   "alternates": [],
+   "overrides": [],
+   "note": "Custom licence: link to it, never copy its skills, code or assets into a project or a product. A business with JPY 100 million or more in yearly revenue or total funding needs a written agreement first. Needs a paid Tripo plan and credits. It runs Blender itself, so blender-live and ai-auto-rigging are not needed for it. For a plain rigged GLB in a three.js game, look first at the skill MengTo/Skills image-to-rigged-character. About 100,000 polygons: use mesh-optimization or a lighter copy for phones and crowds."
+  },
+  {
    "id": "game-engine",
    "job": "The engine a game is built on: scenes, rendering, input, physics, audio and export.",
    "when": "Starting a new game with no engine chosen. Never to replace the engine of an existing project.",

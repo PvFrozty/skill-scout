@@ -457,6 +457,14 @@
   {
    "query": "control my open blender scene",
    "slot": "blender-live"
+  },
+  {
+   "query": "turn my character drawing into a vrm avatar",
+   "slot": "vrm-avatar"
+  },
+  {
+   "query": "make a vtuber avatar from one illustration",
+   "slot": "vrm-avatar"
   }
  ],
  "no_slot": [
@@ -473,6 +481,7 @@
   "dialogue for an npc",
   "improve the plot of my story",
   "icon set for a bank",
-  "balance the economy of my game"
+  "balance the economy of my game",
+  "character illustration for my novel"
  ]
 }
