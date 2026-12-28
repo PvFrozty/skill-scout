@@ -449,6 +449,14 @@
   {
    "query": "enemies should walk around walls",
    "slot": "game-pathfinding"
+  },
+  {
+   "query": "a walkable 3d world in the browser that looks real",
+   "slot": "web-3d"
+  },
+  {
+   "query": "control my open blender scene",
+   "slot": "blender-live"
   }
  ],
  "no_slot": [

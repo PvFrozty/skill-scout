@@ -4,12 +4,12 @@ An agent skill for [Claude Code](https://claude.com/claude-code), [OpenAI Codex]
 libraries on GitHub for a design, motion, 3D, game, writing or research project, scores them, and installs the winners
 into **that project only**.
 
-- **A searchable database.** `index.json` lists 1,566 skills from 54 GitHub repos: web design,
+- **A searchable database.** `index.json` lists 1,570 skills from 56 GitHub repos: web design,
   motion, video, Blender, 3D, UX, game development (Godot, Three.js, Unity, Unreal and more),
   fiction writing and worldbuilding, de-AI-ing prose, deep research, and AI image and film direction.
 - **One tool per job.** 36 "slots" (video composition, web motion, Blender, game physics, terrain,
   noise and so on) each have one evaluated pick, the alternatives that lost, and why.
-- **Set-up steps included.** 19 repos that need more than an install line have a guide: what to check
+- **Set-up steps included.** 22 repos that need more than an install line have a guide: what to check
   first, the steps, and a first prompt to paste, each with the date it was checked.
 - **Scored head to head.** Two repos that do the same job are scored 0–100, and the higher one wins.
 - **Project-scoped installs.** Skills are copied into the project (`.claude/skills/` for Claude Code,
@@ -404,7 +404,7 @@ is better, so close calls are read side by side.
 | `page-capture` | ChromeDevTools/chrome-devtools-mcp | Checking web motion in a real browser |
 | `screen-demo` | getopenscreen/openscreen | Demos and launch clips from a real app on screen |
 | `blender-knowledge` | EL4CTEO/blender-skills | Characters, product shots or scenes made in Blender |
-| `blender-live` | ahujasid/mcp-for-blender | Only when someone works in the Blender UI alongside the agent |
+| `blender-live` | EL4CTEO/rust-blender-mcp | Only when someone works in the Blender UI alongside the agent |
 | `web-3d` | mrdoob/three.js | WebGL scenes and 3D inside a page |
 | `web-3d-effects` | pmndrs/postprocessing | Bloom, depth of field, god rays or a grade over a three.js scene |
 | `vector-animation` | LottieFiles/dotlottie-web | Lottie animations |
@@ -441,8 +441,9 @@ A slot can also list **companions**: repos that do a different job in the same a
 rivals of the pick and install with or without it. `pixel-art` has three: `xikhar/pixelcore` (pixel art
 drawn in code), `cayden970207/nb3-pixel-character-craft` (character sprite sheets from an image
 model, early) and `0x0funky/agent-sprite-forge` (sprites, maps and media from an image model).
-`web-3d` has one: `pmndrs/drei`, ready-made
-helpers for React Three Fiber.
+`web-3d` has two: `pmndrs/drei`, ready-made
+helpers for React Three Fiber, and `StarKnightt/world-taste`, art direction and a browser check for
+three.js worlds (early).
 `search.py --slot pixel-art` lists companions that are skills, and `install.py --list` shows them under their slot.
 
 ## Files

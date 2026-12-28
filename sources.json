@@ -216,6 +216,14 @@
     {
       "repo": "anthropics/skills",
       "area": "Anthropic's example skills for visuals: generative art in code, posters, UI direction, themes, Slack GIFs, web app checks (office and agent-building skills left out; Apache 2.0, stated in each folder)"
+    },
+    {
+      "repo": "StarKnightt/world-taste",
+      "area": "Art direction for three.js worlds: 21 looks with numbers, reference photos per camera, recipes for sky, terrain, water, grass and trees, and a browser check (web-3d companion, MIT)"
+    },
+    {
+      "repo": "staryone/motlab",
+      "area": "Videos as canvas scenes with a local viewer for notes on frames: directing and building, asset kits, and thousands of searchable styles (video-composition alternate, MIT or Apache-2.0)"
     }
   ],
   "jobs": {

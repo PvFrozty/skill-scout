@@ -54,7 +54,9 @@
   "xikhar/papercraft": {"commit": "d47993e", "scored": "2026-12-24"},
   "xikhar/pixelcore": {"commit": "8c77ab4", "scored": "2026-12-24"},
   "microsoft/playwright-cli": {"commit": "e21cc1f", "scored": "2026-12-27"},
-  "anthropics/skills": {"commit": "719bc4d", "scored": "2026-12-27"}
+  "anthropics/skills": {"commit": "719bc4d", "scored": "2026-12-27"},
+  "StarKnightt/world-taste": {"commit": "d135c01", "scored": "2026-12-28"},
+  "staryone/motlab": {"commit": "6e1c554", "scored": "2026-12-28"}
  },
  "skills": {
   "0x0funky/agent-sprite-forge:skills/codeart2d": {"score": 93, "parts": {"when": 20, "depth": 25, "concrete": 21, "support": 10, "links": 10, "safety": 7}},
@@ -1609,6 +1611,10 @@
   "smixs/creative-director-skill:creative-director": {"score": 96, "parts": {"when": 20, "depth": 25, "concrete": 21, "support": 10, "links": 10, "safety": 10}},
   "smixs/visual-skills:image": {"score": 99, "parts": {"when": 20, "depth": 25, "concrete": 25, "support": 9, "links": 10, "safety": 10}},
   "smixs/visual-skills:video": {"score": 91, "parts": {"when": 20, "depth": 25, "concrete": 21, "support": 5, "links": 10, "safety": 10}},
+  "StarKnightt/world-taste:skills/world-taste": {"score": 100, "parts": {"when": 20, "depth": 25, "concrete": 25, "support": 10, "links": 10, "safety": 10}},
+  "staryone/motlab:skills/motlab": {"score": 92, "parts": {"when": 20, "depth": 20, "concrete": 25, "support": 10, "links": 10, "safety": 7}},
+  "staryone/motlab:skills/motlab-assets": {"score": 96, "parts": {"when": 20, "depth": 25, "concrete": 25, "support": 10, "links": 6, "safety": 10}, "broken": ["references/blender.md"]},
+  "staryone/motlab:skills/motlab-styles": {"score": 96, "parts": {"when": 20, "depth": 25, "concrete": 25, "support": 10, "links": 6, "safety": 10}, "broken": ["references/direction.md"]},
   "Vincentwei1021/anything2explainer:.": {"score": 89, "parts": {"when": 20, "depth": 25, "concrete": 21, "support": 10, "links": 6, "safety": 7}, "broken": ["scripts/motion_check.py"]},
   "weaiw/storybook-generator-skill:.": {"score": 95, "parts": {"when": 20, "depth": 25, "concrete": 25, "support": 5, "links": 10, "safety": 10}},
   "Weizhena/Deep-Research-skills:skills/research-codex-en/research": {"score": 82, "parts": {"when": 12, "depth": 25, "concrete": 25, "support": 0, "links": 10, "safety": 10}},

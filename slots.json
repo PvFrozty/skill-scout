@@ -1,6 +1,6 @@
 {
  "version": 1,
- "evaluated_on": "2026-12-07",
+ "evaluated_on": "2026-12-28",
  "rule": "One repo per slot. Two repos that do the same job are never both installed unless an override's condition holds, and that reason is written into the project's .claude/motion-stack.json. When a slot has two candidates, the higher scripts/evaluate.py score wins; a close call (gap < 5) is settled on project fit, with the reason recorded.",
  "source": "Seeded from the Fable 5.2 Motion Playbook thread (x.com/flxrnc/status/2120207374250049675), then every pair scored with scripts/evaluate.py.",
  "slots": [
@@ -23,6 +23,22 @@
     "why": "Apache-2.0, agent-native, 97k stars, released today. Beat remotion-dev/skills by 23 points."
    },
    "alternates": [
+    {
+     "repo": "staryone/motlab",
+     "score": 87.5,
+     "lost_because": "12 points behind HyperFrames (99.9): far fewer stars (834) and six weeks old. Beats Remotion's skills on licence (MIT or Apache-2.0). Scenes are canvas pages, not HTML layouts. Scored 2026-12-28.",
+     "library": "npm install --save-dev @motlab/cli   (Node 24+, Chrome and ffmpeg; see the guide)",
+     "install": {
+      "type": "skills",
+      "skills": [
+       "skills/motlab"
+      ],
+      "optional": [
+       "skills/motlab-assets",
+       "skills/motlab-styles"
+      ]
+     }
+    },
     {
      "repo": "remotion-dev/skills",
      "score": 76.7,
@@ -75,6 +91,16 @@
      "alongside": "heygen-com/hyperframes",
      "if": "The project renders many data-driven variants of one template (personalised videos, batch renders via Remotion Lambda).",
      "reason": "Remotion's inputProps + Lambda pipeline is built for batch rendering at scale. HyperFrames stays the tool for hand-directed pieces."
+    },
+    {
+     "use": "staryone/motlab",
+     "if": "The project already has motlab scenes (project.json and canvas pages with renderAt).",
+     "reason": "Moving working scenes to another engine costs more than the score gap."
+    },
+    {
+     "use": "staryone/motlab",
+     "if": "The user wants to review the video in a local viewer and pin notes to single frames for the agent to fix.",
+     "reason": "motlab's viewer saves each note with its frame, and a render repeats only the scenes that changed."
     }
    ],
    "note": "If HyperFrames is already installed for the user (check ~/.claude/skills/hyperframes), do not install it again in the project: record it as 'provided-by-user-scope'. Using both: only under an 'alongside' override, each owning a different output (HyperFrames = authored films, Remotion = in-app player or batch variants), never both on the same video. Remotion needs a paid company licence for for-profit teams over 3 people: check before installing it."
@@ -309,35 +335,72 @@
     "blender"
    ],
    "pick": {
-    "repo": "ahujasid/mcp-for-blender",
-    "score": 75.7,
+    "repo": "EL4CTEO/rust-blender-mcp",
+    "score": 84.5,
     "kind": "mcp",
     "install": {
      "type": "mcp",
      "name": "blender",
      "server": {
-      "command": "uvx",
+      "command": "npx",
       "args": [
-       "mcp-for-blender"
+       "-y",
+       "@el4cteo/rust-blender-mcp@0.7.0"
       ],
       "env": {
-       "BLENDER_MCP_SAFE_MODE": "1",
-       "DISABLE_TELEMETRY": "true"
+       "BMCP_EXEC": "guarded"
       }
      },
-     "post": "uvx mcp-for-blender install-addon"
+     "post": "Close Blender, then: npx -y @el4cteo/rust-blender-mcp@0.7.0 install   (adds its extension to Blender 4.2 or newer)"
     },
-    "why": "Only serious option (41.6k stars). GPL-3.0: fine as a tool, do not copy its code into shipped products. Scored 2026-12-27."
+    "why": "Beat ahujasid/mcp-for-blender by 9 points: Apache-2.0 instead of GPL-3.0, tagged releases, script guard on by default, no usage data found in its code. It is new (first release 2026-12-03, 1.8k stars against 42k), so read the guide's warnings. Scored 2026-12-28."
    },
-   "alternates": [],
-   "overrides": [],
-   "note": "Different job from blender-knowledge (live control vs knowledge), so both may be installed. Safe mode is off by default: the entry turns it on (it checks scripts before they run in Blender). An anonymous usage record is sent by default: keep DISABLE_TELEMETRY=true."
+   "alternates": [
+    {
+     "repo": "ahujasid/mcp-for-blender",
+     "score": 75.7,
+     "lost_because": "9 points behind EL4CTEO/rust-blender-mcp (84.5): GPL-3.0, no GitHub releases, and safe mode is off until you turn it on. Still the most used (42k stars) and the longest tested. Scored 2026-12-28.",
+     "install": {
+      "type": "mcp",
+      "name": "blender",
+      "server": {
+       "command": "uvx",
+       "args": [
+        "mcp-for-blender"
+       ],
+       "env": {
+        "BLENDER_MCP_SAFE_MODE": "1",
+        "DISABLE_TELEMETRY": "true"
+       }
+      },
+      "post": "uvx mcp-for-blender install-addon"
+     }
+    }
+   ],
+   "overrides": [
+    {
+     "use": "ahujasid/mcp-for-blender",
+     "if": "The project already uses it, or Blender is older than 4.2.",
+     "reason": "It works with Blender 3.0 and newer, and two servers for one Blender would clash."
+    },
+    {
+     "use": "ahujasid/mcp-for-blender",
+     "if": "The agent must generate new 3D models from inside Blender (Meshy, Tripo, Hyper3D Rodin, Hunyuan3D).",
+     "reason": "rust-blender-mcp only imports ready-made models (Poly Haven, Sketchfab, Poly Pizza)."
+    },
+    {
+     "use": "ahujasid/mcp-for-blender",
+     "if": "The user wants a bridge whose code can be read before it runs.",
+     "reason": "It is plain Python. rust-blender-mcp loads a prebuilt native file into Blender."
+    }
+   ],
+   "note": "Different job from blender-knowledge (live control vs knowledge), so both may be installed. Never connect both servers to one Blender. rust-blender-mcp: keep BMCP_EXEC=guarded, never full. mcp-for-blender: safe mode is off by default and a usage record is sent by default; its entry turns safe mode on and the record off."
   },
   {
    "id": "web-3d",
    "job": "3D in the browser.",
    "when": "WebGL hero scenes, 3D product spins inside a page or HTML video frame.",
-   "asks": "3d on a website, 3d product viewer, spinning 3d model, webgl scene, react 3d, browser 3d engine",
+   "asks": "3d on a website, 3d product viewer, spinning 3d model, webgl scene, react 3d, browser 3d engine, realistic 3d world, 3d landscape, walkable 3d environment",
    "tools": [
     "threejs"
    ],
@@ -391,6 +454,19 @@
      "job": "Ready-made helpers for React Three Fiber: cameras, controls, model loading, environments, shadows and text.",
      "library": "npm i @react-three/drei",
      "needs": "React Three Fiber (React 19 for the current version)"
+    },
+    {
+     "repo": "StarKnightt/world-taste",
+     "job": "Art direction for three.js worlds: one look with real numbers, reference photos per camera, and a browser check that screenshots and measures the scene.",
+     "install": {
+      "type": "skills",
+      "skills": [
+       "skills/world-taste"
+      ]
+     },
+     "maturity": "early",
+     "needs": "Node.js, and Playwright in the project for the browser check.",
+     "note": "created 2026-11-17, no tagged releases."
     }
    ]
   },

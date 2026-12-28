@@ -9092,6 +9092,234 @@
      ]
     ]
    }
+  },
+  "StarKnightt/world-taste": {
+   "commit": "d135c01",
+   "score": 81.2,
+   "stars": 498,
+   "pushed": "2026-12-25",
+   "license": "MIT",
+   "indexed": "2026-12-28",
+   "count": 1,
+   "safety": {
+    "scanned": "2026-12-28",
+    "commit": "d135c01",
+    "level": "clean",
+    "counts": {},
+    "findings": [],
+    "by_file": []
+   }
+  },
+  "staryone/motlab": {
+   "commit": "6e1c554",
+   "score": 87.5,
+   "stars": 834,
+   "pushed": "2026-12-27",
+   "license": "Apache-2.0",
+   "indexed": "2026-12-28",
+   "count": 3,
+   "safety": {
+    "scanned": "2026-12-28",
+    "commit": "6e1c554",
+    "level": "risk",
+    "counts": {
+     "installs-packages": 43,
+     "system-change": 2,
+     "network": 23,
+     "sudo": 1,
+     "home-paths": 1
+    },
+    "findings": [
+     {
+      "kind": "system-change",
+      "level": "risk",
+      "file": "install.js",
+      "line": 97,
+      "text": ": `echo 'export PATH=\"${bin}:$PATH\"' >> ~/.profile`}\\n`);"
+     },
+     {
+      "kind": "home-paths",
+      "level": "caution",
+      "file": "src/editor.js",
+      "line": 77,
+      "text": "return r && !r.startsWith('..') && !isAbsolute(r) ? slash(r) : h && !h.startsWith('..') && !isAbsolute(h) ? '~/' + slash(h) : slash(dir);"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "bench/run.mjs",
+      "line": 3,
+      "text": "// muxing), plus SSIM of 10 frames against lossless PNG stills of the canvas page. Run `npm ci` in this folder first."
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "install.js",
+      "line": 14,
+      "text": "//   node install.js --skills-only         the skills, no npm ci (what `motlab setup` runs after `npm install -g"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "install.js",
+      "line": 68,
+      "text": "// 1. npm packages (an npm install already has them)"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "install.js",
+      "line": 69,
+      "text": "if (!only) say(`npm ci in ${HERE}`);"
+     },
+     {
+      "kind": "installs-packages",
+      "level": "caution",
+      "file": "install.js",
+      "line": 71,
+      "text": "const r = spawnSync('npm ci --no-audit --no-fund', { cwd: HERE, stdio: 'inherit', shell: true });   // one string: npm is npm.cmd on Windows"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "skills/motlab/scripts/audio_bridge.py",
+      "line": 20,
+      "text": "import urllib.request"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "skills/motlab/scripts/audio_bridge.py",
+      "line": 69,
+      "text": "req = urllib.request.Request("
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "skills/motlab/scripts/audio_bridge.py",
+      "line": 77,
+      "text": "with urllib.request.urlopen(req, timeout=90) as resp, open(out_path, 'wb') as f:"
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "skills/motlab/scripts/audio_bridge.py",
+      "line": 86,
+      "text": "req = urllib.request.Request("
+     },
+     {
+      "kind": "network",
+      "level": "caution",
+      "file": "skills/motlab/scripts/audio_bridge.py",
+      "line": 93,
+      "text": "with urllib.request.urlopen(req, timeout=180) as resp:"
+     },
+     {
+      "kind": "sudo",
+      "level": "caution",
+      "file": "src/doctor.js",
+      "line": 23,
+      "text": "? 'on Debian or Ubuntu, Google Chrome (the Chromium snap can fail headless):\\n        wget https://dl.google.com/linux/direct/google-chrome-"
+     },
+     {
+      "kind": "system-change",
+      "level": "caution",
+      "file": "docs/viewer.md",
+      "line": 263,
+      "text": "systemctl --user enable --now motlab-viewer"
+     }
+    ],
+    "by_file": [
+     [
+      "bench/run.mjs",
+      "caution"
+     ],
+     [
+      "docs/viewer.md",
+      "caution"
+     ],
+     [
+      "install.js",
+      "caution"
+     ],
+     [
+      "install.js",
+      "risk"
+     ],
+     [
+      "skills/motlab/scripts/audio_bridge.py",
+      "caution"
+     ],
+     [
+      "skills/motlab/scripts/get_font.py",
+      "caution"
+     ],
+     [
+      "skills/motlab/scripts/get_sfx.py",
+      "caution"
+     ],
+     [
+      "src/chrome.js",
+      "caution"
+     ],
+     [
+      "src/cli.js",
+      "caution"
+     ],
+     [
+      "src/doctor.js",
+      "caution"
+     ],
+     [
+      "src/editor.js",
+      "caution"
+     ],
+     [
+      "src/render.js",
+      "caution"
+     ],
+     [
+      "src/skillslock.js",
+      "caution"
+     ],
+     [
+      "src/uninstall.js",
+      "caution"
+     ],
+     [
+      "src/update.js",
+      "caution"
+     ],
+     [
+      "src/userpath.js",
+      "caution"
+     ],
+     [
+      "src/viewer.js",
+      "caution"
+     ],
+     [
+      "test/concurrent-render.test.js",
+      "caution"
+     ],
+     [
+      "test/export-cancel.test.js",
+      "caution"
+     ],
+     [
+      "test/install.test.js",
+      "caution"
+     ],
+     [
+      "test/render.test.js",
+      "caution"
+     ],
+     [
+      "test/templates.test.js",
+      "caution"
+     ]
+    ]
+   }
   }
  },
  "skills": [
@@ -28185,6 +28413,67 @@
    "maybe_job": null
   },
   {
+   "id": "StarKnightt/world-taste:skills/world-taste",
+   "repo": "StarKnightt/world-taste",
+   "path": "skills/world-taste",
+   "name": "world-taste",
+   "description": "- Art direction, real reference photos and a real-browser visual check for 3D worlds built in three.js, react-three-fiber or WebGPU, so a scene reads as a real place at a real time of day instead of a tech demo. Covers terrain, sky and light, water, grass, trees, props, characters, motion, audio...",
+   "extras": [
+    "assets",
+    "references",
+    "scripts",
+    "templates"
+   ],
+   "bundle": false,
+   "job": null,
+   "maybe_job": null,
+   "companion_of": "web-3d"
+  },
+  {
+   "id": "staryone/motlab:skills/motlab",
+   "repo": "staryone/motlab",
+   "path": "skills/motlab",
+   "name": "motlab",
+   "description": "Make and edit videos as code with the motlab engine, with no AI video or image generation: product and app ads, logo animations, explainers, tutorials, screen-recording and footage edits, social clips. The agent builds every scene from the user's references and opens the motlab viewer; the user...",
+   "extras": [
+    "references",
+    "scripts",
+    "templates"
+   ],
+   "bundle": false,
+   "job": "video-composition",
+   "maybe_job": null
+  },
+  {
+   "id": "staryone/motlab:skills/motlab-assets",
+   "repo": "staryone/motlab",
+   "path": "skills/motlab-assets",
+   "name": "motlab-assets",
+   "description": "Make reusable assets as code for motlab videos, without any AI image, video or 3D generator: icons, illustrations, vector logos, rigged 2D characters, 3D objects, transitions, textures and backgrounds, kept in one kit so every video looks the same. Outputs transparent PNG plus SVG, or GLB, FBX and...",
+   "extras": [
+    "references",
+    "scripts",
+    "templates"
+   ],
+   "bundle": false,
+   "job": "video-composition",
+   "maybe_job": null
+  },
+  {
+   "id": "staryone/motlab:skills/motlab-styles",
+   "repo": "staryone/motlab",
+   "path": "skills/motlab-styles",
+   "name": "motlab-styles",
+   "description": "4,950+ ready-made, composable animation styles for motlab videos across 13 families: rules in numbers for visuals, 3D cinematography, lighting, PBR materials, pacing, easing, type, shaders and sound, with search and multi-style combining. Guides what the user's references leave open; references and...",
+   "extras": [
+    "scripts",
+    "templates"
+   ],
+   "bundle": false,
+   "job": "video-composition",
+   "maybe_job": null
+  },
+  {
    "id": "Vincentwei1021/anything2explainer:.",
    "repo": "Vincentwei1021/anything2explainer",
    "path": ".",
@@ -28311,5 +28600,5 @@
    "companion_of": "pixel-art"
   }
  ],
- "built": "2026-12-27"
+ "built": "2026-12-28"
 }
